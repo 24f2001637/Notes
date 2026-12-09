@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Differential Geometry — Complete Course Notes (Units I–IV)</title>
+
+  <!-- Computer Modern Web Fonts -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/fonts.css" />
+
+  <!-- KaTeX for crisp LaTeX math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --ink: #000000;
+      --ink-muted: #333333;
+      --paper: #ffffff;
+      --rule: #000000;
+      --rule-light: #cccccc;
+      --table-head: #f2f2f2;
+      --soft-bg: #fafafa;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px 18px 64px;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: "Computer Modern Sans", "CMU Sans Serif", "Latin Modern Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--paper);
+    }
+
+    /* Centered Academic Header (No Logo Placeholder) */
+    .doc-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .doc-title {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      margin: 0 0 12px;
+      line-height: 1.2;
+    }
+
+    .header-rule {
+      border: 0;
+      border-top: 1.5px solid var(--rule);
+      margin: 0;
+    }
+
+    .doc-subtitle {
+      font-size: 14.5px;
+      color: var(--ink);
+      margin: 10px 0;
+      line-height: 1.45;
+    }
+
+    .doc-subtitle span.sep {
+      margin: 0 8px;
+    }
+
+    /* Inline Dotted-Leader Table of Contents */
+    .toc-box {
+      border: 1px solid var(--rule);
+      border-radius: 0;
+      padding: 16px 20px;
+      margin: 24px 0 32px;
+      background: #ffffff;
+    }
+
+    .toc-title {
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 0 0 12px;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 6px;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-item {
+      display: flex;
+      align-items: baseline;
+      margin: 5px 0;
+      font-size: 14.5px;
+    }
+
+    .toc-item.toc-unit {
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    .toc-item.toc-unit:first-child {
+      margin-top: 0;
+    }
+
+    .toc-item.toc-sub {
+      padding-left: 18px;
+      font-weight: 400;
+      font-size: 14px;
+    }
+
+    .toc-item a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .toc-item a:hover {
+      text-decoration: underline;
+    }
+
+    .toc-dots {
+      flex: 1;
+      border-bottom: 1px dotted #555555;
+      margin: 0 8px;
+      min-width: 16px;
+      transform: translateY(-3px);
+    }
+
+    .toc-tag {
+      font-family: "Computer Modern Typewriter", "CMU Typewriter Text", monospace;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    /* Headings */
+    h1.unit-heading {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 38px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--rule);
+      page-break-after: avoid;
+    }
+
+    h2.sec-heading {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 26px 0 10px;
+      page-break-after: avoid;
+    }
+
+    h3.subsec-heading {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin: 18px 0 6px;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 11px;
+      text-align: left;
+    }
+
+    ul, ol {
+      margin: 6px 0 12px;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    /* Sharp-cornered 1px solid black boxed callouts */
+    .callout {
+      border: 1px solid var(--rule);
+      border-radius: 0;
+      padding: 12px 16px;
+      margin: 14px 0 18px;
+      background: #ffffff;
+      page-break-inside: avoid;
+    }
+
+    .callout-label {
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 12.5px;
+      letter-spacing: 0.05em;
+      display: inline-block;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 7px;
+      padding-bottom: 1px;
+    }
+
+    .callout.callout-double {
+      border-left: 3.5px solid var(--rule);
+    }
+
+    .callout.callout-example {
+      background: var(--soft-bg);
+    }
+
+    .callout p:last-child,
+    .callout ul:last-child,
+    .callout ol:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Academic MCQ Bank (Selectable Exam Mode, Monochrome) */
+    .mcq-unit-heading {
+      font-size: 16.5px;
+      font-weight: 700;
+      margin: 22px 0 10px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--rule);
+      page-break-after: avoid;
+    }
+
+    .mcq-item {
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px dotted #bbbbbb;
+      page-break-inside: avoid;
+    }
+
+    .mcq-item:last-of-type {
+      border-bottom: 0;
+    }
+
+    .mcq-stem {
+      font-weight: 700;
+      margin-bottom: 7px;
+      font-size: 14.5px;
+    }
+
+    .mcq-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 12px;
+      padding-left: 8px;
+    }
+
+    .mcq-opt {
+      appearance: none;
+      text-align: left;
+      background: #ffffff;
+      color: #000000;
+      border: 1px solid #aaaaaa;
+      border-radius: 0;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: border-color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .mcq-opt:hover {
+      border-color: #000000;
+      background: #f8f8f8;
+    }
+
+    .mcq-opt.is-selected {
+      border: 2px solid #000000;
+      background: #ebebeb;
+      font-weight: 700;
+    }
+
+    .mcq-opt.is-correct {
+      border: 2px solid #000000;
+      background: #e6e6e6;
+      font-weight: 700;
+    }
+
+    .mcq-opt.is-wrong {
+      border: 1.5px dashed #000000;
+      background: #ffffff;
+      text-decoration: line-through;
+      color: #555555;
+    }
+
+    .mcq-status {
+      display: none;
+      margin-top: 7px;
+      padding: 6px 10px;
+      border-left: 2.5px solid #000000;
+      background: #fafafa;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .mcq-status.visible {
+      display: block;
+    }
+
+    .mcq-submit-box {
+      border: 1.5px solid var(--rule);
+      padding: 16px 18px;
+      margin: 24px 0 26px;
+      background: #ffffff;
+      page-break-inside: avoid;
+    }
+
+    .mcq-submit-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .exam-btn {
+      appearance: none;
+      background: #000000;
+      color: #ffffff;
+      border: 1px solid #000000;
+      border-radius: 0;
+      padding: 8px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .exam-btn:hover {
+      background: #222222;
+    }
+
+    .exam-btn.secondary {
+      background: #ffffff;
+      color: #000000;
+      font-weight: 400;
+    }
+
+    .exam-btn.secondary:hover {
+      background: #f0f0f0;
+    }
+
+    .mcq-progress-note {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-left: auto;
+      font-family: "Computer Modern Typewriter", "CMU Typewriter Text", monospace;
+    }
+
+    .mcq-result-summary {
+      display: none;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .mcq-result-summary.visible {
+      display: block;
+    }
+
+    .result-headline {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      font-size: 13.5px;
+      font-family: "Computer Modern Typewriter", "CMU Typewriter Text", monospace;
+    }
+
+    .result-cell {
+      border: 1px solid var(--rule);
+      padding: 6px 8px;
+      text-align: center;
+      background: #fafafa;
+    }
+
+    .result-missed {
+      margin-top: 9px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Equation display spacing */
+    .eq-block {
+      margin: 10px 0 14px;
+      overflow-x: auto;
+      padding: 2px 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 18px;
+      page-break-inside: avoid;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--rule);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--table-head);
+      font-weight: 700;
+    }
+
+    /* Inline boxed flowcharts */
+    .flowchart-box {
+      border: 1px solid var(--rule);
+      padding: 16px 14px;
+      margin: 16px 0 20px;
+      background: #ffffff;
+      page-break-inside: avoid;
+    }
+
+    .flowchart-caption {
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      margin-top: 10px;
+      color: var(--ink);
+    }
+
+    .flow-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .flow-node {
+      border: 1px solid #000000;
+      padding: 7px 11px;
+      text-align: center;
+      background: #ffffff;
+      font-size: 13.5px;
+      line-height: 1.35;
+      min-width: 112px;
+    }
+
+    .flow-node strong {
+      display: block;
+      font-size: 13.5px;
+    }
+
+    .flow-node small {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .flow-arrow {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* SVG figures */
+    .figure-box {
+      border: 1px solid var(--rule);
+      padding: 14px;
+      margin: 16px 0 20px;
+      text-align: center;
+      background: #ffffff;
+      page-break-inside: avoid;
+    }
+
+    .figure-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .figure-caption {
+      font-size: 13px;
+      margin-top: 8px;
+      color: var(--ink-muted);
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        font-size: 11pt;
+        line-height: 1.5;
+      }
+      .page {
+        max-width: 100%;
+      }
+      .mcq-submit-box {
+        display: none !important;
+      }
+      a {
+        color: #000000 !important;
+        text-decoration: none !important;
+      }
+      .callout, .figure-box, .flowchart-box, .table-wrap {
+        page-break-inside: avoid;
+      }
+      @page {
+        size: A4;
+        margin: 16mm 15mm;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 16px 12px 48px;
+        font-size: 15px;
+      }
+      .doc-title {
+        font-size: 24px;
+      }
+      .flow-row {
+        flex-direction: column;
+      }
+      .flow-arrow {
+        transform: rotate(90deg);
+      }
+      .mcq-options {
+        grid-template-columns: 1fr;
+      }
+      .result-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .mcq-progress-note {
+        margin-left: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <!-- Centered Academic Header (No Logo Placeholder) -->
+    <header class="doc-header">
+      <h1 class="doc-title">Differential Geometry</h1>
+      <hr class="header-rule" />
+      <div class="doc-subtitle">
+        B.Sc. Mathematics (UG Third Year)<span class="sep">&bull;</span>Units I–IV
+      </div>
+      <hr class="header-rule" />
+    </header>
+
+    <div class="callout">
+      <div class="callout-label">Course Prerequisites &amp; Overview</div>
+      <p><strong>Prerequisite:</strong> UG Second Year Mathematics (Major) — multivariable calculus, vector calculus, partial derivatives, and ordinary differential equations. <strong>Unit I</strong> develops the local theory of space curves, contact order, and the fundamental planes; <strong>Unit II</strong> establishes curvature, torsion, Serret–Frenet formulae, osculating spheres, involutes/evolutes, and the first fundamental form of surfaces; <strong>Unit III</strong> treats surface tensors, orthogonal trajectories, the second fundamental form, and the Gauss–Weingarten equations; and <strong>Unit IV</strong> studies normal, principal, mean, and Gaussian curvatures, minimal surfaces, and geodesics.</p>
+    </div>
+
+    <!-- Inline Dotted-Leader Table of Contents -->
+    <nav class="toc-box" aria-label="Table of Contents">
+      <div class="toc-title">Table of Contents</div>
+      <ul class="toc-list">
+        <li class="toc-item toc-unit"><a href="#unit-1">Unit I — Local Theory of Space Curves &amp; Fundamental Planes</a><span class="toc-dots"></span><span class="toc-tag">§1</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-1-1">1.1 Space Curves, Regular, Plane &amp; Twisted Curves; Lines and Planes</a><span class="toc-dots"></span><span class="toc-tag">§1.1</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-1-2">1.2 Arc Length, Tangent Vector &amp; Order of Contact</a><span class="toc-dots"></span><span class="toc-tag">§1.2</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-1-3">1.3 Osculating Plane &amp; Curve of Intersection of Two Surfaces</a><span class="toc-dots"></span><span class="toc-tag">§1.3</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-1-4">1.4 Moving Trihedron (Tangent, Principal Normal, Binormal) &amp; Fundamental Planes</a><span class="toc-dots"></span><span class="toc-tag">§1.4</span></li>
+
+        <li class="toc-item toc-unit"><a href="#unit-2">Unit II — Curvature, Torsion, Involutes/Evolutes &amp; First Fundamental Form</a><span class="toc-dots"></span><span class="toc-tag">§2</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-2-1">2.1 Curvature, Torsion, Serret–Frenet Formulae &amp; Direction Cosines</a><span class="toc-dots"></span><span class="toc-tag">§2.1</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-2-2">2.2 Osculating Sphere, Involutes &amp; Evolutes of Curves</a><span class="toc-dots"></span><span class="toc-tag">§2.2</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-2-3">2.3 Surfaces: Regular Points, Singularities, Parameter Transformations &amp; Tangent Plane</a><span class="toc-dots"></span><span class="toc-tag">§2.3</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-2-4">2.4 First Fundamental Form, Arc Length &amp; Angle Between Curves on a Surface</a><span class="toc-dots"></span><span class="toc-tag">§2.4</span></li>
+
+        <li class="toc-item toc-unit"><a href="#unit-3">Unit III — Special Tensors, Orthogonal Trajectories, Second Form &amp; Weingarten Equations</a><span class="toc-dots"></span><span class="toc-tag">§3</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-3-1">3.1 Special Surface Tensors &amp; Properties</a><span class="toc-dots"></span><span class="toc-tag">§3.1</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-3-2">3.2 Orthogonal Trajectories &amp; Their Differential Equation</a><span class="toc-dots"></span><span class="toc-tag">§3.2</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-3-3">3.3 Second Fundamental Form &amp; Geometric Interpretation</a><span class="toc-dots"></span><span class="toc-tag">§3.3</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-3-4">3.4 Gauss and Weingarten Equations &amp; Derived Identities</a><span class="toc-dots"></span><span class="toc-tag">§3.4</span></li>
+
+        <li class="toc-item toc-unit"><a href="#unit-4">Unit IV — Curvature of Surfaces, Minimal Surfaces &amp; Geodesics</a><span class="toc-dots"></span><span class="toc-tag">§4</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-4-1">4.1 Normal Curvature &amp; Meusnier's Theorem</a><span class="toc-dots"></span><span class="toc-tag">§4.1</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-4-2">4.2 Principal Directions, Principal Curvatures &amp; Euler's Theorem</a><span class="toc-dots"></span><span class="toc-tag">§4.2</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-4-3">4.3 Mean Curvature, Gaussian Curvature &amp; Minimal Surfaces</a><span class="toc-dots"></span><span class="toc-tag">§4.3</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-4-4">4.4 Geodesics &amp; Differential Equations of Geodesics on a Surface</a><span class="toc-dots"></span><span class="toc-tag">§4.4</span></li>
+
+        <li class="toc-item toc-unit"><a href="#sec-summary">Summary of Properties &amp; Formulas</a><span class="toc-dots"></span><span class="toc-tag">§5</span></li>
+        <li class="toc-item toc-unit"><a href="#sec-mcq-bank">Multiple-Choice Questions (Units I–IV)</a><span class="toc-dots"></span><span class="toc-tag">§6</span></li>
+        <li class="toc-item toc-sub"><a href="#mcq-u1">Unit I — Questions 1–15</a><span class="toc-dots"></span><span class="toc-tag">Q1–15</span></li>
+        <li class="toc-item toc-sub"><a href="#mcq-u2">Unit II — Questions 16–30</a><span class="toc-dots"></span><span class="toc-tag">Q16–30</span></li>
+        <li class="toc-item toc-sub"><a href="#mcq-u3">Unit III — Questions 31–45</a><span class="toc-dots"></span><span class="toc-tag">Q31–45</span></li>
+        <li class="toc-item toc-sub"><a href="#mcq-u4">Unit IV — Questions 46–60</a><span class="toc-dots"></span><span class="toc-tag">Q46–60</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-mcq-submit">Submit &amp; Check Answers</a><span class="toc-dots"></span><span class="toc-tag">Check</span></li>
+      </ul>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- UNIT I                                                              -->
+    <!-- =================================================================== -->
+    <h1 class="unit-heading" id="unit-1">Unit I: Local Theory of Space Curves &amp; Fundamental Planes</h1>
+
+    <div class="callout">
+      <div class="callout-label">Motivation — Local Differential Geometry of Curves</div>
+      <p>Differential geometry studies the local geometric properties of curves and surfaces in $\mathbb{R}^3$—properties that depend only on an arbitrarily small neighbourhood of a point and remain invariant under rigid Euclidean motions (translations and rotations). At each regular point of a space curve, derivatives of the position vector determine a canonical orthonormal frame $(\mathbf{t}, \mathbf{n}, \mathbf{b})$ and three mutually orthogonal planes.</p>
+    </div>
+
+    <h2 class="sec-heading" id="sec-1-1">1.1 Space Curves, Regular, Plane &amp; Twisted Curves; Lines and Planes</h2>
+    <p>A <strong>space curve</strong> $C$ in $\mathbb{R}^3$ is represented parametrically by a vector-valued function $\mathbf{r}: I \to \mathbb{R}^3$ of class $C^k$ ($k \ge 3$):</p>
+    <div class="eq-block">
+      $$\mathbf{r}(t) = \big(x(t),\; y(t),\; z(t)\big) = x(t)\mathbf{i} + y(t)\mathbf{j} + z(t)\mathbf{k}, \qquad t \in I \subseteq \mathbb{R}.$$
+    </div>
+    <p>Equivalently, a space curve may be specified implicitly as the <strong>curve of intersection of two surfaces</strong> $F(x,y,z) = 0$ and $G(x,y,z) = 0$, provided $\nabla F \times \nabla G \neq \mathbf{0}$.</p>
+    <ul>
+      <li><strong>Regular point &amp; regular curve:</strong> A point $t_0$ is <em>regular</em> if $\mathbf{r}'(t_0) \neq \mathbf{0}$; otherwise it is a <em>singular point</em>. A curve is <strong>regular</strong> if $\mathbf{r}'(t) \neq \mathbf{0}$ for all $t \in I$.</li>
+      <li><strong>Plane curve vs. twisted (skew) curve:</strong> A curve is a <strong>plane curve</strong> if it lies entirely in a single fixed plane ($\mathbf{r}(t)\cdot \mathbf{a} = d$, equivalently $[\mathbf{r}', \mathbf{r}'', \mathbf{r}'''] = 0$ everywhere). A space curve that does not lie in any single plane is a <strong>twisted (or skew) curve</strong> (e.g., a circular helix or twisted cubic).</li>
+      <li><strong>Equation of a straight line</strong> through $\mathbf{r}_0 = (x_0, y_0, z_0)$ parallel to $\mathbf{a} = (l, m, n)$:
+        $$\mathbf{R} = \mathbf{r}_0 + \lambda \mathbf{a} \quad \Longleftrightarrow \quad \frac{X - x_0}{l} = \frac{Y - y_0}{m} = \frac{Z - z_0}{n}.$$
+      </li>
+      <li><strong>Equation of a plane</strong> through $\mathbf{r}_0$ with normal vector $\mathbf{N} = (A, B, C)$:
+        $$(\mathbf{R} - \mathbf{r}_0)\cdot \mathbf{N} = 0 \quad \Longleftrightarrow \quad A(X - x_0) + B(Y - y_0) + C(Z - z_0) = 0.$$
+      </li>
+    </ul>
+
+    <h2 class="sec-heading" id="sec-1-2">1.2 Arc Length, Tangent Vector &amp; Order of Contact</h2>
+    <p>The <strong>arc length</strong> $s$ measured along a regular curve $\mathbf{r}(t)$ from $t = t_0$ to $t$ is:</p>
+    <div class="eq-block">
+      $$s(t) = \int_{t_0}^{t} |\mathbf{r}'(u)|\,du = \int_{t_0}^{t} \sqrt{\left(\frac{dx}{du}\right)^2 + \left(\frac{dy}{du}\right)^2 + \left(\frac{dz}{du}\right)^2}\,du, \qquad \frac{ds}{dt} = |\mathbf{r}'(t)| > 0.$$
+    </div>
+    <p>Because $\frac{ds}{dt} > 0$, $s$ is a strictly increasing smooth function of $t$ and serves as the <strong>natural parameter</strong>. Denoting derivatives with respect to $s$ by primes ($\mathbf{r}' = \frac{d\mathbf{r}}{ds}$) and with respect to an arbitrary parameter $t$ by dots ($\dot{\mathbf{r}} = \frac{d\mathbf{r}}{dt}$):</p>
+    <div class="eq-block">
+      $$\text{Unit tangent vector:}\quad \mathbf{t} = \frac{d\mathbf{r}}{ds} = \frac{\dot{\mathbf{r}}}{|\dot{\mathbf{r}}|}, \qquad |\mathbf{t}| = 1 \implies \mathbf{t}\cdot\mathbf{t}' = 0.$$
+      $$\text{Equation of tangent line at } \mathbf{r}_0:\quad \mathbf{R} = \mathbf{r}_0 + \lambda \mathbf{t} \quad \text{or} \quad \frac{X - x_0}{\dot{x}} = \frac{Y - y_0}{\dot{y}} = \frac{Z - z_0}{\dot{z}}.$$
+    </div>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 1.1 — Arc Length &amp; Unit Tangent of a Circular Helix</div>
+      <p><strong>Problem:</strong> For the circular helix $\mathbf{r}(t) = (a\cos t,\; a\sin t,\; b t)$ ($a > 0$), compute the arc length $s$ measured from $t = 0$, reparameterize in terms of $s$, and find the unit tangent $\mathbf{t}$.</p>
+      <p><strong>Solution:</strong> $\dot{\mathbf{r}}(t) = (-a\sin t,\; a\cos t,\; b)$, so $|\dot{\mathbf{r}}(t)| = \sqrt{a^2\sin^2 t + a^2\cos^2 t + b^2} = \sqrt{a^2 + b^2} = c$ (constant). Hence:</p>
+      <div class="eq-block">
+        $$s(t) = \int_0^t c\,du = c t \implies t = \frac{s}{c}, \qquad \mathbf{r}(s) = \left(a\cos\frac{s}{c},\; a\sin\frac{s}{c},\; \frac{b s}{c}\right), \qquad \mathbf{t}(s) = \frac{1}{c}\left(-a\sin\frac{s}{c},\; a\cos\frac{s}{c},\; b\right).$$
+      </div>
+    </div>
+
+    <h3 class="subsec-heading">Order of Contact Between a Curve and a Surface</h3>
+    <p>Let a curve $\mathbf{r}(t)$ intersect a surface $F(x,y,z) = 0$ at $t = t_0$, and define the composite function $g(t) = F\big(x(t), y(t), z(t)\big)$. The curve and the surface are said to have <strong>contact of order $n$</strong> at $t = t_0$ if:</p>
+    <div class="eq-block">
+      $$g(t_0) = g'(t_0) = g''(t_0) = \dots = g^{(n)}(t_0) = 0 \qquad \text{and} \qquad g^{(n+1)}(t_0) \neq 0.$$
+    </div>
+    <ul>
+      <li><strong>Order $0$:</strong> Simple intersection ($g(t_0)=0, g'(t_0)\neq 0$).</li>
+      <li><strong>Order $1$:</strong> Tangency ($g(t_0)=g'(t_0)=0, g''(t_0)\neq 0$ — 2 coincident points).</li>
+      <li><strong>Order $2$:</strong> Osculation with a plane ($g=g'=g''=0, g'''\neq 0$ — 3 coincident points).</li>
+      <li><strong>Order $3$:</strong> Osculation with a sphere ($g=g'=g''=g'''=0, g^{(4)}\neq 0$ — 4 coincident points).</li>
+    </ul>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 1.2 — Order of Contact Between a Curve and a Surface</div>
+      <p><strong>Problem:</strong> Find the order of contact at $t = 0$ between the curve $\mathbf{r}(t) = (t,\; t^2,\; t^3)$ and the parabolic cylinder $F(x,y,z) = y - x^2 = 0$, and with the plane $z = 0$.</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li>For $F(x,y,z) = y - x^2$: $g(t) = t^2 - t^2 \equiv 0$, so the curve lies entirely on the surface (infinite order of contact).</li>
+        <li>For $F(x,y,z) = z$: $g(t) = t^3$. Evaluating derivatives at $t = 0$: $g(0) = 0$, $g'(0) = 0$, $g''(0) = 0$, while $g'''(0) = 6 \neq 0$. Thus the curve has <strong>contact of order $2$</strong> with the plane $z = 0$ at the origin.</li>
+      </ol>
+    </div>
+
+    <h2 class="sec-heading" id="sec-1-3">1.3 Osculating Plane &amp; Curve of Intersection of Two Surfaces</h2>
+    <p>The <strong>osculating plane</strong> at a point $P(\mathbf{r})$ of a space curve is the limiting position of the plane passing through $P$ and two neighbouring points $Q, R$ on the curve as $Q, R \to P$ (equivalently, the plane having contact of order at least $2$ with the curve at $P$). Its vector and determinant equations are:</p>
+    <div class="eq-block">
+      $$[\mathbf{R} - \mathbf{r},\; \dot{\mathbf{r}},\; \ddot{\mathbf{r}}] = 0 \quad \Longleftrightarrow \quad \begin{vmatrix} X - x & Y - y & Z - z \\ \dot{x} & \dot{y} & \dot{z} \\ \ddot{x} & \ddot{y} & \ddot{z} \end{vmatrix} = 0.$$
+    </div>
+
+    <h3 class="subsec-heading">Osculating Plane at a Point of Intersection of Two Surfaces</h3>
+    <p>Let $C$ be the curve of intersection of $F(x,y,z) = 0$ and $G(x,y,z) = 0$. Differentiating both equations twice along $C$ gives:</p>
+    <div class="eq-block">
+      $$\nabla F \cdot d\mathbf{r} = 0, \qquad \nabla G \cdot d\mathbf{r} = 0,$$
+      $$\nabla F \cdot d^2\mathbf{r} + d\mathbf{r}^T H_F\, d\mathbf{r} = 0, \qquad \nabla G \cdot d^2\mathbf{r} + d\mathbf{r}^T H_G\, d\mathbf{r} = 0,$$
+    </div>
+    <p>where $H_F$ and $H_G$ are the Hessian matrices of $F$ and $G$. Any plane containing the tangent $d\mathbf{r}$ is a linear combination $\lambda\, \nabla F \cdot (\mathbf{R} - \mathbf{r}) + \mu\, \nabla G \cdot (\mathbf{R} - \mathbf{r}) = 0$. Requiring this plane to contain $d^2\mathbf{r}$ determines the ratio $\lambda : \mu = (d\mathbf{r}^T H_G\, d\mathbf{r}) : (-d\mathbf{r}^T H_F\, d\mathbf{r})$, yielding the osculating plane:</p>
+    <div class="eq-block">
+      $$(d\mathbf{r}^T H_G\, d\mathbf{r})\,\nabla F \cdot (\mathbf{R} - \mathbf{r}) - (d\mathbf{r}^T H_F\, d\mathbf{r})\,\nabla G \cdot (\mathbf{R} - \mathbf{r}) = 0.$$
+    </div>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 1.3 — Osculating Plane of the Twisted Cubic</div>
+      <p><strong>Problem:</strong> Find the equation of the osculating plane at an arbitrary point $t$ on the twisted cubic $\mathbf{r}(t) = (t,\; t^2,\; t^3)$.</p>
+      <p><strong>Solution:</strong> Here $\dot{\mathbf{r}} = (1,\; 2t,\; 3t^2)$ and $\ddot{\mathbf{r}} = (0,\; 2,\; 6t)$. Evaluating the determinant $[\mathbf{R}-\mathbf{r}, \dot{\mathbf{r}}, \ddot{\mathbf{r}}] = 0$:</p>
+      <div class="eq-block">
+        $$\begin{vmatrix} X - t & Y - t^2 & Z - t^3 \\ 1 & 2t & 3t^2 \\ 0 & 2 & 6t \end{vmatrix} = 0 \implies 6t^2(X - t) - 6t(Y - t^2) + 2(Z - t^3) = 0 \implies 3t^2 X - 3t Y + Z = t^3.$$
+      </div>
+    </div>
+
+    <h2 class="sec-heading" id="sec-1-4">1.4 Moving Trihedron &amp; Fundamental Planes</h2>
+    <p>At every point of a curve with $\mathbf{t}' = \frac{d\mathbf{t}}{ds} \neq \mathbf{0}$, three mutually orthogonal unit vectors form the <strong>Frenet moving trihedron</strong> $(\mathbf{t}, \mathbf{n}, \mathbf{b})$:</p>
+    <ul>
+      <li><strong>Unit Tangent $\mathbf{t}$:</strong> $\mathbf{t} = \dfrac{d\mathbf{r}}{ds} = \dfrac{\dot{\mathbf{r}}}{|\dot{\mathbf{r}}|}$.</li>
+      <li><strong>Unit Principal Normal $\mathbf{n}$:</strong> Unit vector in the direction of $\mathbf{t}'$: $\mathbf{n} = \dfrac{\mathbf{t}'}{|\mathbf{t}'|}$, orthogonal to $\mathbf{t}$ and lying in the osculating plane.</li>
+      <li><strong>Unit Binormal $\mathbf{b}$:</strong> $\mathbf{b} = \mathbf{t} \times \mathbf{n} = \dfrac{\dot{\mathbf{r}} \times \ddot{\mathbf{r}}}{|\dot{\mathbf{r}} \times \ddot{\mathbf{r}}|}$, normal to the osculating plane.</li>
+    </ul>
+
+    <div class="figure-box">
+      <svg viewBox="0 0 720 215" width="680" height="203" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Moving Frenet trihedron and the three fundamental planes">
+        <defs>
+          <marker id="dg-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000" />
+          </marker>
+        </defs>
+        <!-- Left: 3D Trihedron -->
+        <g transform="translate(20, 10)">
+          <text x="155" y="14" text-anchor="middle" font-size="13.5" font-weight="700">Moving Trihedron (t, n, b)</text>
+          <!-- Osculating plane parallelogram -->
+          <polygon points="65,145 225,145 275,95 115,95" fill="#f4f4f4" stroke="#000" stroke-width="1" stroke-dasharray="4,3" />
+          <text x="200" y="138" font-size="11.5" fill="#333">Osculating Plane</text>
+          <!-- Space curve -->
+          <path d="M 45 155 Q 145 115 265 118" fill="none" stroke="#000" stroke-width="1.6" />
+          <!-- Point P -->
+          <circle cx="150" cy="122" r="3.5" fill="#000" />
+          <text x="136" y="138" font-size="12.5" font-weight="700">P</text>
+          <!-- Tangent t -->
+          <line x1="150" y1="122" x2="245" y2="112" stroke="#000" stroke-width="2" marker-end="url(#dg-arr)" />
+          <text x="252" y="114" font-size="13" font-weight="700">t</text>
+          <!-- Principal normal n -->
+          <line x1="150" y1="122" x2="195" y2="85" stroke="#000" stroke-width="2" marker-end="url(#dg-arr)" />
+          <text x="200" y="83" font-size="13" font-weight="700">n</text>
+          <!-- Binormal b -->
+          <line x1="150" y1="122" x2="150" y2="35" stroke="#000" stroke-width="2" marker-end="url(#dg-arr)" />
+          <text x="157" y="40" font-size="13" font-weight="700">b = t × n</text>
+        </g>
+
+        <line x1="350" y1="12" x2="350" y2="200" stroke="#999" stroke-width="1" stroke-dasharray="3,3" />
+
+        <!-- Right: Table of the 3 planes -->
+        <g transform="translate(372, 22)">
+          <text x="160" y="10" text-anchor="middle" font-size="13.5" font-weight="700">Three Fundamental Planes at P(r)</text>
+          <rect x="6" y="24" width="318" height="44" fill="#fff" stroke="#000" stroke-width="1" />
+          <text x="16" y="43" font-size="12.5" font-weight="700">Osculating Plane</text>
+          <text x="16" y="60" font-size="12">Contains t, n  |  Normal: b  |  (R − r)·b = 0</text>
+
+          <rect x="6" y="78" width="318" height="44" fill="#fff" stroke="#000" stroke-width="1" />
+          <text x="16" y="97" font-size="12.5" font-weight="700">Normal Plane</text>
+          <text x="16" y="114" font-size="12">Contains n, b  |  Normal: t  |  (R − r)·t = 0</text>
+
+          <rect x="6" y="132" width="318" height="44" fill="#fff" stroke="#000" stroke-width="1" />
+          <text x="16" y="151" font-size="12.5" font-weight="700">Rectifying Plane</text>
+          <text x="16" y="168" font-size="12">Contains t, b  |  Normal: n  |  (R − r)·n = 0</text>
+        </g>
+      </svg>
+      <div class="figure-caption">Figure 1.1: The Frenet moving trihedron $(\mathbf{t}, \mathbf{n}, \mathbf{b})$ and the three mutually orthogonal fundamental planes at a regular point $P$.</div>
+    </div>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 1.4 — Normal &amp; Rectifying Planes and Intersection of Two Surfaces</div>
+      <p><strong>Problem:</strong> For the curve of intersection of the sphere $F = x^2 + y^2 + z^2 - 2 = 0$ and the cylinder $G = x^2 + y^2 - 1 = 0$ at $P(1, 0, 1)$, find the tangent line and the normal plane.</p>
+      <p><strong>Solution:</strong> At $P(1,0,1)$, $\nabla F = (2x, 2y, 2z) = (2, 0, 2)$ and $\nabla G = (2x, 2y, 0) = (2, 0, 0)$. The tangent direction is parallel to $\nabla F \times \nabla G = (0, 4, 0)$, so the unit tangent is $\mathbf{t} = (0, 1, 0)$.</p>
+      <ul>
+        <li><strong>Tangent line:</strong> $\mathbf{R} = (1, 0, 1) + \lambda(0, 1, 0) \iff X = 1,\; Z = 1$.</li>
+        <li><strong>Normal plane:</strong> $(\mathbf{R} - \mathbf{r}_0)\cdot \mathbf{t} = 0 \implies 0(X-1) + 1(Y-0) + 0(Z-1) = 0 \implies Y = 0$.</li>
+      </ul>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- UNIT II                                                             -->
+    <!-- =================================================================== -->
+    <h1 class="unit-heading" id="unit-2">Unit II: Curvature, Torsion, Involutes/Evolutes &amp; First Fundamental Form</h1>
+
+    <h2 class="sec-heading" id="sec-2-1">2.1 Curvature, Torsion, Serret–Frenet Formulae &amp; Direction Cosines</h2>
+    <p><strong>Curvature $\kappa$</strong> measures the rate of turning of the tangent vector $\mathbf{t}$ with respect to arc length $s$, while <strong>torsion $\tau$</strong> measures the rate at which the osculating plane turns (rate of rotation of the binormal $\mathbf{b}$):</p>
+    <div class="eq-block">
+      $$\kappa = |\mathbf{t}'| \ge 0, \qquad \rho = \frac{1}{\kappa} \;\; (\text{radius of curvature}), \qquad \sigma = \frac{1}{\tau} \;\; (\text{radius of torsion}).$$
+    </div>
+
+    <div class="callout callout-double">
+      <div class="callout-label">Theorem — Serret–Frenet Formulae</div>
+      <p>Along any regular space curve parameterized by arc length $s$ with $\kappa > 0$, the derivatives of $(\mathbf{t}, \mathbf{n}, \mathbf{b})$ satisfy the skew-symmetric system:</p>
+      <div class="eq-block">
+        $$\frac{d\mathbf{t}}{ds} = \kappa\mathbf{n}, \qquad \frac{d\mathbf{n}}{ds} = \tau\mathbf{b} - \kappa\mathbf{t}, \qquad \frac{d\mathbf{b}}{ds} = -\tau\mathbf{n}.$$
+      </div>
+      <p>Equivalently, introducing the <strong>Darboux vector</strong> $\mathbf{d} = \tau\mathbf{t} + \kappa\mathbf{b}$, all three equations compress to $\mathbf{t}' = \mathbf{d}\times\mathbf{t}$, $\mathbf{n}' = \mathbf{d}\times\mathbf{n}$, $\mathbf{b}' = \mathbf{d}\times\mathbf{b}$.</p>
+    </div>
+
+    <h3 class="subsec-heading">Formulas for Arbitrary Parameter $t$ &amp; Direction Cosines</h3>
+    <div class="eq-block">
+      $$\kappa = \frac{|\dot{\mathbf{r}} \times \ddot{\mathbf{r}}|}{|\dot{\mathbf{r}}|^3}, \qquad \tau = \frac{[\dot{\mathbf{r}},\; \ddot{\mathbf{r}},\; \dddot{\mathbf{r}}]}{|\dot{\mathbf{r}} \times \ddot{\mathbf{r}}|^2} = \frac{[\mathbf{r}',\; \mathbf{r}'',\; \mathbf{r}''']}{\kappa^2}.$$
+      $$\text{Direction cosines:}\quad \mathbf{t} = \frac{\dot{\mathbf{r}}}{|\dot{\mathbf{r}}|}, \qquad \mathbf{b} = \frac{\dot{\mathbf{r}} \times \ddot{\mathbf{r}}}{|\dot{\mathbf{r}} \times \ddot{\mathbf{r}}|}, \qquad \mathbf{n} = \mathbf{b} \times \mathbf{t} = \frac{(\dot{\mathbf{r}} \times \ddot{\mathbf{r}}) \times \dot{\mathbf{r}}}{|\dot{\mathbf{r}} \times \ddot{\mathbf{r}}|\,|\dot{\mathbf{r}}|}.$$
+    </div>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 2.1 — Curvature, Torsion &amp; Frenet Vectors of a Circular Helix</div>
+      <p><strong>Problem:</strong> Compute $\kappa$, $\tau$, $\mathbf{n}$, and $\mathbf{b}$ for the circular helix $\mathbf{r}(t) = (a\cos t,\; a\sin t,\; bt)$ ($a > 0$).</p>
+      <p><strong>Solution:</strong> With $c = \sqrt{a^2+b^2}$, $\dot{\mathbf{r}} = (-a\sin t, a\cos t, b)$, $\ddot{\mathbf{r}} = (-a\cos t, -a\sin t, 0)$, $\dddot{\mathbf{r}} = (a\sin t, -a\cos t, 0)$.</p>
+      <div class="eq-block">
+        $$\dot{\mathbf{r}} \times \ddot{\mathbf{r}} = (ab\sin t,\; -ab\cos t,\; a^2), \qquad |\dot{\mathbf{r}} \times \ddot{\mathbf{r}}| = a\sqrt{b^2 + a^2} = ac, \qquad [\dot{\mathbf{r}}, \ddot{\mathbf{r}}, \dddot{\mathbf{r}}] = a^2 b.$$
+        $$\kappa = \frac{ac}{c^3} = \frac{a}{a^2+b^2}, \qquad \tau = \frac{a^2 b}{a^2 c^2} = \frac{b}{a^2+b^2}, \qquad \mathbf{b} = \frac{1}{c}(b\sin t,\; -b\cos t,\; a), \qquad \mathbf{n} = (-\cos t,\; -\sin t,\; 0).$$
+      </div>
+      <p>Notice that $\kappa/\tau = a/b$ is constant, characterizing a general cylindrical helix (Lancret's theorem).</p>
+    </div>
+
+    <h2 class="sec-heading" id="sec-2-2">2.2 Osculating Sphere, Involutes &amp; Evolutes of Curves</h2>
+    <h3 class="subsec-heading">Osculating Sphere (Sphere of Curvature)</h3>
+    <p>The <strong>osculating sphere</strong> at a point $P(\mathbf{r})$ is the sphere having contact of order at least $3$ with the curve ($g(s) = g'(s) = g''(s) = g'''(s) = 0$ where $g(s) = |\mathbf{r}(s) - \mathbf{c}|^2 - R^2$). Setting $\mathbf{c} - \mathbf{r} = \alpha\mathbf{t} + \beta\mathbf{n} + \gamma\mathbf{b}$ and differentiating three times via Serret–Frenet gives $\alpha = 0$, $\beta = \rho$, and $\gamma = \sigma\rho'$:</p>
+    <div class="eq-block">
+      $$\text{Centre:}\quad \mathbf{c} = \mathbf{r} + \rho\mathbf{n} + \sigma\rho'\mathbf{b}, \qquad\qquad \text{Radius:}\quad R = \sqrt{\rho^2 + (\sigma\rho')^2}.$$
+    </div>
+    <p><em>Remark:</em> A curve lies on a sphere if and only if $\mathbf{c}$ is fixed, which yields the necessary and sufficient condition $\dfrac{\rho}{\sigma} + \dfrac{d}{ds}(\sigma\rho') = 0$ (assuming $\tau \neq 0, \rho' \neq 0$).</p>
+
+    <h3 class="subsec-heading">Involutes and Evolutes of Space Curves</h3>
+    <ul>
+      <li><strong>Involute:</strong> A curve $C_1$ cutting all tangent lines of a given curve $C$ orthogonally. Setting $\mathbf{r}_1(s) = \mathbf{r}(s) + \lambda(s)\mathbf{t}(s)$ and imposing $\mathbf{r}_1'\cdot\mathbf{t} = 0$ gives $1 + \lambda' = 0 \implies \lambda = c - s$:
+        $$\mathbf{r}_1(s) = \mathbf{r}(s) + (c - s)\mathbf{t}(s), \qquad \mathbf{r}_1'(s) = (c - s)\kappa\mathbf{n}(s) \;\; (\text{tangent to } C_1 \parallel \mathbf{n}).$$
+      </li>
+      <li><strong>Evolute:</strong> A curve $C_2$ whose tangents are normal lines to $C$ (so $C$ is an involute of $C_2$). Writing $\mathbf{r}_2(s) = \mathbf{r}(s) + \rho\mathbf{n}(s) + \rho\cot\psi\,\mathbf{b}(s)$, the condition that $\mathbf{r}_2'$ be parallel to $\mathbf{r}_2 - \mathbf{r}$ yields $\dfrac{d\psi}{ds} = \tau$, so $\psi(s) = \int \tau\,ds + c_0$. For a plane curve ($\tau = 0$), taking $\cot\psi = 0$ gives the locus of centres of curvature $\mathbf{r}_2 = \mathbf{r} + \rho\mathbf{n}$.</li>
+    </ul>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 2.2 — Osculating Sphere of a Circular Helix &amp; Involute of a Circle</div>
+      <p><strong>(a) Osculating sphere of a circular helix:</strong> Since $\kappa = \frac{a}{a^2+b^2}$ is constant, $\rho = \frac{a^2+b^2}{a}$ is constant, so $\rho' = 0$. Thus the centre is $\mathbf{c} = \mathbf{r} + \rho\mathbf{n}$ and the radius is simply $R = \rho = \dfrac{a^2+b^2}{a}$ (equal to the radius of curvature).</p>
+      <p><strong>(b) Involute of the circle $\mathbf{r}(s) = (a\cos(s/a),\, a\sin(s/a),\, 0)$:</strong> Here $\mathbf{t} = (-\sin(s/a),\, \cos(s/a),\, 0)$. Taking $c = 0$ in $\mathbf{r}_1 = \mathbf{r} + (c-s)\mathbf{t}$ with $\theta = s/a$:</p>
+      <div class="eq-block">
+        $$\mathbf{r}_1(\theta) = \big(a(\cos\theta + \theta\sin\theta),\; a(\sin\theta - \theta\cos\theta),\; 0\big).$$
+      </div>
+    </div>
+
+    <h2 class="sec-heading" id="sec-2-3">2.3 Surfaces: Regular Points, Singularities, Parameter Transformations &amp; Tangent Plane</h2>
+    <p>A <strong>parametric surface</strong> $S$ in $\mathbb{R}^3$ is represented by a smooth vector function $\mathbf{r} = \mathbf{r}(u, v) = (x(u,v), y(u,v), z(u,v))$ on a domain $D \subseteq \mathbb{R}^2$. A <strong>curve on the surface</strong> is defined by expressing $u = u(t)$, $v = v(t)$, yielding $\mathbf{r}(t) = \mathbf{r}(u(t), v(t))$.</p>
+    <ul>
+      <li><strong>Parametric curves:</strong> Curves $v = \text{const}$ (<em>$u$-curves</em>, tangent $\mathbf{r}_u = \frac{\partial\mathbf{r}}{\partial u}$) and $u = \text{const}$ (<em>$v$-curves</em>, tangent $\mathbf{r}_v = \frac{\partial\mathbf{r}}{\partial v}$).</li>
+      <li><strong>Regular point &amp; singularities:</strong> A point $P$ is <strong>regular</strong> if $\mathbf{r}_u \times \mathbf{r}_v \neq \mathbf{0}$ (equivalently $EG - F^2 > 0$). Points where $\mathbf{r}_u \times \mathbf{r}_v = \mathbf{0}$ are <strong>singular points</strong> (e.g., the apex of a cone or the poles of a sphere in spherical coordinates).</li>
+      <li><strong>Admissible transformation of parameters:</strong> $u = u(\bar{u}, \bar{v})$, $v = v(\bar{u}, \bar{v})$ is admissible if the Jacobian $\dfrac{\partial(u,v)}{\partial(\bar{u},\bar{v})} \neq 0$, ensuring $\mathbf{r}_{\bar{u}} \times \mathbf{r}_{\bar{v}} = \dfrac{\partial(u,v)}{\partial(\bar{u},\bar{v})}(\mathbf{r}_u \times \mathbf{r}_v) \neq \mathbf{0}$.</li>
+      <li><strong>Unit surface normal $\mathbf{N}$:</strong> $\mathbf{N} = \dfrac{\mathbf{r}_u \times \mathbf{r}_v}{|\mathbf{r}_u \times \mathbf{r}_v|} = \dfrac{\mathbf{r}_u \times \mathbf{r}_v}{\sqrt{EG - F^2}}$.</li>
+      <li><strong>Tangent plane &amp; normal line at $P(\mathbf{r}_0)$:</strong>
+        $$\text{Tangent plane:}\quad (\mathbf{R} - \mathbf{r}_0)\cdot \mathbf{N} = 0 \iff [\mathbf{R} - \mathbf{r}_0,\; \mathbf{r}_u,\; \mathbf{r}_v] = 0.$$
+        $$\text{Normal line:}\quad \mathbf{R} = \mathbf{r}_0 + \lambda \mathbf{N}.$$
+      </li>
+    </ul>
+
+    <div class="figure-box">
+      <svg viewBox="0 0 700 190" width="660" height="179" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Parametric surface patch, parametric curves, tangent plane and normal vector">
+        <defs>
+          <marker id="dg-arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#000" />
+          </marker>
+        </defs>
+        <!-- Surface patch -->
+        <path d="M 90 145 Q 240 105 420 138 Q 495 100 570 68 Q 400 38 220 75 Q 150 108 90 145 Z" fill="#fafafa" stroke="#000" stroke-width="1.4" />
+        <!-- u-curve and v-curve through P -->
+        <path d="M 155 112 Q 305 84 485 104" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="4,3" />
+        <path d="M 245 130 Q 315 88 390 54" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="4,3" />
+        <!-- Tangent plane -->
+        <polygon points="235,108 380,108 425,68 280,68" fill="none" stroke="#000" stroke-width="1" />
+        <!-- Point P -->
+        <circle cx="318" cy="92" r="3.5" fill="#000" />
+        <text x="303" y="106" font-size="12.5" font-weight="700">P</text>
+        <!-- r_u, r_v, N -->
+        <line x1="318" y1="92" x2="405" y2="92" stroke="#000" stroke-width="2" marker-end="url(#dg-arr2)" />
+        <text x="412" y="96" font-size="13" font-weight="700">r_u</text>
+        <line x1="318" y1="92" x2="365" y2="62" stroke="#000" stroke-width="2" marker-end="url(#dg-arr2)" />
+        <text x="370" y="60" font-size="13" font-weight="700">r_v</text>
+        <line x1="318" y1="92" x2="318" y2="18" stroke="#000" stroke-width="2" marker-end="url(#dg-arr2)" />
+        <text x="326" y="24" font-size="13" font-weight="700">N = (r_u × r_v) / H</text>
+        <text x="495" y="112" font-size="12" fill="#333">u-curve (v = const)</text>
+        <text x="396" y="48" font-size="12" fill="#333">v-curve (u = const)</text>
+        <text x="125" y="162" font-size="12" fill="#333">Surface S: r = r(u, v)</text>
+      </svg>
+      <div class="figure-caption">Figure 2.1: Parametric curves, tangent vectors $\mathbf{r}_u, \mathbf{r}_v$, tangent plane, and unit surface normal $\mathbf{N}$ at a regular point $P$.</div>
+    </div>
+
+    <h2 class="sec-heading" id="sec-2-4">2.4 First Fundamental Form, Arc Length &amp; Angle Between Curves on a Surface</h2>
+    <p>For an infinitesimal displacement $d\mathbf{r} = \mathbf{r}_u\,du + \mathbf{r}_v\,dv$ on a surface $S$, the squared element of arc length defines the <strong>First Fundamental Form</strong> $I$:</p>
+    <div class="eq-block">
+      $$I = ds^2 = d\mathbf{r}\cdot d\mathbf{r} = E\,du^2 + 2F\,du\,dv + G\,dv^2,$$
+      $$E = \mathbf{r}_u\cdot\mathbf{r}_u, \qquad F = \mathbf{r}_u\cdot\mathbf{r}_v, \qquad G = \mathbf{r}_v\cdot\mathbf{r}_v, \qquad H^2 = EG - F^2 = |\mathbf{r}_u \times \mathbf{r}_v|^2 > 0.$$
+    </div>
+    <ul>
+      <li><strong>Arc length of a curve $u(t), v(t)$ on $S$:</strong> $s = \displaystyle\int_{t_0}^{t_1} \sqrt{E\dot{u}^2 + 2F\dot{u}\dot{v} + G\dot{v}^2}\,dt$.</li>
+      <li><strong>Angle $\theta$ between two surface curves</strong> with tangent directions $d\mathbf{r} = \mathbf{r}_u du + \mathbf{r}_v dv$ and $\delta\mathbf{r} = \mathbf{r}_u \delta u + \mathbf{r}_v \delta v$:
+        $$\cos\theta = \frac{d\mathbf{r}\cdot\delta\mathbf{r}}{|d\mathbf{r}|\,|\delta\mathbf{r}|} = \frac{E\,du\,\delta u + F(du\,\delta v + dv\,\delta u) + G\,dv\,\delta v}{ds\,\delta s}, \qquad \sin\theta = \frac{H(du\,\delta v - dv\,\delta u)}{ds\,\delta s}.$$
+      </li>
+      <li><strong>Orthogonality condition:</strong> $E\,du\,\delta u + F(du\,\delta v + dv\,\delta u) + G\,dv\,\delta v = 0$. In particular, the parametric curves ($dv = 0$ and $\delta u = 0$) meet at angle $\omega$ with $\cos\omega = \dfrac{F}{\sqrt{EG}}$, and are orthogonal iff $F = 0$.</li>
+    </ul>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 2.3 — First Fundamental Form, Tangent Plane &amp; Angle on a Helicoid</div>
+      <p><strong>Problem:</strong> For the right helicoid $\mathbf{r}(u, v) = (u\cos v,\; u\sin v,\; c v)$ ($c > 0$), compute $E, F, G$, the unit normal $\mathbf{N}$, and the angle between the parametric curves.</p>
+      <p><strong>Solution:</strong> $\mathbf{r}_u = (\cos v,\; \sin v,\; 0)$ and $\mathbf{r}_v = (-u\sin v,\; u\cos v,\; c)$. Therefore:</p>
+      <div class="eq-block">
+        $$E = \cos^2 v + \sin^2 v = 1, \qquad F = -u\cos v\sin v + u\sin v\cos v = 0, \qquad G = u^2 + c^2, \qquad H = \sqrt{u^2 + c^2}.$$
+        $$I = du^2 + (u^2 + c^2)\,dv^2, \qquad \mathbf{N} = \frac{\mathbf{r}_u \times \mathbf{r}_v}{H} = \frac{1}{\sqrt{u^2+c^2}}(c\sin v,\; -c\cos v,\; u).$$
+      </div>
+      <p>Since $F = 0$, the parametric curves are mutually orthogonal everywhere ($\omega = \pi/2$).</p>
+    </div>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 2.4 — Angle Between Two Curves on a Sphere</div>
+      <p><strong>Problem:</strong> On the sphere of radius $a$ with $ds^2 = a^2 d\theta^2 + a^2\sin^2\theta\, d\phi^2$, find the angle $\theta_0$ between the meridian $d\phi = 0$ and the loxodrome $d\theta = \sin\theta\, d\phi$.</p>
+      <p><strong>Solution:</strong> Here $E = a^2$, $F = 0$, $G = a^2\sin^2\theta$. Let $(du, dv) = (1, 0)$ for the meridian and $(\delta u, \delta v) = (\sin\theta, 1)$ for the loxodrome:</p>
+      <div class="eq-block">
+        $$ds = a, \qquad \delta s = \sqrt{a^2\sin^2\theta + a^2\sin^2\theta} = a\sqrt{2}\sin\theta, \qquad E\,du\,\delta u + G\,dv\,\delta v = a^2\sin\theta.$$
+        $$\cos\theta_0 = \frac{a^2\sin\theta}{(a)(a\sqrt{2}\sin\theta)} = \frac{1}{\sqrt{2}} \implies \theta_0 = \frac{\pi}{4} \;\; (\text{constant along the loxodrome}).$$
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- UNIT III                                                            -->
+    <!-- =================================================================== -->
+    <h1 class="unit-heading" id="unit-3">Unit III: Special Tensors, Orthogonal Trajectories, Second Form &amp; Weingarten Equations</h1>
+
+    <h2 class="sec-heading" id="sec-3-1">3.1 Special Surface Tensors &amp; Properties</h2>
+    <p>Denoting surface parameters by $(u^1, u^2) = (u, v)$ with Greek indices $\alpha, \beta, \gamma \in \{1, 2\}$, the intrinsic geometry of a surface is governed by three fundamental surface tensors:</p>
+    <ul>
+      <li><strong>Surface Metric Tensor $a_{\alpha\beta}$ (First Fundamental Tensor):</strong> $a_{11} = E$, $a_{12} = a_{21} = F$, $a_{22} = G$, with $a = \det(a_{\alpha\beta}) = EG - F^2 > 0$. Its conjugate tensor $a^{\alpha\beta}$ satisfies $a^{\alpha\gamma} a_{\gamma\beta} = \delta^\alpha_\beta$:
+        $$a^{11} = \frac{G}{a}, \qquad a^{12} = a^{21} = -\frac{F}{a}, \qquad a^{22} = \frac{E}{a}.$$
+      </li>
+      <li><strong>Kronecker Delta $\delta^\alpha_\beta$:</strong> Mixed isotropic $(1,1)$ surface tensor with $\delta^\alpha_\alpha = 2$ and $\delta^\alpha_{\beta,\gamma} = 0$.</li>
+      <li><strong>Surface Permutation ($\epsilon$-) Tensors $\epsilon_{\alpha\beta}$ and $\epsilon^{\alpha\beta}$:</strong> Built from the permutation symbol $e_{12} = 1, e_{21} = -1, e_{11} = e_{22} = 0$:
+        $$\epsilon_{\alpha\beta} = \sqrt{a}\, e_{\alpha\beta} \;\; (\text{covariant } (0,2)), \qquad \epsilon^{\alpha\beta} = \frac{1}{\sqrt{a}}\, e^{\alpha\beta} \;\; (\text{contravariant } (2,0)).$$
+        Key properties: (i) skew-symmetry $\epsilon_{\alpha\beta} = -\epsilon_{\beta\alpha}$; (ii) contraction identity $\epsilon_{\alpha\gamma}\epsilon^{\beta\gamma} = \delta^\beta_\alpha$ and $\epsilon_{\alpha\beta}\epsilon^{\alpha\beta} = 2$; (iii) vanishing covariant derivative $\epsilon_{\alpha\beta,\gamma} = 0$; (iv) cross product identity $\mathbf{r}_\alpha \times \mathbf{r}_\beta = \epsilon_{\alpha\beta}\,\mathbf{N}$ and $\mathbf{N} \times \mathbf{r}_\alpha = \epsilon_{\alpha\gamma} a^{\gamma\beta}\mathbf{r}_\beta$.
+      </li>
+    </ul>
+
+    <h2 class="sec-heading" id="sec-3-2">3.2 Orthogonal Trajectories &amp; Their Differential Equation</h2>
+    <p>Given a one-parameter family of curves on a surface defined by $M(u,v)\,du + N(u,v)\,dv = 0$, a second family cutting every member of the first family at right angles is called its family of <strong>orthogonal trajectories</strong>.</p>
+    <p>From the surface orthogonality condition $E\,du\,\delta u + F(du\,\delta v + dv\,\delta u) + G\,dv\,\delta v = 0$, substituting $\dfrac{du}{dv} = -\dfrac{N}{M}$ (so $du : dv = -N : M$) yields the <strong>differential equation of the orthogonal trajectories</strong> (writing $du, dv$ for $\delta u, \delta v$):</p>
+    <div class="eq-block">
+      $$(EN - FM)\,du + (FN - GM)\,dv = 0.$$
+    </div>
+    <p>In particular, the orthogonal trajectories to $v = \text{const}$ ($dv = 0$, i.e. $M=0, N=1$) satisfy $E\,du + F\,dv = 0$, and those to $u = \text{const}$ satisfy $F\,du + G\,dv = 0$.</p>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 3.1 — Orthogonal Trajectories on a Surface</div>
+      <p><strong>Problem:</strong> On a surface with first fundamental form $ds^2 = du^2 + (u^2 + c^2)\,dv^2$ (the right helicoid), find the orthogonal trajectories of the family of curves $du - dv = 0$ ($u - v = \text{const}$).</p>
+      <p><strong>Solution:</strong> Here $E = 1, F = 0, G = u^2 + c^2$, and $M = 1, N = -1$. Applying $(EN - FM)\,du + (FN - GM)\,dv = 0$:</p>
+      <div class="eq-block">
+        $$[1(-1) - 0]\,du + [0 - (u^2 + c^2)(1)]\,dv = 0 \implies \frac{du}{u^2 + c^2} + dv = 0 \implies \frac{1}{c}\tan^{-1}\!\left(\frac{u}{c}\right) + v = \text{const}.$$
+      </div>
+    </div>
+
+    <h2 class="sec-heading" id="sec-3-3">3.3 Second Fundamental Form &amp; Geometric Interpretation</h2>
+    <p>While the first fundamental form $I$ governs intrinsic measurements (lengths and angles), the <strong>Second Fundamental Form</strong> $II$ measures how the surface curves away from its tangent plane in $\mathbb{R}^3$:</p>
+    <div class="eq-block">
+      $$II = -d\mathbf{r}\cdot d\mathbf{N} = d^2\mathbf{r}\cdot \mathbf{N} = L\,du^2 + 2M\,du\,dv + N\,dv^2 = b_{\alpha\beta}\,du^\alpha du^\beta,$$
+      $$L = \mathbf{r}_{uu}\cdot\mathbf{N} = -\mathbf{r}_u\cdot\mathbf{N}_u, \qquad M = \mathbf{r}_{uv}\cdot\mathbf{N} = -\mathbf{r}_u\cdot\mathbf{N}_v = -\mathbf{r}_v\cdot\mathbf{N}_u, \qquad N = \mathbf{r}_{vv}\cdot\mathbf{N} = -\mathbf{r}_v\cdot\mathbf{N}_v.$$
+    </div>
+    <p>Equivalently, in determinant form using $\mathbf{N} = (\mathbf{r}_u \times \mathbf{r}_v)/H$: $L = \dfrac{[\mathbf{r}_{uu}, \mathbf{r}_u, \mathbf{r}_v]}{H}$, $M = \dfrac{[\mathbf{r}_{uv}, \mathbf{r}_u, \mathbf{r}_v]}{H}$, $N = \dfrac{[\mathbf{r}_{vv}, \mathbf{r}_u, \mathbf{r}_v]}{H}$.</p>
+
+    <div class="figure-box">
+      <svg viewBox="0 0 700 175" width="660" height="165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Geometric interpretation of the second fundamental form as twice the normal distance from the tangent plane">
+        <defs>
+          <marker id="dg-arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#000" />
+          </marker>
+        </defs>
+        <!-- Left: Tangent plane & deviation delta -->
+        <g transform="translate(20, 10)">
+          <text x="165" y="14" text-anchor="middle" font-size="13.5" font-weight="700">Deviation δ from Tangent Plane</text>
+          <!-- Tangent plane line -->
+          <line x1="35" y1="125" x2="305" y2="125" stroke="#000" stroke-width="1.3" />
+          <text x="40" y="142" font-size="11.5" fill="#333">Tangent Plane at P</text>
+          <!-- Curved surface profile -->
+          <path d="M 45 75 Q 160 175 290 65" fill="none" stroke="#000" stroke-width="2" />
+          <!-- Point P -->
+          <circle cx="163" cy="125" r="3.5" fill="#000" />
+          <text x="155" y="143" font-size="12.5" font-weight="700">P</text>
+          <!-- Normal N -->
+          <line x1="163" y1="125" x2="163" y2="42" stroke="#000" stroke-width="1.8" marker-end="url(#dg-arr3)" />
+          <text x="171" y="48" font-size="13" font-weight="700">N</text>
+          <!-- Neighbouring point Q -->
+          <circle cx="255" cy="91" r="3.2" fill="#000" />
+          <text x="263" y="88" font-size="12.5" font-weight="700">Q(u+du, v+dv)</text>
+          <!-- Perpendicular distance delta -->
+          <line x1="255" y1="125" x2="255" y2="95" stroke="#000" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#dg-arr3)" />
+          <rect x="248" y="118" width="7" height="7" fill="none" stroke="#000" stroke-width="1" />
+          <text x="262" y="114" font-size="12.5" font-weight="700">δ ≈ ½ II</text>
+        </g>
+
+        <line x1="355" y1="14" x2="355" y2="160" stroke="#999" stroke-width="1" stroke-dasharray="3,3" />
+
+        <!-- Right: Classification of surface points -->
+        <g transform="translate(380, 18)">
+          <text x="150" y="10" text-anchor="middle" font-size="13.5" font-weight="700">Classification by Sign of LN − M²</text>
+          <rect x="8" y="24" width="290" height="32" fill="#fff" stroke="#000" stroke-width="1" />
+          <text x="18" y="45" font-size="12.5">LN − M² &gt; 0 : Elliptic (one side of plane)</text>
+          <rect x="8" y="64" width="290" height="32" fill="#fff" stroke="#000" stroke-width="1" />
+          <text x="18" y="85" font-size="12.5">LN − M² &lt; 0 : Hyperbolic (saddle, crosses)</text>
+          <rect x="8" y="104" width="290" height="32" fill="#fff" stroke="#000" stroke-width="1" />
+          <text x="18" y="125" font-size="12.5">LN − M² = 0 : Parabolic (or planar if L=M=N=0)</text>
+        </g>
+      </svg>
+      <div class="figure-caption">Figure 3.1: By Taylor's theorem, the signed perpendicular distance from $Q(\mathbf{r} + \Delta\mathbf{r})$ to the tangent plane at $P$ is $\delta = \Delta\mathbf{r}\cdot\mathbf{N} = \frac{1}{2}\,II + O(ds^3)$.</div>
+    </div>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 3.2 — Second Fundamental Form of a Paraboloid</div>
+      <p><strong>Problem:</strong> Compute $I$ and $II$ for the elliptic paraboloid $z = \frac{1}{2}(x^2 + y^2)$ parameterized by $\mathbf{r}(u, v) = (u,\; v,\; \frac{1}{2}(u^2 + v^2))$.</p>
+      <p><strong>Solution:</strong> $\mathbf{r}_u = (1, 0, u)$, $\mathbf{r}_v = (0, 1, v)$, so $E = 1+u^2$, $F = uv$, $G = 1+v^2$, and $H = \sqrt{1 + u^2 + v^2}$. The normal is $\mathbf{N} = \frac{(-u, -v, 1)}{H}$. Since $\mathbf{r}_{uu} = (0,0,1)$, $\mathbf{r}_{uv} = (0,0,0)$, $\mathbf{r}_{vv} = (0,0,1)$:</p>
+      <div class="eq-block">
+        $$L = \frac{1}{\sqrt{1+u^2+v^2}}, \qquad M = 0, \qquad N = \frac{1}{\sqrt{1+u^2+v^2}}, \qquad II = \frac{du^2 + dv^2}{\sqrt{1+u^2+v^2}}.$$
+      </div>
+      <p>Since $LN - M^2 = \frac{1}{1+u^2+v^2} > 0$, every point is elliptic.</p>
+    </div>
+
+    <h2 class="sec-heading" id="sec-3-4">3.4 Gauss and Weingarten Equations &amp; Derived Identities</h2>
+    <p>At any regular point, $\{\mathbf{r}_1, \mathbf{r}_2, \mathbf{N}\}$ forms a basis of $\mathbb{R}^3$. Expressing the derivatives of these basis vectors in terms of the basis itself produces the fundamental equations of surface theory (the surface analogue of the Serret–Frenet formulae):</p>
+
+    <div class="callout callout-double">
+      <div class="callout-label">Theorem — Gauss and Weingarten Equations</div>
+      <p><strong>Gauss Equations:</strong> (tangential part via surface Christoffel symbols $\Gamma^\gamma_{\alpha\beta}$; normal part via $b_{\alpha\beta}$):</p>
+      <div class="eq-block">
+        $$\mathbf{r}_{\alpha\beta} = \Gamma^\gamma_{\alpha\beta}\,\mathbf{r}_\gamma + b_{\alpha\beta}\,\mathbf{N} \qquad (\alpha, \beta, \gamma \in \{1, 2\}).$$
+      </div>
+      <p><strong>Weingarten Equations:</strong> (since $\mathbf{N}\cdot\mathbf{N}=1 \implies \mathbf{N}_\alpha \perp \mathbf{N}$, $\mathbf{N}_\alpha$ lies purely in the tangent plane):</p>
+      <div class="eq-block">
+        $$\mathbf{N}_\alpha = -b^\beta_\alpha\,\mathbf{r}_\beta = -a^{\beta\gamma} b_{\alpha\gamma}\,\mathbf{r}_\beta.$$
+      </div>
+      <p>Explicitly in classical $(E,F,G;\; L,M,N)$ notation with $H^2 = EG - F^2$:</p>
+      <div class="eq-block">
+        $$\mathbf{N}_u = \frac{(FM - GL)\mathbf{r}_u + (FL - EM)\mathbf{r}_v}{H^2}, \qquad \mathbf{N}_v = \frac{(FN - GM)\mathbf{r}_u + (FM - EN)\mathbf{r}_v}{H^2}.$$
+      </div>
+    </div>
+
+    <h3 class="subsec-heading">Identities Based on the Weingarten Equations</h3>
+    <ol>
+      <li><strong>Cross-product identity:</strong> $\mathbf{N}_u \times \mathbf{N}_v = K\,(\mathbf{r}_u \times \mathbf{r}_v) = K H\,\mathbf{N}$, where $K = \dfrac{LN - M^2}{EG - F^2}$ is the Gaussian curvature.</li>
+      <li><strong>Scalar triple product:</strong> $[\mathbf{N},\; \mathbf{N}_u,\; \mathbf{N}_v] = K\sqrt{EG - F^2}$.</li>
+      <li><strong>Linear combinations with tangent vectors:</strong> $\mathbf{N}_u \times \mathbf{r}_v + \mathbf{r}_u \times \mathbf{N}_v = -2H_{\text{mean}}(\mathbf{r}_u \times \mathbf{r}_v)$, where $H_{\text{mean}} = \dfrac{EN - 2FM + GL}{2(EG - F^2)}$.</li>
+      <li><strong>Third Fundamental Form Identity:</strong> Defining $III = d\mathbf{N}\cdot d\mathbf{N} = c_{\alpha\beta}\,du^\alpha du^\beta$ (where $c_{\alpha\beta} = \mathbf{N}_\alpha\cdot\mathbf{N}_\beta = b_{\alpha\gamma} b^\gamma_\beta$), the Cayley–Hamilton relation for the Weingarten matrix $b^\beta_\alpha$ yields:
+        $$III - 2H_{\text{mean}}\,II + K\,I = 0 \qquad \Longleftrightarrow \qquad c_{\alpha\beta} - 2H_{\text{mean}}\,b_{\alpha\beta} + K\,a_{\alpha\beta} = 0.$$
+      </li>
+    </ol>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 3.3 — Verification of Weingarten Equations &amp; Third Fundamental Form on $S^2$</div>
+      <p><strong>Problem:</strong> On a sphere of radius $a$, $\mathbf{r}(\theta, \phi) = a(\sin\theta\cos\phi,\; \sin\theta\sin\phi,\; \cos\theta)$ with outward unit normal $\mathbf{N} = \mathbf{r}/a$. Verify the Weingarten equations and the identity $III - 2H\,II + K\,I = 0$.</p>
+      <p><strong>Solution:</strong> Clearly $\mathbf{N}_\theta = \frac{1}{a}\mathbf{r}_\theta$ and $\mathbf{N}_\phi = \frac{1}{a}\mathbf{r}_\phi$. Here $E = a^2$, $F = 0$, $G = a^2\sin^2\theta$, and $L = -\mathbf{r}_\theta\cdot\mathbf{N}_\theta = -a$, $M = 0$, $N = -a\sin^2\theta$. Substituting into Weingarten's formula:</p>
+      <div class="eq-block">
+        $$\mathbf{N}_\theta = \frac{0 - (a^2\sin^2\theta)(-a)}{a^4\sin^2\theta}\mathbf{r}_\theta = \frac{1}{a}\mathbf{r}_\theta, \qquad \mathbf{N}_\phi = \frac{0 - (a^2)(-a\sin^2\theta)}{a^4\sin^2\theta}\mathbf{r}_\phi = \frac{1}{a}\mathbf{r}_\phi.$$
+      </div>
+      <p>Moreover, $K = \frac{1}{a^2}$, $H = -\frac{1}{a}$ (outward normal), $II = -\frac{1}{a} I$, and $III = d\mathbf{N}\cdot d\mathbf{N} = \frac{1}{a^2} I$, so $III - 2H\,II + K\,I = \frac{1}{a^2}I - 2(-\frac{1}{a})(-\frac{1}{a}I) + \frac{1}{a^2}I = 0$.</p>
+    </div>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 3.4 — Deriving $\mathbf{N}_u \times \mathbf{N}_v = K(\mathbf{r}_u \times \mathbf{r}_v)$</div>
+      <p><strong>Derivation:</strong> Writing $\mathbf{N}_u = p_1 \mathbf{r}_u + q_1 \mathbf{r}_v$ and $\mathbf{N}_v = p_2 \mathbf{r}_u + q_2 \mathbf{r}_v$ from the Weingarten equations where $p_1 = \frac{FM-GL}{H^2}$, $q_1 = \frac{FL-EM}{H^2}$, $p_2 = \frac{FN-GM}{H^2}$, $q_2 = \frac{FM-EN}{H^2}$:</p>
+      <div class="eq-block">
+        $$\mathbf{N}_u \times \mathbf{N}_v = (p_1 q_2 - p_2 q_1)(\mathbf{r}_u \times \mathbf{r}_v) = \frac{(EG - F^2)(LN - M^2)}{H^4}(\mathbf{r}_u \times \mathbf{r}_v) = \frac{LN - M^2}{EG - F^2}(\mathbf{r}_u \times \mathbf{r}_v) = K\,(\mathbf{r}_u \times \mathbf{r}_v).$$
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- UNIT IV                                                             -->
+    <!-- =================================================================== -->
+    <h1 class="unit-heading" id="unit-4">Unit IV: Curvature of Surfaces, Minimal Surfaces &amp; Geodesics</h1>
+
+    <div class="flowchart-box">
+      <div class="flow-row">
+        <div class="flow-node"><strong>$I$ &amp; $II$</strong><small>$(E,F,G)$ &amp; $(L,M,N)$</small></div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-node"><strong>Normal Curvature</strong><small>$\kappa_n = II / I$</small></div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-node"><strong>Principal Curvatures</strong><small>$\kappa_1, \kappa_2$ (extrema of $\kappa_n$)</small></div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-node"><strong>$K$ &amp; $H$</strong><small>$K = \kappa_1\kappa_2,\; H = \frac{\kappa_1+\kappa_2}{2}$</small></div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-node"><strong>Minimal &amp; Geodesics</strong><small>$H = 0$ &amp; $\kappa_g = 0$</small></div>
+      </div>
+      <div class="flowchart-caption">Figure 4.0: Curvature hierarchy on a surface — from the two fundamental forms to principal, Gaussian, and mean curvatures.</div>
+    </div>
+
+    <h2 class="sec-heading" id="sec-4-1">4.1 Normal Curvature &amp; Meusnier's Theorem</h2>
+    <p>Consider a curve $C$ on a surface $S$ passing through $P$ with unit tangent $\mathbf{t}$ and curvature vector $\mathbf{t}' = \kappa\mathbf{n}$. Decomposing $\kappa\mathbf{n}$ into a component along the surface normal $\mathbf{N}$ and a component in the tangent plane along $\mathbf{N}\times\mathbf{t}$ gives:</p>
+    <div class="eq-block">
+      $$\kappa\mathbf{n} = \kappa_n\,\mathbf{N} + \kappa_g\,(\mathbf{N}\times\mathbf{t}), \qquad \kappa^2 = \kappa_n^2 + \kappa_g^2,$$
+    </div>
+    <p>where $\kappa_n$ is the <strong>normal curvature</strong> and $\kappa_g$ is the <strong>geodesic curvature</strong>. Dotting with $\mathbf{N}$ yields the fundamental equation of normal curvature:</p>
+    <div class="eq-block">
+      $$\kappa_n = \mathbf{t}'\cdot\mathbf{N} = \frac{d^2\mathbf{r}\cdot\mathbf{N}}{ds^2} = \frac{II}{I} = \frac{L\,du^2 + 2M\,du\,dv + N\,dv^2}{E\,du^2 + 2F\,du\,dv + G\,dv^2}.$$
+    </div>
+
+    <div class="callout callout-double">
+      <div class="callout-label">Theorem — Meusnier's Theorem</div>
+      <p>Let $\theta$ be the angle between the principal normal $\mathbf{n}$ of a curve $C$ on $S$ and the surface normal $\mathbf{N}$. Then:</p>
+      <div class="eq-block">
+        $$\kappa_n = \kappa\cos\theta \qquad \Longleftrightarrow \qquad \rho = \rho_n \cos\theta,$$
+      </div>
+      <p>where $\rho = 1/\kappa$ is the radius of curvature of $C$ and $\rho_n = 1/\kappa_n$ is the radius of curvature of the normal section having the same tangent at $P$. Geometrically, the centre of curvature of any oblique plane section is the orthogonal projection of the centre of curvature of the normal section onto the osculating plane.</p>
+    </div>
+
+    <div class="figure-box">
+      <svg viewBox="0 0 700 175" width="660" height="165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Meusnier theorem normal vs oblique section and geodesic normal alignment">
+        <defs>
+          <marker id="dg-arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#000" />
+          </marker>
+        </defs>
+        <!-- Left: Meusnier's Theorem -->
+        <g transform="translate(20, 10)">
+          <text x="155" y="14" text-anchor="middle" font-size="13.5" font-weight="700">Meusnier's Theorem (κ_n = κ cos θ)</text>
+          <!-- Normal section circle -->
+          <circle cx="155" cy="95" r="56" fill="none" stroke="#000" stroke-width="1.3" />
+          <!-- Point P at top -->
+          <circle cx="155" cy="39" r="3.2" fill="#000" />
+          <text x="163" y="37" font-size="12.5" font-weight="700">P</text>
+          <!-- Surface normal N downward to centre C_n -->
+          <line x1="155" y1="39" x2="155" y2="95" stroke="#000" stroke-width="1.6" marker-end="url(#dg-arr4)" />
+          <circle cx="155" cy="95" r="2.8" fill="#000" />
+          <text x="132" y="102" font-size="12">C_n</text>
+          <!-- Oblique normal n to C -->
+          <line x1="155" y1="39" x2="183" y2="87" stroke="#000" stroke-width="1.6" stroke-dasharray="4,2" marker-end="url(#dg-arr4)" />
+          <circle cx="183" cy="87" r="2.8" fill="#000" />
+          <text x="190" y="92" font-size="12">C (ρ = ρ_n cos θ)</text>
+          <!-- Right angle at C -->
+          <line x1="155" y1="95" x2="183" y2="87" stroke="#000" stroke-width="1" stroke-dasharray="2,2" />
+          <text x="160" y="68" font-size="12">θ</text>
+        </g>
+
+        <line x1="350" y1="14" x2="350" y2="160" stroke="#999" stroke-width="1" stroke-dasharray="3,3" />
+
+        <!-- Right: Geodesic condition -->
+        <g transform="translate(380, 10)">
+          <text x="150" y="14" text-anchor="middle" font-size="13.5" font-weight="700">Geodesic Condition (n ∥ N, κ_g = 0)</text>
+          <path d="M 35 125 Q 150 72 265 125" fill="none" stroke="#000" stroke-width="1.8" />
+          <circle cx="150" cy="98" r="3.5" fill="#000" />
+          <text x="142" y="116" font-size="12.5" font-weight="700">P</text>
+          <!-- Coincident N and n -->
+          <line x1="150" y1="98" x2="150" y2="34" stroke="#000" stroke-width="2" marker-end="url(#dg-arr4)" />
+          <text x="158" y="45" font-size="12.5" font-weight="700">N ∥ n</text>
+          <line x1="150" y1="98" x2="225" y2="98" stroke="#000" stroke-width="1.8" marker-end="url(#dg-arr4)" />
+          <text x="232" y="102" font-size="12.5" font-weight="700">t</text>
+          <text x="150" y="146" text-anchor="middle" font-size="12" fill="#333">Osculating plane contains N at every point</text>
+        </g>
+      </svg>
+      <div class="figure-caption">Figure 4.1: Left — Meusnier's theorem projecting the normal curvature centre $C_n$ onto the oblique principal normal. Right — On a geodesic, $\mathbf{n} \parallel \mathbf{N}$ so $\kappa_g = 0$.</div>
+    </div>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 4.1 — Meusnier's Theorem on a Sphere of Radius $a$</div>
+      <p><strong>Problem:</strong> A circle of latitude at colatitude $\theta_0$ on a sphere of radius $a$ has radius $r = a\sin\theta_0$. Verify Meusnier's theorem.</p>
+      <p><strong>Solution:</strong> The circle's curvature is $\kappa = \dfrac{1}{a\sin\theta_0}$, and its principal normal $\mathbf{n}$ points horizontally toward the $z$-axis. The inward sphere normal $\mathbf{N}$ points toward the centre of the sphere, making angle $\alpha = \frac{\pi}{2} - \theta_0$ with $\mathbf{n}$ (so $\cos\alpha = \sin\theta_0$). By Meusnier's theorem, $\kappa_n = \kappa\cos\alpha = \dfrac{1}{a\sin\theta_0}\cdot\sin\theta_0 = \dfrac{1}{a}$, matching the curvature of a great circle!</p>
+    </div>
+
+    <h2 class="sec-heading" id="sec-4-2">4.2 Principal Directions, Principal Curvatures &amp; Euler's Theorem</h2>
+    <p>As the direction $\lambda = dv/du$ varies at a point $P$, the extreme values (maximum and minimum) of the normal curvature $\kappa_n$ are the <strong>principal curvatures</strong> $\kappa_1, \kappa_2$, and the corresponding directions are the <strong>principal directions</strong>. Setting $\frac{\partial \kappa_n}{\partial (du)} = \frac{\partial \kappa_n}{\partial (dv)} = 0$ gives the homogeneous system:</p>
+    <div class="eq-block">
+      $$(L - \kappa E)\,du + (M - \kappa F)\,dv = 0, \qquad (M - \kappa F)\,du + (N - \kappa G)\,dv = 0.$$
+    </div>
+    <ul>
+      <li><strong>Quadratic equation for principal curvatures $\kappa_1, \kappa_2$:</strong>
+        $$(EG - F^2)\kappa^2 - (EN - 2FM + GL)\kappa + (LN - M^2) = 0.$$
+      </li>
+      <li><strong>Equation of principal directions (lines of curvature):</strong>
+        $$\begin{vmatrix} dv^2 & -du\,dv & du^2 \\ E & F & G \\ L & M & N \end{vmatrix} = 0 \quad \Longleftrightarrow \quad (EM - FL)\,du^2 + (EN - GL)\,du\,dv + (FN - GM)\,dv^2 = 0.$$
+      </li>
+      <li><strong>Orthogonality &amp; Umbilic points:</strong> At any non-umbilic point ($\kappa_1 \neq \kappa_2$), the two principal directions are mutually orthogonal. A point where $\kappa_1 = \kappa_2$ (equivalently $L/E = M/F = N/G$) is an <strong>umbilic point</strong> (every direction is a principal direction).</li>
+      <li><strong>Euler's Theorem:</strong> If a tangent direction makes angle $\theta$ with the first principal direction, then:
+        $$\kappa_n = \kappa_1 \cos^2\theta + \kappa_2 \sin^2\theta.$$
+      </li>
+    </ul>
+
+    <h2 class="sec-heading" id="sec-4-3">4.3 Mean Curvature, Gaussian Curvature &amp; Minimal Surfaces</h2>
+    <p>From the quadratic equation for $\kappa_1, \kappa_2$, the two fundamental curvature invariants of a surface are:</p>
+    <div class="eq-block">
+      $$\text{Gaussian Curvature:}\quad K = \kappa_1 \kappa_2 = \frac{LN - M^2}{EG - F^2}, \qquad\qquad \text{Mean Curvature:}\quad H = \frac{\kappa_1 + \kappa_2}{2} = \frac{EN - 2FM + GL}{2(EG - F^2)}.$$
+    </div>
+    <p>Note: Some authors define $2H$ as the first curvature; in all cases $H = 0$ is identical. By Gauss's <em>Theorema Egregium</em>, $K$ is an <strong>intrinsic</strong> invariant (depends only on $E, F, G$ and their derivatives), whereas $H$ is extrinsic.</p>
+    <ul>
+      <li><strong>Minimal Surface:</strong> A surface whose mean curvature vanishes identically ($H = 0$, equivalently $EN - 2FM + GL = 0$). At every point of a minimal surface, $\kappa_2 = -\kappa_1$, so $K = -\kappa_1^2 \le 0$. Classic examples: plane, catenoid, right helicoid, Enneper's surface.</li>
+    </ul>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 4.2 — Principal, Mean &amp; Gaussian Curvatures of a Cylinder and Saddle</div>
+      <p><strong>(a) Right circular cylinder</strong> $\mathbf{r}(u, v) = (a\cos u,\; a\sin u,\; v)$: $E = a^2, F = 0, G = 1$, and with inward normal $L = a, M = 0, N = 0$. The principal-curvature equation is $a^2\kappa^2 - a\kappa = 0 \implies \kappa_1 = \frac{1}{a},\; \kappa_2 = 0$. Thus $K = 0$ (developable/flat) and $H = \frac{1}{2a}$.</p>
+      <p><strong>(b) Hyperbolic paraboloid (saddle)</strong> $z = xy$ at the origin $(0,0,0)$: $\mathbf{r}(u,v) = (u, v, uv)$ gives at $(0,0)$: $E = 1, F = 0, G = 1$, and $L = 0, M = 1, N = 0$. Hence $\kappa^2 - 1 = 0 \implies \kappa_1 = 1, \kappa_2 = -1$, so $K = -1 < 0$ (hyperbolic point) and $H = 0$.</p>
+    </div>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 4.3 — Verifying That the Right Helicoid Is a Minimal Surface</div>
+      <p><strong>Problem:</strong> Show that the right helicoid $\mathbf{r}(u, v) = (u\cos v,\; u\sin v,\; c v)$ is a minimal surface and find its Gaussian curvature $K$.</p>
+      <p><strong>Solution:</strong> From Worked Example 2.3, $E = 1, F = 0, G = u^2 + c^2$, and $\mathbf{N} = \frac{(c\sin v, -c\cos v, u)}{\sqrt{u^2+c^2}}$. Computing second derivatives: $\mathbf{r}_{uu} = (0,0,0)$, $\mathbf{r}_{uv} = (-\sin v, \cos v, 0)$, $\mathbf{r}_{vv} = (-u\cos v, -u\sin v, 0)$, which gives:</p>
+      <div class="eq-block">
+        $$L = 0, \qquad M = \frac{-c}{\sqrt{u^2 + c^2}}, \qquad N = 0.$$
+        $$H = \frac{EN - 2FM + GL}{2(EG - F^2)} = \frac{0 - 0 + 0}{2(u^2+c^2)} = 0 \;\; (\text{minimal surface}), \qquad K = \frac{LN - M^2}{EG - F^2} = -\frac{c^2}{(u^2 + c^2)^2} < 0.$$
+      </div>
+    </div>
+
+    <h2 class="sec-heading" id="sec-4-4">4.4 Geodesics &amp; Differential Equations of Geodesics on a Surface</h2>
+    <p>A curve $C$ on a surface $S$ is called a <strong>geodesic</strong> if at every point its principal normal $\mathbf{n}$ is parallel to the surface normal $\mathbf{N}$ (equivalently, its osculating plane contains $\mathbf{N}$, or its geodesic curvature vanishes identically: $\kappa_g = 0$). Variationally, geodesics are stationary curves of the arc-length functional $\int ds$ (locally shortest paths on $S$).</p>
+
+    <div class="callout callout-double">
+      <div class="callout-label">Theorem — Differential Equations of Geodesics</div>
+      <p>For a curve $u^\alpha = u^\alpha(s)$ ($\alpha \in \{1, 2\}$) parameterized by arc length $s$ on a surface with metric $a_{\alpha\beta}$ and Christoffel symbols $\Gamma^\alpha_{\beta\gamma}$, the geodesic condition $\mathbf{r}''(s) \parallel \mathbf{N}$ requires the tangential component of $\mathbf{r}''(s)$ (from the Gauss equations) to vanish:</p>
+      <div class="eq-block">
+        $$\frac{d^2 u^\alpha}{ds^2} + \Gamma^\alpha_{\beta\gamma}\frac{du^\beta}{ds}\frac{du^\gamma}{ds} = 0 \qquad (\alpha = 1, 2).$$
+      </div>
+      <p>Equivalently, eliminating $ds$ between the two equations yields the single second-order ODE for $v = v(u)$ (with $v' = \frac{dv}{du}$):</p>
+      <div class="eq-block">
+        $$\frac{d^2 v}{du^2} = \Gamma^1_{22}\,(v')^3 + (2\Gamma^1_{12} - \Gamma^2_{22})(v')^2 + (\Gamma^1_{11} - 2\Gamma^2_{12})v' - \Gamma^2_{11}.$$
+      </div>
+    </div>
+    <p><em>First integral (Clairaut's relation for surfaces of revolution):</em> If $E, F, G$ are independent of $v$ ($F = 0$), then $\frac{d}{ds}(G\frac{dv}{ds}) = 0 \implies G\frac{dv}{ds} = \text{const}$ (so $r\sin\psi = \text{const}$, where $r$ is the radius of the parallel and $\psi$ is the angle between the geodesic and the meridian).</p>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 4.4 — Finding All Geodesics on a Right Circular Cylinder</div>
+      <p><strong>Problem:</strong> Determine all geodesics on the right circular cylinder $\mathbf{r}(u, v) = (a\cos u,\; a\sin u,\; v)$.</p>
+      <p><strong>Solution:</strong> Here $ds^2 = a^2 du^2 + dv^2$, so $E = a^2, F = 0, G = 1$ are all constants. Consequently, all Christoffel symbols $\Gamma^\alpha_{\beta\gamma} = 0$, and the geodesic differential equations reduce to:</p>
+      <div class="eq-block">
+        $$\frac{d^2 u}{ds^2} = 0, \qquad \frac{d^2 v}{ds^2} = 0 \implies u(s) = c_1 s + c_2, \qquad v(s) = c_3 s + c_4 \quad (a^2 c_1^2 + c_3^2 = 1).$$
+      </div>
+      <p>The geodesics on a circular cylinder are therefore: (i) vertical straight lines (generators, $c_1 = 0$), (ii) horizontal circles ($c_3 = 0$), and (iii) circular helices ($c_1 \neq 0, c_3 \neq 0$).</p>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SUMMARY OF PROPERTIES & FORMULAS                                    -->
+    <!-- =================================================================== -->
+    <h1 class="unit-heading" id="sec-summary">Summary of Properties &amp; Formulas</h1>
+
+    <h2 class="sec-heading">Canonical Surfaces &amp; Curvature Invariants</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Surface</th>
+            <th>First Form $I$ ($E, F, G$)</th>
+            <th>Gaussian Curvature $K$</th>
+            <th>Mean Curvature $H$</th>
+            <th>Key Property</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Plane</strong> ($z = 0$)</td>
+            <td>$du^2 + dv^2$</td>
+            <td>$0$</td>
+            <td>$0$</td>
+            <td>Flat and minimal; geodesics are straight lines.</td>
+          </tr>
+          <tr>
+            <td><strong>Sphere</strong> (radius $a$)</td>
+            <td>$a^2 d\theta^2 + a^2\sin^2\theta\,d\phi^2$</td>
+            <td>$\dfrac{1}{a^2} > 0$</td>
+            <td>$\pm\dfrac{1}{a}$</td>
+            <td>All points umbilic; geodesics are great circles.</td>
+          </tr>
+          <tr>
+            <td><strong>Circular Cylinder</strong> (radius $a$)</td>
+            <td>$a^2 du^2 + dv^2$</td>
+            <td>$0$</td>
+            <td>$\pm\dfrac{1}{2a}$</td>
+            <td>Developable ($K=0$); geodesics are helices, circles, generators.</td>
+          </tr>
+          <tr>
+            <td><strong>Right Helicoid</strong></td>
+            <td>$du^2 + (u^2+c^2)dv^2$</td>
+            <td>$-\dfrac{c^2}{(u^2+c^2)^2} < 0$</td>
+            <td>$0$</td>
+            <td>Minimal ruled surface ($H = 0$, $F = 0$).</td>
+          </tr>
+          <tr>
+            <td><strong>Saddle</strong> $z = xy$ (at origin)</td>
+            <td>$du^2 + dv^2$ (at $(0,0)$)</td>
+            <td>$-1 < 0$</td>
+            <td>$0$</td>
+            <td>Hyperbolic point ($\kappa_1 = 1, \kappa_2 = -1$).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="sec-heading">Formula Summary (Units I–IV)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Unit</th>
+            <th>Concept</th>
+            <th>Key Formula / Criterion</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>I</strong></td>
+            <td>Arc Length &amp; Osculating Plane</td>
+            <td>$s = \int |\dot{\mathbf{r}}|\,dt$; $\quad [\mathbf{R}-\mathbf{r},\; \dot{\mathbf{r}},\; \ddot{\mathbf{r}}] = 0$ (contact $\ge$ order $2$)</td>
+          </tr>
+          <tr>
+            <td><strong>I</strong></td>
+            <td>Fundamental Planes</td>
+            <td>Osculating: $(\mathbf{R}-\mathbf{r})\cdot\mathbf{b}=0$; Normal: $(\mathbf{R}-\mathbf{r})\cdot\mathbf{t}=0$; Rectifying: $(\mathbf{R}-\mathbf{r})\cdot\mathbf{n}=0$</td>
+          </tr>
+          <tr>
+            <td><strong>II</strong></td>
+            <td>Serret–Frenet &amp; $\kappa, \tau$</td>
+            <td>$\mathbf{t}'=\kappa\mathbf{n}$, $\mathbf{n}'=\tau\mathbf{b}-\kappa\mathbf{t}$, $\mathbf{b}'=-\tau\mathbf{n}$; $\quad \kappa=\dfrac{|\dot{\mathbf{r}}\times\ddot{\mathbf{r}}|}{|\dot{\mathbf{r}}|^3}$, $\tau=\dfrac{[\dot{\mathbf{r}},\ddot{\mathbf{r}},\dddot{\mathbf{r}}]}{|\dot{\mathbf{r}}\times\ddot{\mathbf{r}}|^2}$</td>
+          </tr>
+          <tr>
+            <td><strong>II</strong></td>
+            <td>Osculating Sphere &amp; Involute</td>
+            <td>$\mathbf{c}=\mathbf{r}+\rho\mathbf{n}+\sigma\rho'\mathbf{b}$, $R=\sqrt{\rho^2+(\sigma\rho')^2}$; $\quad \mathbf{r}_1=\mathbf{r}+(c-s)\mathbf{t}$</td>
+          </tr>
+          <tr>
+            <td><strong>II</strong></td>
+            <td>First Fundamental Form &amp; Angle</td>
+            <td>$I = E\,du^2+2F\,du\,dv+G\,dv^2$; $\quad H^2=EG-F^2$; $\quad \cos\omega = F/\sqrt{EG}$</td>
+          </tr>
+          <tr>
+            <td><strong>III</strong></td>
+            <td>Orthogonal Trajectories &amp; $II$</td>
+            <td>$(EN-FM)du+(FN-GM)dv=0$; $\quad II = -d\mathbf{r}\cdot d\mathbf{N} = L\,du^2+2M\,du\,dv+N\,dv^2 \approx 2\delta$</td>
+          </tr>
+          <tr>
+            <td><strong>III</strong></td>
+            <td>Gauss, Weingarten &amp; $III$</td>
+            <td>$\mathbf{r}_{\alpha\beta}=\Gamma^\gamma_{\alpha\beta}\mathbf{r}_\gamma+b_{\alpha\beta}\mathbf{N}$; $\quad \mathbf{N}_\alpha=-b^\beta_\alpha\mathbf{r}_\beta$; $\quad III - 2H\,II + K\,I = 0$</td>
+          </tr>
+          <tr>
+            <td><strong>IV</strong></td>
+            <td>Normal Curvature, Meusnier &amp; Euler</td>
+            <td>$\kappa_n = II/I = \kappa\cos\theta = \kappa_1\cos^2\theta+\kappa_2\sin^2\theta$</td>
+          </tr>
+          <tr>
+            <td><strong>IV</strong></td>
+            <td>$K$, $H$, Minimal &amp; Geodesics</td>
+            <td>$K=\dfrac{LN-M^2}{EG-F^2}$, $H=\dfrac{EN-2FM+GL}{2(EG-F^2)}$ ($H=0$ minimal); $\quad \dfrac{d^2 u^\alpha}{ds^2}+\Gamma^\alpha_{\beta\gamma}\dfrac{du^\beta}{ds}\dfrac{du^\gamma}{ds}=0$</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MULTIPLE-CHOICE QUESTIONS (60 QUESTIONS, SELECT & CHECK AT END)     -->
+    <!-- =================================================================== -->
+    <h1 class="unit-heading" id="sec-mcq-bank">Multiple-Choice Questions (Units I–IV)</h1>
+
+    <h2 class="mcq-unit-heading" id="mcq-u1">Unit I — Local Theory of Curves &amp; Fundamental Planes (Q1–Q15)</h2>
+
+      <div class="mcq-item" data-q="1" data-unit="1" data-ans="B">
+        <div class="mcq-stem">1. A space curve $\mathbf{r}(t)$ is called a <em>regular curve</em> if at every point:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\mathbf{r}(t) \neq \mathbf{0}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\mathbf{r}'(t) \neq \mathbf{0}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\mathbf{r}''(t) \neq \mathbf{0}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $|\mathbf{r}(t)| = 1$</button>
+        </div>
+        <div class="mcq-status" data-exp="Regularity requires a non-vanishing tangent vector $\mathbf{r}'(t) \neq \mathbf{0}$ so that the tangent line is well-defined everywhere."></div>
+      </div>
+
+      <div class="mcq-item" data-q="2" data-unit="1" data-ans="B">
+        <div class="mcq-stem">2. A space curve with non-vanishing curvature is a <em>plane curve</em> if and only if:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\kappa = 0$ identically</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\tau = 0$ identically</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\kappa = \tau$ identically</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $[\mathbf{r}', \mathbf{r}'', \mathbf{r}'''] \neq 0$</button>
+        </div>
+        <div class="mcq-status" data-exp="A curve lies in a fixed plane iff its torsion vanishes identically ($\tau = 0$), equivalently $[\mathbf{r}', \mathbf{r}'', \mathbf{r}'''] = 0$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="3" data-unit="1" data-ans="B">
+        <div class="mcq-stem">3. The arc length $s$ of a regular space curve $\mathbf{r}(t)$ from $t = t_0$ to $t = t_1$ is given by:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\displaystyle\int_{t_0}^{t_1} |\mathbf{r}(t)|\,dt$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\displaystyle\int_{t_0}^{t_1} |\mathbf{r}'(t)|\,dt$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\displaystyle\int_{t_0}^{t_1} |\mathbf{r}''(t)|\,dt$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $\displaystyle\int_{t_0}^{t_1} \mathbf{r}'(t)\cdot \mathbf{r}''(t)\,dt$</button>
+        </div>
+        <div class="mcq-status" data-exp="Since $ds = |d\mathbf{r}| = |\mathbf{r}'(t)|\,dt$, the arc length is $\int_{t_0}^{t_1} |\mathbf{r}'(t)|\,dt$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="4" data-unit="1" data-ans="A">
+        <div class="mcq-stem">4. When a curve $\mathbf{r}(s)$ is parameterized by arc length $s$, the tangent vector $\mathbf{t} = \dfrac{d\mathbf{r}}{ds}$ satisfies:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $|\mathbf{t}| = 1$ and $\mathbf{t}\cdot\mathbf{t}' = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $|\mathbf{t}| = \kappa$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\mathbf{t}' = \mathbf{0}$ always</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $\mathbf{t}\cdot\mathbf{t}' = 1$</button>
+        </div>
+        <div class="mcq-status" data-exp="Differentiating $\mathbf{t}\cdot\mathbf{t} = 1$ yields $2\mathbf{t}\cdot\mathbf{t}' = 0$, so $\mathbf{t}'$ is orthogonal to $\mathbf{t}$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="5" data-unit="1" data-ans="B">
+        <div class="mcq-stem">5. The vector equation of the tangent line to a curve $\mathbf{r}(t)$ at a point $\mathbf{r}_0$ is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $(\mathbf{R} - \mathbf{r}_0)\cdot \mathbf{r}' = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\mathbf{R} = \mathbf{r}_0 + \lambda \mathbf{r}'$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $(\mathbf{R} - \mathbf{r}_0)\cdot \mathbf{r}'' = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $[\mathbf{R}-\mathbf{r}_0, \mathbf{r}', \mathbf{r}''] = 0$</button>
+        </div>
+        <div class="mcq-status" data-exp="A straight line through $\mathbf{r}_0$ in direction $\mathbf{r}'$ is $\mathbf{R} = \mathbf{r}_0 + \lambda \mathbf{r}'$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="6" data-unit="1" data-ans="A">
+        <div class="mcq-stem">6. A curve $\mathbf{r}(t)$ has contact of order $n$ with a surface $F(x,y,z) = 0$ at $t = t_0$ if $g(t) = F(\mathbf{r}(t))$ satisfies:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $g(t_0) = g'(t_0) = \dots = g^{(n)}(t_0) = 0$ and $g^{(n+1)}(t_0) \neq 0$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $g(t_0) = \dots = g^{(n-1)}(t_0) = 0$ and $g^{(n)}(t_0) \neq 0$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $g^{(n)}(t_0) = 0$ only</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $g(t_0) \neq 0$ and $g^{(n)}(t_0) = 0$</button>
+        </div>
+        <div class="mcq-status" data-exp="Contact of order $n$ means $n+1$ coincident intersection points, i.e., $g$ and its first $n$ derivatives vanish while $g^{(n+1)}(t_0) \neq 0$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="7" data-unit="1" data-ans="C">
+        <div class="mcq-stem">7. The osculating plane at a regular point of a space curve has contact of at least what order with the curve?</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) Order $0$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) Order $1$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) Order $2$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) Order $3$</button>
+        </div>
+        <div class="mcq-status" data-exp="The osculating plane is the limiting plane through three consecutive points ($g=g'=g''=0$), giving contact of at least order $2$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="8" data-unit="1" data-ans="B">
+        <div class="mcq-stem">8. The equation of the osculating plane at a point $\mathbf{r}$ of a curve $\mathbf{r}(t)$ is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $(\mathbf{R} - \mathbf{r})\cdot \mathbf{r}' = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $[\mathbf{R} - \mathbf{r},\; \mathbf{r}',\; \mathbf{r}''] = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $(\mathbf{R} - \mathbf{r})\cdot \mathbf{r}'' = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $[\mathbf{R} - \mathbf{r},\; \mathbf{r}'',\; \mathbf{r}'''] = 0$</button>
+        </div>
+        <div class="mcq-status" data-exp="The osculating plane contains both $\mathbf{r}'$ and $\mathbf{r}''$, so the scalar triple product $[\mathbf{R}-\mathbf{r}, \mathbf{r}', \mathbf{r}''] = 0$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="9" data-unit="1" data-ans="C">
+        <div class="mcq-stem">9. The normal vector to the osculating plane at a point on a space curve is parallel to the:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) Tangent $\mathbf{t}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) Principal normal $\mathbf{n}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) Binormal $\mathbf{b}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) Position vector $\mathbf{r}$</button>
+        </div>
+        <div class="mcq-status" data-exp="The osculating plane is spanned by $\mathbf{t}$ and $\mathbf{n}$, so its normal is $\mathbf{b} = \mathbf{t} \times \mathbf{n}$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="10" data-unit="1" data-ans="A">
+        <div class="mcq-stem">10. The <em>normal plane</em> at a point $\mathbf{r}$ on a space curve is spanned by and perpendicular to:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) Spanned by $\mathbf{n}, \mathbf{b}$; perpendicular to $\mathbf{t}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) Spanned by $\mathbf{t}, \mathbf{n}$; perpendicular to $\mathbf{b}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) Spanned by $\mathbf{t}, \mathbf{b}$; perpendicular to $\mathbf{n}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) Spanned by $\mathbf{t}, \mathbf{r}$; perpendicular to $\mathbf{n}$</button>
+        </div>
+        <div class="mcq-status" data-exp="The normal plane has equation $(\mathbf{R} - \mathbf{r})\cdot \mathbf{t} = 0$, so it is orthogonal to $\mathbf{t}$ and contains $\mathbf{n}$ and $\mathbf{b}$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="11" data-unit="1" data-ans="B">
+        <div class="mcq-stem">11. The <em>rectifying plane</em> at a point $\mathbf{r}$ of a curve has equation:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $(\mathbf{R} - \mathbf{r})\cdot \mathbf{t} = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $(\mathbf{R} - \mathbf{r})\cdot \mathbf{n} = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $(\mathbf{R} - \mathbf{r})\cdot \mathbf{b} = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $(\mathbf{R} - \mathbf{r})\cdot (\mathbf{t}+\mathbf{b}) = 0$</button>
+        </div>
+        <div class="mcq-status" data-exp="The rectifying plane is spanned by $\mathbf{t}$ and $\mathbf{b}$, so its normal is the principal normal $\mathbf{n}$: $(\mathbf{R}-\mathbf{r})\cdot\mathbf{n} = 0$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="12" data-unit="1" data-ans="B">
+        <div class="mcq-stem">12. The line of intersection of the osculating plane and the normal plane at a point is the:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) Tangent line</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) Principal normal line</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) Binormal line</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) Rectifying line</button>
+        </div>
+        <div class="mcq-status" data-exp="Both the osculating plane ($\operatorname{span}\{\mathbf{t},\mathbf{n}\}$) and normal plane ($\operatorname{span}\{\mathbf{n},\mathbf{b}\}$) contain $\mathbf{n}$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="13" data-unit="1" data-ans="C">
+        <div class="mcq-stem">13. For the curve of intersection of two surfaces $F(x,y,z) = 0$ and $G(x,y,z) = 0$, the tangent vector $\mathbf{t}$ is parallel to:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\nabla F + \nabla G$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\nabla F - \nabla G$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\nabla F \times \nabla G$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $(\nabla F \cdot \nabla G)\mathbf{r}$</button>
+        </div>
+        <div class="mcq-status" data-exp="The curve lies in both surfaces, so its tangent is perpendicular to both $\nabla F$ and $\nabla G$, hence parallel to $\nabla F \times \nabla G$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="14" data-unit="1" data-ans="A">
+        <div class="mcq-stem">14. The moving trihedron $(\mathbf{t}, \mathbf{n}, \mathbf{b})$ forms a right-handed orthonormal triad satisfying:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\mathbf{t} \times \mathbf{n} = \mathbf{b},\; \mathbf{n} \times \mathbf{b} = \mathbf{t},\; \mathbf{b} \times \mathbf{t} = \mathbf{n}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\mathbf{t} \times \mathbf{n} = -\mathbf{b}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\mathbf{n} \times \mathbf{b} = -\mathbf{t}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $\mathbf{t}\cdot\mathbf{n} = 1$</button>
+        </div>
+        <div class="mcq-status" data-exp="$(\mathbf{t}, \mathbf{n}, \mathbf{b})$ is a right-handed orthonormal basis at every point with $\kappa \neq 0$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="15" data-unit="1" data-ans="C">
+        <div class="mcq-stem">15. For a twisted cubic $\mathbf{r}(t) = (t, t^2, t^3)$, the osculating plane at $t = 0$ is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $x = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $y = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $z = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $x + y + z = 0$</button>
+        </div>
+        <div class="mcq-status" data-exp="At $t=0$, $\mathbf{r}=(0,0,0)$, $\mathbf{r}'=(1,0,0)$, $\mathbf{r}''=(0,2,0)$, so $[\mathbf{R}, \mathbf{r}', \mathbf{r}''] = 2z = 0 \implies z = 0$."></div>
+      </div>
+
+    <h2 class="mcq-unit-heading" id="mcq-u2">Unit II — Curvature, Torsion, Involutes/Evolutes &amp; First Fundamental Form (Q16–Q30)</h2>
+
+      <div class="mcq-item" data-q="16" data-unit="2" data-ans="A">
+        <div class="mcq-stem">16. The three Serret–Frenet formulae for a curve parameterized by arc length $s$ are:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\mathbf{t}'=\kappa\mathbf{n},\; \mathbf{n}'=\tau\mathbf{b}-\kappa\mathbf{t},\; \mathbf{b}'=-\tau\mathbf{n}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\mathbf{t}'=-\kappa\mathbf{n},\; \mathbf{n}'=\tau\mathbf{b}+\kappa\mathbf{t},\; \mathbf{b}'=\tau\mathbf{n}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\mathbf{t}'=\tau\mathbf{n},\; \mathbf{n}'=\kappa\mathbf{b}-\tau\mathbf{t},\; \mathbf{b}'=-\kappa\mathbf{n}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $\mathbf{t}'=\kappa\mathbf{b},\; \mathbf{n}'=-\kappa\mathbf{t},\; \mathbf{b}'=\tau\mathbf{n}$</button>
+        </div>
+        <div class="mcq-status" data-exp="The standard Serret–Frenet system is $\mathbf{t}'=\kappa\mathbf{n}$, $\mathbf{n}'=\tau\mathbf{b}-\kappa\mathbf{t}$, $\mathbf{b}'=-\tau\mathbf{n}$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="17" data-unit="2" data-ans="B">
+        <div class="mcq-stem">17. For a curve $\mathbf{r}(t)$ with arbitrary parameter $t$, the curvature $\kappa$ is given by:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\dfrac{|\mathbf{r}' \times \mathbf{r}''|}{|\mathbf{r}'|^2}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\dfrac{|\mathbf{r}' \times \mathbf{r}''|}{|\mathbf{r}'|^3}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\dfrac{[\mathbf{r}', \mathbf{r}'', \mathbf{r}''']}{|\mathbf{r}' \times \mathbf{r}''|^2}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $\dfrac{|\mathbf{r}''|}{|\mathbf{r}'|}$</button>
+        </div>
+        <div class="mcq-status" data-exp="Using $\mathbf{r}' = \dot{s}\mathbf{t}$ and $\mathbf{r}'' = \ddot{s}\mathbf{t} + \kappa\dot{s}^2\mathbf{n}$ yields $|\mathbf{r}'\times\mathbf{r}''| = \kappa|\mathbf{r}'|^3$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="18" data-unit="2" data-ans="B">
+        <div class="mcq-stem">18. For a curve $\mathbf{r}(t)$ with arbitrary parameter $t$, the torsion $\tau$ is given by:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\dfrac{[\mathbf{r}', \mathbf{r}'', \mathbf{r}''']}{|\mathbf{r}'|^3}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\dfrac{[\mathbf{r}', \mathbf{r}'', \mathbf{r}''']}{|\mathbf{r}' \times \mathbf{r}''|^2}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\dfrac{|\mathbf{r}' \times \mathbf{r}''|}{[\mathbf{r}', \mathbf{r}'', \mathbf{r}''']}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $\dfrac{\mathbf{r}'\cdot\mathbf{r}'''}{|\mathbf{r}''|^2}$</button>
+        </div>
+        <div class="mcq-status" data-exp="Since $[\mathbf{r}', \mathbf{r}'', \mathbf{r}'''] = \kappa^2 \tau \dot{s}^6$ and $|\mathbf{r}'\times\mathbf{r}''|^2 = \kappa^2 \dot{s}^6$, their ratio equals $\tau$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="19" data-unit="2" data-ans="A">
+        <div class="mcq-stem">19. For the circular helix $\mathbf{r}(t) = (a\cos t,\; a\sin t,\; b t)$ ($a > 0$), the curvature $\kappa$ and torsion $\tau$ are:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\kappa = \dfrac{a}{a^2+b^2},\; \tau = \dfrac{b}{a^2+b^2}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\kappa = \dfrac{b}{a^2+b^2},\; \tau = \dfrac{a}{a^2+b^2}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\kappa = \dfrac{1}{a},\; \tau = \dfrac{1}{b}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $\kappa = \dfrac{a}{\sqrt{a^2+b^2}},\; \tau = \dfrac{b}{\sqrt{a^2+b^2}}$</button>
+        </div>
+        <div class="mcq-status" data-exp="Here $|\mathbf{r}'|=\sqrt{a^2+b^2}$, $|\mathbf{r}'\times\mathbf{r}''| = a\sqrt{a^2+b^2}$, $[\mathbf{r}',\mathbf{r}'',\mathbf{r}''']=a^2 b$, giving $\kappa=\frac{a}{a^2+b^2}$ and $\tau=\frac{b}{a^2+b^2}$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="20" data-unit="2" data-ans="D">
+        <div class="mcq-stem">20. The scalar triple product $[\mathbf{t}',\; \mathbf{t}'',\; \mathbf{t}''']$ (derivatives with respect to $s$) is related to $\kappa$ and $\tau$ by:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\kappa^2 \tau$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\kappa^3(\kappa\tau' - \kappa'\tau)$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\kappa^5 \dfrac{d}{ds}\!\left(\dfrac{\tau}{\kappa}\right)$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) Both (B) and (C) are equivalent</button>
+        </div>
+        <div class="mcq-status" data-exp="Since $\kappa^5 \frac{d}{ds}(\tau/\kappa) = \kappa^5\frac{\kappa\tau'-\kappa'\tau}{\kappa^2} = \kappa^3(\kappa\tau'-\kappa'\tau)$, (B) and (C) are identical."></div>
+      </div>
+
+      <div class="mcq-item" data-q="21" data-unit="2" data-ans="B">
+        <div class="mcq-stem">21. The radius $R$ of the <em>osculating sphere</em> at a point of a space curve with $\rho = 1/\kappa$, $\sigma = 1/\tau$ is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $R = \sqrt{\rho^2 + \sigma^2}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $R = \sqrt{\rho^2 + (\sigma\rho')^2}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $R = \rho + \sigma\rho'$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $R = \sqrt{\rho^2 + (\rho\sigma')^2}$</button>
+        </div>
+        <div class="mcq-status" data-exp="The centre of the osculating sphere is $\mathbf{c} = \mathbf{r} + \rho\mathbf{n} + \sigma\rho'\mathbf{b}$, so $R^2 = \rho^2 + (\sigma\rho')^2$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="22" data-unit="2" data-ans="C">
+        <div class="mcq-stem">22. The <em>osculating sphere</em> at a point of a space curve has contact of at least what order with the curve?</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) Order $1$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) Order $2$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) Order $3$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) Order $4$</button>
+        </div>
+        <div class="mcq-status" data-exp="The osculating sphere passes through four consecutive points ($g=g'=g''=g'''=0$), giving contact of at least order $3$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="23" data-unit="2" data-ans="A">
+        <div class="mcq-stem">23. An <em>involute</em> $\mathbf{r}_1(s)$ of a space curve $\mathbf{r}(s)$ is given by (for constant $c$):</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\mathbf{r}_1 = \mathbf{r} + (c - s)\mathbf{t}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\mathbf{r}_1 = \mathbf{r} + \rho\mathbf{n}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\mathbf{r}_1 = \mathbf{r} + (c - s)\mathbf{b}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $\mathbf{r}_1 = \mathbf{r} + \sigma\mathbf{b}$</button>
+        </div>
+        <div class="mcq-status" data-exp="The involute cuts all tangents of $\mathbf{r}$ orthogonally; setting $\mathbf{r}_1 = \mathbf{r} + \lambda\mathbf{t}$ with $\mathbf{r}_1'\cdot\mathbf{t}=0$ gives $1+\lambda'=0 \implies \lambda = c-s$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="24" data-unit="2" data-ans="B">
+        <div class="mcq-stem">24. The tangent to an involute $\mathbf{r}_1$ of a curve $C$ at any point is parallel to which vector of $C$?</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) Tangent $\mathbf{t}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) Principal normal $\mathbf{n}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) Binormal $\mathbf{b}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) Darboux vector $\mathbf{d}$</button>
+        </div>
+        <div class="mcq-status" data-exp="Differentiating $\mathbf{r}_1 = \mathbf{r} + (c-s)\mathbf{t}$ gives $\mathbf{r}_1' = (c-s)\kappa\mathbf{n}$, which is parallel to $\mathbf{n}$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="25" data-unit="2" data-ans="B">
+        <div class="mcq-stem">25. A point $P$ on a parametric surface $\mathbf{r} = \mathbf{r}(u, v)$ is a <em>regular point</em> if and only if:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\mathbf{r}_u \cdot \mathbf{r}_v = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\mathbf{r}_u \times \mathbf{r}_v \neq \mathbf{0}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $|\mathbf{r}_u| = |\mathbf{r}_v| = 1$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $\mathbf{r}_{uv} = \mathbf{0}$</button>
+        </div>
+        <div class="mcq-status" data-exp="Linear independence of $\mathbf{r}_u$ and $\mathbf{r}_v$ (equivalently $\mathbf{r}_u \times \mathbf{r}_v \neq \mathbf{0}$ or $EG - F^2 > 0$) defines a regular point."></div>
+      </div>
+
+      <div class="mcq-item" data-q="26" data-unit="2" data-ans="B">
+        <div class="mcq-stem">26. Under a parameter transformation $u = u(\bar{u}, \bar{v})$, $v = v(\bar{u}, \bar{v})$, the transformation is admissible if the Jacobian $\dfrac{\partial(u,v)}{\partial(\bar{u},\bar{v})}$ is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) Equal to $0$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) Non-zero</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) Equal to $1$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) Strictly negative</button>
+        </div>
+        <div class="mcq-status" data-exp="Non-vanishing Jacobian $\frac{\partial(u,v)}{\partial(\bar{u},\bar{v})} \neq 0$ ensures local invertibility and preserves regularity of the surface patch."></div>
+      </div>
+
+      <div class="mcq-item" data-q="27" data-unit="2" data-ans="A">
+        <div class="mcq-stem">27. The First Fundamental Form of a surface $\mathbf{r}(u,v)$ is $I = ds^2 = E\,du^2 + 2F\,du\,dv + G\,dv^2$, where $(E, F, G)$ are:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $(\mathbf{r}_u\cdot\mathbf{r}_u,\; \mathbf{r}_u\cdot\mathbf{r}_v,\; \mathbf{r}_v\cdot\mathbf{r}_v)$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $(\mathbf{r}_{uu}\cdot\mathbf{N},\; \mathbf{r}_{uv}\cdot\mathbf{N},\; \mathbf{r}_{vv}\cdot\mathbf{N})$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $(|\mathbf{r}_u|,\; \mathbf{r}_u\times\mathbf{r}_v,\; |\mathbf{r}_v|)$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $(\mathbf{N}_u\cdot\mathbf{N}_u,\; \mathbf{N}_u\cdot\mathbf{N}_v,\; \mathbf{N}_v\cdot\mathbf{N}_v)$</button>
+        </div>
+        <div class="mcq-status" data-exp="Expanding $ds^2 = d\mathbf{r}\cdot d\mathbf{r} = (\mathbf{r}_u du + \mathbf{r}_v dv)^2$ gives $E=\mathbf{r}_u\cdot\mathbf{r}_u$, $F=\mathbf{r}_u\cdot\mathbf{r}_v$, $G=\mathbf{r}_v\cdot\mathbf{r}_v$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="28" data-unit="2" data-ans="B">
+        <div class="mcq-stem">28. The quantity $H^2 = EG - F^2$ equals:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $|\mathbf{r}_u \cdot \mathbf{r}_v|^2$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $|\mathbf{r}_u \times \mathbf{r}_v|^2$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $|\mathbf{r}_u|^2 + |\mathbf{r}_v|^2$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $LN - M^2$</button>
+        </div>
+        <div class="mcq-status" data-exp="By Lagrange's identity, $|\mathbf{r}_u \times \mathbf{r}_v|^2 = |\mathbf{r}_u|^2|\mathbf{r}_v|^2 - (\mathbf{r}_u\cdot\mathbf{r}_v)^2 = EG - F^2$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="29" data-unit="2" data-ans="B">
+        <div class="mcq-stem">29. The parametric curves ($u = \text{const}$ and $v = \text{const}$) on a surface are orthogonal everywhere if and only if:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $E = G$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $F = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $EG - F^2 = 1$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $M = 0$</button>
+        </div>
+        <div class="mcq-status" data-exp="Since $\cos\omega = \frac{F}{\sqrt{EG}}$, the parametric curves intersect at $\frac{\pi}{2}$ iff $F = \mathbf{r}_u\cdot\mathbf{r}_v = 0$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="30" data-unit="2" data-ans="A">
+        <div class="mcq-stem">30. For two curves on a surface with direction differentials $(du, dv)$ and $(\delta u, \delta v)$, the angle $\theta$ between them satisfies:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\cos\theta = \dfrac{E\,du\,\delta u + F(du\,\delta v + dv\,\delta u) + G\,dv\,\delta v}{ds\,\delta s}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\cos\theta = \dfrac{E\,du\,\delta u + G\,dv\,\delta v}{ds\,\delta s}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\sin\theta = \dfrac{F(du\,\delta v + dv\,\delta u)}{ds\,\delta s}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $\tan\theta = \dfrac{E\,du\,\delta u + G\,dv\,\delta v}{F}$</button>
+        </div>
+        <div class="mcq-status" data-exp="The dot product $d\mathbf{r}\cdot\delta\mathbf{r} = E\,du\,\delta u + F(du\,\delta v + dv\,\delta u) + G\,dv\,\delta v$ divided by $ds\,\delta s$ gives $\cos\theta$."></div>
+      </div>
+
+    <h2 class="mcq-unit-heading" id="mcq-u3">Unit III — Special Tensors, Orthogonal Trajectories, Second Form &amp; Weingarten Equations (Q31–Q45)</h2>
+
+      <div class="mcq-item" data-q="31" data-unit="3" data-ans="B">
+        <div class="mcq-stem">31. In tensor notation on a surface $S$ with parameters $(u^1, u^2)$, the first fundamental form is $ds^2 = a_{\alpha\beta} du^\alpha du^\beta$ where $a = \det(a_{\alpha\beta})$ equals:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $EG + F^2$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $EG - F^2$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $LN - M^2$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $E + G$</button>
+        </div>
+        <div class="mcq-status" data-exp="With $a_{11}=E, a_{12}=a_{21}=F, a_{22}=G$, the determinant is $a = EG - F^2$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="32" data-unit="3" data-ans="B">
+        <div class="mcq-stem">32. The surface permutation tensor $\epsilon_{\alpha\beta}$ defined by $\epsilon_{11}=\epsilon_{22}=0$ and $\epsilon_{12}=-\epsilon_{21}=\sqrt{a}$ is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) Symmetric of rank $2$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) Skew-symmetric covariant of rank $2$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) Not a tensor</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) Scalar invariant</button>
+        </div>
+        <div class="mcq-status" data-exp="Multiplying the permutation symbol $e_{\alpha\beta}$ by $\sqrt{a}$ yields the skew-symmetric $(0,2)$ surface tensor $\epsilon_{\alpha\beta}$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="33" data-unit="3" data-ans="A">
+        <div class="mcq-stem">33. The differential equation of the <em>orthogonal trajectories</em> to a one-parameter family $M(u,v)\,du + N(u,v)\,dv = 0$ on a surface with metric $(E,F,G)$ is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $(EN - FM)\,du + (FN - GM)\,dv = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $(EM - FN)\,du + (FM - GN)\,dv = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $N\,du - M\,dv = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $E\,du + G\,dv = 0$</button>
+        </div>
+        <div class="mcq-status" data-exp="Substituting $\frac{du}{dv} = -\frac{N}{M}$ into $E\,du\,\delta u + F(du\,\delta v + dv\,\delta u) + G\,dv\,\delta v = 0$ yields $(EN - FM)\,\delta u + (FN - GM)\,\delta v = 0$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="34" data-unit="3" data-ans="A">
+        <div class="mcq-stem">34. The orthogonal trajectories to the parametric family $v = \text{const}$ ($dv = 0$) on a surface satisfy:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $E\,du + F\,dv = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $F\,du + G\,dv = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $du = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $E\,du - G\,dv = 0$</button>
+        </div>
+        <div class="mcq-status" data-exp="Setting $\delta v = 0$ in $E\,du\,\delta u + F(du\,\delta v + dv\,\delta u) + G\,dv\,\delta v = 0$ leaves $(E\,du + F\,dv)\,\delta u = 0 \implies E\,du + F\,dv = 0$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="35" data-unit="3" data-ans="A">
+        <div class="mcq-stem">35. The Second Fundamental Form of a surface $\mathbf{r}(u,v)$ with unit normal $\mathbf{N}$ is $II = L\,du^2 + 2M\,du\,dv + N\,dv^2$, where $(L, M, N)$ equal:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $(\mathbf{r}_{uu}\cdot\mathbf{N},\; \mathbf{r}_{uv}\cdot\mathbf{N},\; \mathbf{r}_{vv}\cdot\mathbf{N})$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $(\mathbf{r}_u\cdot\mathbf{N},\; \mathbf{r}_u\cdot\mathbf{N}_v,\; \mathbf{r}_v\cdot\mathbf{N})$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $(\mathbf{N}_u\cdot\mathbf{N}_u,\; \mathbf{N}_u\cdot\mathbf{N}_v,\; \mathbf{N}_v\cdot\mathbf{N}_v)$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $(\mathbf{r}_u\cdot\mathbf{r}_u,\; \mathbf{r}_u\cdot\mathbf{r}_v,\; \mathbf{r}_v\cdot\mathbf{r}_v)$</button>
+        </div>
+        <div class="mcq-status" data-exp="By definition, $II = -d\mathbf{r}\cdot d\mathbf{N} = d^2\mathbf{r}\cdot\mathbf{N} = L\,du^2 + 2M\,du\,dv + N\,dv^2$ with $L=\mathbf{r}_{uu}\cdot\mathbf{N}$, etc."></div>
+      </div>
+
+      <div class="mcq-item" data-q="36" data-unit="3" data-ans="B">
+        <div class="mcq-stem">36. An equivalent expression for the Second Fundamental Form $II$ is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $d\mathbf{r}\cdot d\mathbf{N}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $-d\mathbf{r}\cdot d\mathbf{N}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $d\mathbf{N}\cdot d\mathbf{N}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $d\mathbf{r}\cdot d\mathbf{r}$</button>
+        </div>
+        <div class="mcq-status" data-exp="Differentiating $\mathbf{r}_u\cdot\mathbf{N}=0$ gives $\mathbf{r}_{uu}\cdot\mathbf{N} = -\mathbf{r}_u\cdot\mathbf{N}_u$, so $II = -d\mathbf{r}\cdot d\mathbf{N}$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="37" data-unit="3" data-ans="B">
+        <div class="mcq-stem">37. Geometrically, if $\delta$ is the signed perpendicular distance from a neighboring point $\mathbf{r}(u+du, v+dv)$ on the surface to the tangent plane at $\mathbf{r}(u,v)$, then up to second order:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\delta = II$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\delta = \dfrac{1}{2}\,II$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\delta = 2\,II$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $\delta = \sqrt{II}$</button>
+        </div>
+        <div class="mcq-status" data-exp="By Taylor's expansion, $\delta = (\mathbf{r}(u+du,v+dv)-\mathbf{r}(u,v))\cdot\mathbf{N} = \frac{1}{2}(L\,du^2+2M\,du\,dv+N\,dv^2) + O(ds^3) = \frac{1}{2}II$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="38" data-unit="3" data-ans="A">
+        <div class="mcq-stem">38. If $LN - M^2 > 0$ at a point $P$ on a surface, then $P$ is called an:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) Elliptic point</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) Hyperbolic point</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) Parabolic point</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) Planar point</button>
+        </div>
+        <div class="mcq-status" data-exp="$LN - M^2 > 0$ means $II$ is definite (surface lies locally on one side of its tangent plane): an elliptic point."></div>
+      </div>
+
+      <div class="mcq-item" data-q="39" data-unit="3" data-ans="A">
+        <div class="mcq-stem">39. The <strong>Gauss equations</strong> express the second partial derivatives $\mathbf{r}_{\alpha\beta}$ in the surface basis $\{\mathbf{r}_1, \mathbf{r}_2, \mathbf{N}\}$ as:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\mathbf{r}_{\alpha\beta} = \Gamma^\gamma_{\alpha\beta}\,\mathbf{r}_\gamma + b_{\alpha\beta}\,\mathbf{N}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\mathbf{r}_{\alpha\beta} = -b^\gamma_\alpha\,\mathbf{r}_\gamma$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\mathbf{r}_{\alpha\beta} = a_{\alpha\beta}\,\mathbf{N}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $\mathbf{r}_{\alpha\beta} = \Gamma^\gamma_{\alpha\beta}\,\mathbf{r}_\gamma - b_{\alpha\beta}\,\mathbf{N}$</button>
+        </div>
+        <div class="mcq-status" data-exp="The tangential part of $\mathbf{r}_{\alpha\beta}$ is $\Gamma^\gamma_{\alpha\beta}\mathbf{r}_\gamma$ and the normal component is $(\mathbf{r}_{\alpha\beta}\cdot\mathbf{N})\mathbf{N} = b_{\alpha\beta}\mathbf{N}$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="40" data-unit="3" data-ans="B">
+        <div class="mcq-stem">40. The <strong>Weingarten equations</strong> express $\mathbf{N}_\alpha = \dfrac{\partial \mathbf{N}}{\partial u^\alpha}$ in terms of the tangent basis $\{\mathbf{r}_1, \mathbf{r}_2\}$ as:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\mathbf{N}_\alpha = b^\beta_\alpha\,\mathbf{r}_\beta$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\mathbf{N}_\alpha = -b^\beta_\alpha\,\mathbf{r}_\beta$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\mathbf{N}_\alpha = \Gamma^\beta_{\alpha\beta}\,\mathbf{r}_\beta$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $\mathbf{N}_\alpha = b_{\alpha\beta}\,\mathbf{N}$</button>
+        </div>
+        <div class="mcq-status" data-exp="Since $\mathbf{N}\cdot\mathbf{N}=1 \implies \mathbf{N}_\alpha \perp \mathbf{N}$, writing $\mathbf{N}_\alpha = c^\beta_\alpha\mathbf{r}_\beta$ and dotting with $\mathbf{r}_\gamma$ yields $-b_{\alpha\gamma} = c^\beta_\alpha a_{\beta\gamma} \implies \mathbf{N}_\alpha = -b^\beta_\alpha\mathbf{r}_\beta$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="41" data-unit="3" data-ans="A">
+        <div class="mcq-stem">41. In classical $(E,F,G; L,M,N)$ notation with $H^2 = EG - F^2$, the Weingarten formula for $\mathbf{N}_u$ is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\mathbf{N}_u = \dfrac{(FM-GL)\mathbf{r}_u + (FL-EM)\mathbf{r}_v}{H^2}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\mathbf{N}_u = \dfrac{(GL-FM)\mathbf{r}_u + (EM-FL)\mathbf{r}_v}{H^2}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\mathbf{N}_u = \dfrac{L\mathbf{r}_u + M\mathbf{r}_v}{H^2}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $\mathbf{N}_u = -\dfrac{L\mathbf{r}_u + M\mathbf{r}_v}{E+G}$</button>
+        </div>
+        <div class="mcq-status" data-exp="Expanding $\mathbf{N}_1 = -a^{1\gamma}b_{1\gamma}\mathbf{r}_1 - a^{2\gamma}b_{1\gamma}\mathbf{r}_2$ with $a^{11}=G/H^2, a^{12}=-F/H^2, a^{22}=E/H^2$ yields $\frac{(FM-GL)\mathbf{r}_u + (FL-EM)\mathbf{r}_v}{H^2}$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="42" data-unit="3" data-ans="B">
+        <div class="mcq-stem">42. Based on the Weingarten equations, the cross product $\mathbf{N}_u \times \mathbf{N}_v$ is equal to:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $H\,(\mathbf{r}_u \times \mathbf{r}_v)$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $K\,(\mathbf{r}_u \times \mathbf{r}_v)$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $-K\,(\mathbf{r}_u \times \mathbf{r}_v)$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $\mathbf{0}$</button>
+        </div>
+        <div class="mcq-status" data-exp="Since $\mathbf{N}_u \times \mathbf{N}_v = \det(-b^\beta_\alpha)(\mathbf{r}_u \times \mathbf{r}_v) = \frac{LN-M^2}{EG-F^2}(\mathbf{r}_u \times \mathbf{r}_v) = K(\mathbf{r}_u \times \mathbf{r}_v)$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="43" data-unit="3" data-ans="A">
+        <div class="mcq-stem">43. The <em>Third Fundamental Form</em> $III = d\mathbf{N}\cdot d\mathbf{N}$ is related to $I$ and $II$ via the Weingarten identity:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $III - 2H\,II + K\,I = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $III + 2H\,II + K\,I = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $III - H\,II + 2K\,I = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $III = K\,I$</button>
+        </div>
+        <div class="mcq-status" data-exp="By Cayley–Hamilton applied to the Weingarten (shape) operator $S^2 - 2HS + KI = 0$, we get $III - 2H\,II + K\,I = 0$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="44" data-unit="3" data-ans="A">
+        <div class="mcq-stem">44. The Weingarten identity $[\mathbf{N}, \mathbf{N}_u, \mathbf{N}_v]$ equals:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $K\sqrt{EG - F^2}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $2H\sqrt{EG - F^2}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\sqrt{LN - M^2}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $0$</button>
+        </div>
+        <div class="mcq-status" data-exp="Using $\mathbf{N}_u \times \mathbf{N}_v = K(\mathbf{r}_u \times \mathbf{r}_v) = K\sqrt{EG-F^2}\,\mathbf{N}$ and $\mathbf{N}\cdot\mathbf{N}=1$ gives $K\sqrt{EG-F^2}$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="45" data-unit="3" data-ans="A">
+        <div class="mcq-stem">45. For a plane $z = 0$, the Second Fundamental Form $II$ is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) Identically zero ($L = M = N = 0$)</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) Equal to the First Fundamental Form $I$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) Strictly positive definite</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) Undefined</button>
+        </div>
+        <div class="mcq-status" data-exp="On a plane, $\mathbf{N}$ is constant, so $d\mathbf{N} = \mathbf{0}$ and $II = -d\mathbf{r}\cdot d\mathbf{N} = 0$ identically."></div>
+      </div>
+
+    <h2 class="mcq-unit-heading" id="mcq-u4">Unit IV — Normal, Principal, Mean &amp; Gaussian Curvatures, Minimal Surfaces &amp; Geodesics (Q46–Q60)</h2>
+
+      <div class="mcq-item" data-q="46" data-unit="4" data-ans="B">
+        <div class="mcq-stem">46. The <em>normal curvature</em> $\kappa_n$ of a curve on a surface in direction $(du, dv)$ is given by:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\kappa_n = \dfrac{I}{II}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\kappa_n = \dfrac{II}{I} = \dfrac{L\,du^2 + 2M\,du\,dv + N\,dv^2}{E\,du^2 + 2F\,du\,dv + G\,dv^2}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\kappa_n = \dfrac{III}{II}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $\kappa_n = \sqrt{I \cdot II}$</button>
+        </div>
+        <div class="mcq-status" data-exp="Since $\kappa_n = \mathbf{r}''\cdot\mathbf{N} = \frac{d^2\mathbf{r}\cdot\mathbf{N}}{ds^2}$, it equals the ratio $II / I$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="47" data-unit="4" data-ans="B">
+        <div class="mcq-stem">47. <strong>Meusnier's theorem</strong> states that if the principal normal $\mathbf{n}$ of a curve on a surface makes an angle $\theta$ with the surface normal $\mathbf{N}$, then its curvature $\kappa$ satisfies:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\kappa_n = \kappa \sin\theta$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\kappa_n = \kappa \cos\theta$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\kappa = \kappa_n \cos\theta$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $\kappa_n = \kappa \tan\theta$</button>
+        </div>
+        <div class="mcq-status" data-exp="Dotting $\mathbf{t}' = \kappa\mathbf{n}$ with $\mathbf{N}$ gives $\kappa_n = \kappa(\mathbf{n}\cdot\mathbf{N}) = \kappa\cos\theta$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="48" data-unit="4" data-ans="B">
+        <div class="mcq-stem">48. By Meusnier's theorem, all curves on a surface passing through a point $P$ with the same tangent direction and osculating plane making angle $\theta$ with $\mathbf{N}$ have the same:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) Torsion $\tau$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) Curvature $\kappa = \kappa_n / \cos\theta$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) Arc length</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) Geodesic curvature $\kappa_g$</button>
+        </div>
+        <div class="mcq-status" data-exp="Both $\kappa_n$ (fixed by tangent direction) and $\cos\theta$ (fixed by osculating plane) are fixed, so $\kappa = \kappa_n/\cos\theta$ is uniquely determined."></div>
+      </div>
+
+      <div class="mcq-item" data-q="49" data-unit="4" data-ans="B">
+        <div class="mcq-stem">49. The two <em>principal directions</em> at a non-umbilic point on a surface are:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) Parallel to each other</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) Mutually orthogonal</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) Inclined at $\pi/4$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) Always along the $u$- and $v$-curves</button>
+        </div>
+        <div class="mcq-status" data-exp="The Weingarten operator is self-adjoint with respect to $I$, so distinct principal curvatures yield orthogonal principal directions."></div>
+      </div>
+
+      <div class="mcq-item" data-q="50" data-unit="4" data-ans="A">
+        <div class="mcq-stem">50. The principal curvatures $\kappa_1, \kappa_2$ at a point on a surface are the roots of the quadratic equation:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $(EG-F^2)\kappa^2 - (EN - 2FM + GL)\kappa + (LN - M^2) = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $(EG-F^2)\kappa^2 + (EN - 2FM + GL)\kappa + (LN - M^2) = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $(LN-M^2)\kappa^2 - (EN - 2FM + GL)\kappa + (EG - F^2) = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $\kappa^2 - 2K\kappa + H = 0$</button>
+        </div>
+        <div class="mcq-status" data-exp="The eigenvalues of $b^\beta_\alpha$ satisfy $\det(b_{\alpha\beta} - \kappa a_{\alpha\beta}) = 0$, which expands to $(EG-F^2)\kappa^2 - (EN-2FM+GL)\kappa + (LN-M^2) = 0$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="51" data-unit="4" data-ans="B">
+        <div class="mcq-stem">51. The <strong>Gaussian curvature</strong> $K$ of a surface is given by:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $K = \kappa_1 + \kappa_2 = \dfrac{EN - 2FM + GL}{EG - F^2}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $K = \kappa_1 \kappa_2 = \dfrac{LN - M^2}{EG - F^2}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $K = \dfrac{\kappa_1 + \kappa_2}{2}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $K = \dfrac{EG - F^2}{LN - M^2}$</button>
+        </div>
+        <div class="mcq-status" data-exp="By Vieta's formulas on the principal-curvature quadratic, $K = \kappa_1\kappa_2 = \frac{LN-M^2}{EG-F^2}$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="52" data-unit="4" data-ans="A">
+        <div class="mcq-stem">52. The <strong>Mean curvature</strong> $H$ of a surface is given by:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $H = \dfrac{\kappa_1 + \kappa_2}{2} = \dfrac{EN - 2FM + GL}{2(EG - F^2)}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $H = \kappa_1 \kappa_2 = \dfrac{LN - M^2}{EG - F^2}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $H = \dfrac{EN + 2FM + GL}{2(EG - F^2)}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $H = \dfrac{\kappa_1 - \kappa_2}{2}$</button>
+        </div>
+        <div class="mcq-status" data-exp="The mean curvature is the arithmetic mean $H = \frac{1}{2}(\kappa_1 + \kappa_2) = \frac{EN - 2FM + GL}{2(EG - F^2)}$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="53" data-unit="4" data-ans="A">
+        <div class="mcq-stem">53. For a sphere of radius $a$, the Gaussian curvature $K$ and mean curvature $H$ (with inward normal) are:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $K = \dfrac{1}{a^2},\; H = \dfrac{1}{a}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $K = \dfrac{2}{a^2},\; H = \dfrac{2}{a}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $K = 0,\; H = \dfrac{1}{a}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $K = \dfrac{1}{a},\; H = \dfrac{1}{a^2}$</button>
+        </div>
+        <div class="mcq-status" data-exp="Every point on a sphere is an umbilic with $\kappa_1 = \kappa_2 = 1/a$, so $K = 1/a^2$ and $H = 1/a$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="54" data-unit="4" data-ans="B">
+        <div class="mcq-stem">54. For a right circular cylinder of radius $a$, the Gaussian curvature $K$ and mean curvature $|H|$ are:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $K = \dfrac{1}{a^2},\; |H| = \dfrac{1}{a}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $K = 0,\; |H| = \dfrac{1}{2a}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $K = 0,\; |H| = \dfrac{1}{a}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $K = -\dfrac{1}{a^2},\; |H| = 0$</button>
+        </div>
+        <div class="mcq-status" data-exp="A circular cylinder has principal curvatures $\kappa_1 = 1/a$ and $\kappa_2 = 0$, giving $K = 0$ and $|H| = \frac{1}{2a}$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="55" data-unit="4" data-ans="B">
+        <div class="mcq-stem">55. A surface is called a <strong>minimal surface</strong> if at every point:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $K = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $H = 0$ (equivalently $EN - 2FM + GL = 0$)</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\kappa_1 = \kappa_2$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $L = M = N = 0$</button>
+        </div>
+        <div class="mcq-status" data-exp="A minimal surface has identically vanishing mean curvature $H = 0 \iff EN - 2FM + GL = 0$ (e.g., catenoid, helicoid, plane)."></div>
+      </div>
+
+      <div class="mcq-item" data-q="56" data-unit="4" data-ans="B">
+        <div class="mcq-stem">56. At every point of a minimal surface ($H = 0$), the Gaussian curvature $K$ satisfies:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $K > 0$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $K \le 0$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $K = 1$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $K \ge 0$</button>
+        </div>
+        <div class="mcq-status" data-exp="Since $H = 0 \implies \kappa_2 = -\kappa_1$, we have $K = \kappa_1 \kappa_2 = -\kappa_1^2 \le 0$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="57" data-unit="4" data-ans="B">
+        <div class="mcq-stem">57. By <strong>Euler's theorem</strong>, if a tangent direction makes angle $\theta$ with the first principal direction, then the normal curvature $\kappa_n$ is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\kappa_n = \kappa_1 \cos\theta + \kappa_2 \sin\theta$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\kappa_n = \kappa_1 \cos^2\theta + \kappa_2 \sin^2\theta$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\kappa_n = \kappa_1 \sin^2\theta - \kappa_2 \cos^2\theta$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $\kappa_n = \sqrt{\kappa_1^2\cos^2\theta + \kappa_2^2\sin^2\theta}$</button>
+        </div>
+        <div class="mcq-status" data-exp="Euler's formula expresses normal curvature in terms of principal curvatures as $\kappa_n = \kappa_1\cos^2\theta + \kappa_2\sin^2\theta$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="58" data-unit="4" data-ans="A">
+        <div class="mcq-stem">58. A curve on a surface is a <strong>geodesic</strong> if and only if at every point:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) Its principal normal $\mathbf{n}$ is parallel to the surface normal $\mathbf{N}$ (equivalently $\kappa_g = 0$)</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) Its tangent $\mathbf{t}$ is parallel to $\mathbf{N}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) Its curvature $\kappa = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) Its torsion $\tau = 0$</button>
+        </div>
+        <div class="mcq-status" data-exp="A curve is a geodesic iff its acceleration vector $\mathbf{r}''(s)$ is purely normal to the surface ($\mathbf{n} \parallel \mathbf{N}$), i.e., geodesic curvature $\kappa_g = 0$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="59" data-unit="4" data-ans="A">
+        <div class="mcq-stem">59. In tensor form, the differential equations of a geodesic $u^\alpha(s)$ parameterized by arc length $s$ on a surface are:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\dfrac{d^2 u^\alpha}{ds^2} + \Gamma^\alpha_{\beta\gamma}\dfrac{du^\beta}{ds}\dfrac{du^\gamma}{ds} = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\dfrac{d^2 u^\alpha}{ds^2} - \Gamma^\alpha_{\beta\gamma}\dfrac{du^\beta}{ds}\dfrac{du^\gamma}{ds} = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\dfrac{d^2 u^\alpha}{ds^2} + b^\alpha_\beta\dfrac{du^\beta}{ds} = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $a_{\alpha\beta}\dfrac{du^\alpha}{ds}\dfrac{du^\beta}{ds} = 0$</button>
+        </div>
+        <div class="mcq-status" data-exp="Setting the tangential component of $\mathbf{r}''(s)$ to zero via the Gauss equations yields $\frac{d^2 u^\alpha}{ds^2} + \Gamma^\alpha_{\beta\gamma}\frac{du^\beta}{ds}\frac{du^\gamma}{ds} = 0$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="60" data-unit="4" data-ans="B">
+        <div class="mcq-stem">60. On a sphere $S^2$, the geodesics are:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) All circles of latitude</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) Great circles only</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) Small circles only</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) Loxodromes</button>
+        </div>
+        <div class="mcq-status" data-exp="The principal normal of a circle points toward its centre; this aligns with the sphere's normal iff the circle's centre is the centre of the sphere (a great circle)."></div>
+      </div>
+
+    <div class="mcq-submit-box" id="sec-mcq-submit">
+      <div class="mcq-submit-actions">
+        <button type="button" class="exam-btn" id="btn-submit-mcq">Submit &amp; Check Answers</button>
+        <button type="button" class="exam-btn secondary" id="btn-reset-mcq">Reset Selections</button>
+        <span class="mcq-progress-note" id="mcq-attempted">Selected: 0 / 60</span>
+      </div>
+      <div class="mcq-result-summary" id="mcq-result-summary">
+        <div class="result-headline" id="mcq-result-headline"></div>
+        <div class="result-grid" id="mcq-result-grid"></div>
+        <div class="result-missed" id="mcq-result-missed"></div>
+      </div>
+    </div>
+
+    <h2 class="sec-heading">Books Recommended (Syllabus)</h2>
+    <ol>
+      <li>Somasundaram, <em>Differential Geometry</em>, Narosa Publishing House.</li>
+      <li>Andrew Pressley, <em>Elementary Differential Geometry</em>, Springer-Verlag, 2014.</li>
+      <li>M. P. do Carmo, <em>Differential Geometry of Curves and Surfaces</em>, Prentice Hall, 1976.</li>
+      <li>Gray, <em>Differential Geometry of Curves and Surfaces</em>, CRC Press, 1998.</li>
+      <li>S. Montiel and A. Ros, <em>Curves and Surfaces</em>, American Mathematical Society, 2005.</li>
+      <li>B. O'Neill, <em>Elementary Differential Geometry</em>, Elsevier, 2006.</li>
+    </ol>
+  </main>
+
+  <script>
+    (function () {
+      function renderMathIn(el) {
+        if (typeof window.renderMathInElement === "function" && el) {
+          window.renderMathInElement(el, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            macros: {
+              "\\dddot": "\\overset{\\scriptscriptstyle\\dots}{#1}"
+            },
+            throwOnError: false
+          });
+        }
+      }
+
+      window.addEventListener("load", function () {
+        renderMathIn(document.body);
+      });
+
+      var items = document.querySelectorAll(".mcq-item");
+      var attemptedEl = document.getElementById("mcq-attempted");
+      var submitBtn = document.getElementById("btn-submit-mcq");
+      var resetBtn = document.getElementById("btn-reset-mcq");
+      var summaryEl = document.getElementById("mcq-result-summary");
+      var headlineEl = document.getElementById("mcq-result-headline");
+      var gridEl = document.getElementById("mcq-result-grid");
+      var missedEl = document.getElementById("mcq-result-missed");
+
+      var selections = {};
+      var submitted = false;
+
+      function updateAttemptedCount() {
+        var count = Object.keys(selections).length;
+        if (attemptedEl) {
+          attemptedEl.textContent = "Selected: " + count + " / " + items.length;
+        }
+      }
+
+      for (var i = 0; i < items.length; i++) {
+        (function (item) {
+          var q = item.getAttribute("data-q");
+          var opts = item.querySelectorAll(".mcq-opt");
+          for (var j = 0; j < opts.length; j++) {
+            opts[j].addEventListener("click", function () {
+              if (submitted) {
+                return;
+              }
+              var chosen = this.getAttribute("data-opt");
+              selections[q] = chosen;
+              for (var k = 0; k < opts.length; k++) {
+                opts[k].classList.remove("is-selected");
+              }
+              this.classList.add("is-selected");
+              updateAttemptedCount();
+            });
+          }
+        })(items[i]);
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener("click", function () {
+          submitted = true;
+          var totalCorrect = 0;
+          var totalAttempted = 0;
+          var unitCorrect = { 1: 0, 2: 0, 3: 0, 4: 0 };
+          var missedList = [];
+
+          for (var i = 0; i < items.length; i++) {
+            var item = items[i];
+            var q = item.getAttribute("data-q");
+            var unit = item.getAttribute("data-unit");
+            var ans = item.getAttribute("data-ans");
+            var chosen = selections[q] || null;
+            var opts = item.querySelectorAll(".mcq-opt");
+            var statusEl = item.querySelector(".mcq-status");
+            var exp = statusEl ? (statusEl.getAttribute("data-exp") || "") : "";
+
+            for (var j = 0; j < opts.length; j++) {
+              var optBtn = opts[j];
+              var val = optBtn.getAttribute("data-opt");
+              optBtn.classList.remove("is-selected", "is-correct", "is-wrong");
+              if (val === ans) {
+                optBtn.classList.add("is-correct");
+              } else if (chosen && val === chosen) {
+                optBtn.classList.add("is-wrong");
+              }
+            }
+
+            if (chosen) {
+              totalAttempted++;
+              if (chosen === ans) {
+                totalCorrect++;
+                unitCorrect[unit]++;
+                if (statusEl) {
+                  statusEl.innerHTML = "<strong>Correct (" + ans + ").</strong> " + exp;
+                  statusEl.classList.add("visible");
+                  renderMathIn(statusEl);
+                }
+              } else {
+                missedList.push("Q" + q);
+                if (statusEl) {
+                  statusEl.innerHTML = "<strong>Incorrect</strong> (selected " + chosen + "; correct answer: <strong>" + ans + "</strong>). " + exp;
+                  statusEl.classList.add("visible");
+                  renderMathIn(statusEl);
+                }
+              }
+            } else {
+              missedList.push("Q" + q);
+              if (statusEl) {
+                statusEl.innerHTML = "<strong>Unanswered</strong> (correct answer: <strong>" + ans + "</strong>). " + exp;
+                statusEl.classList.add("visible");
+                renderMathIn(statusEl);
+              }
+            }
+          }
+
+          var pct = Math.round((totalCorrect / items.length) * 100);
+          if (headlineEl) {
+            headlineEl.textContent =
+              "Total Score: " + totalCorrect + " / " + items.length + " (" + pct + "%) — Attempted: " + totalAttempted + " / " + items.length;
+          }
+          if (gridEl) {
+            gridEl.innerHTML =
+              '<div class="result-cell">Unit I: ' + unitCorrect[1] + ' / 15</div>' +
+              '<div class="result-cell">Unit II: ' + unitCorrect[2] + ' / 15</div>' +
+              '<div class="result-cell">Unit III: ' + unitCorrect[3] + ' / 15</div>' +
+              '<div class="result-cell">Unit IV: ' + unitCorrect[4] + ' / 15</div>';
+          }
+          if (missedEl) {
+            missedEl.textContent = missedList.length === 0
+              ? "All 60 questions answered correctly."
+              : "Review incorrect / unanswered (" + missedList.length + "): " + missedList.join(", ");
+          }
+          if (summaryEl) {
+            summaryEl.classList.add("visible");
+          }
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          selections = {};
+          submitted = false;
+          for (var i = 0; i < items.length; i++) {
+            var opts = items[i].querySelectorAll(".mcq-opt");
+            for (var j = 0; j < opts.length; j++) {
+              opts[j].classList.remove("is-selected", "is-correct", "is-wrong");
+            }
+            var statusEl = items[i].querySelector(".mcq-status");
+            if (statusEl) {
+              statusEl.innerHTML = "";
+              statusEl.classList.remove("visible");
+            }
+          }
+          if (summaryEl) {
+            summaryEl.classList.remove("visible");
+          }
+          if (missedEl) {
+            missedEl.textContent = "";
+          }
+          updateAttemptedCount();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
