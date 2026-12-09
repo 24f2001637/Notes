@@ -1,6 +1,7 @@
 # Course Notes
 
-Personal study notes published via GitHub Pages.
+Personal study notes published via GitHub Pages:
+https://24f2001637.github.io/Notes/
 
 ## Adding New Notes
 
