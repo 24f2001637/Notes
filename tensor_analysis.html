@@ -1,0 +1,2489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tensor Analysis — IITM-Style Complete Course Notes (Units I–IV)</title>
+
+  <!-- Computer Modern Web Fonts -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/fonts.css" />
+
+  <!-- KaTeX for crisp LaTeX math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --ink: #000000;
+      --ink-muted: #333333;
+      --paper: #ffffff;
+      --rule: #000000;
+      --rule-light: #cccccc;
+      --table-head: #f2f2f2;
+      --soft-bg: #fafafa;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px 18px 64px;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: "Computer Modern Sans", "CMU Sans Serif", "Latin Modern Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--paper);
+    }
+
+    /* IITM-Style Centered Academic Header (no logo placeholder) */
+    .doc-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .doc-title {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      margin: 0 0 12px;
+      line-height: 1.2;
+    }
+
+    .header-rule {
+      border: 0;
+      border-top: 1.5px solid var(--rule);
+      margin: 0;
+    }
+
+    .doc-subtitle {
+      font-size: 14.5px;
+      color: var(--ink);
+      margin: 10px 0;
+      line-height: 1.45;
+    }
+
+    .doc-subtitle span.sep {
+      margin: 0 8px;
+    }
+
+    /* Inline Dotted-Leader Table of Contents */
+    .toc-box {
+      border: 1px solid var(--rule);
+      border-radius: 0;
+      padding: 16px 20px;
+      margin: 24px 0 32px;
+      background: #ffffff;
+    }
+
+    .toc-title {
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 0 0 12px;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 6px;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-item {
+      display: flex;
+      align-items: baseline;
+      margin: 5px 0;
+      font-size: 14.5px;
+    }
+
+    .toc-item.toc-unit {
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    .toc-item.toc-unit:first-child {
+      margin-top: 0;
+    }
+
+    .toc-item.toc-sub {
+      padding-left: 18px;
+      font-weight: 400;
+      font-size: 14px;
+    }
+
+    .toc-item a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .toc-item a:hover {
+      text-decoration: underline;
+    }
+
+    .toc-dots {
+      flex: 1;
+      border-bottom: 1px dotted #555555;
+      margin: 0 8px;
+      min-width: 16px;
+      transform: translateY(-3px);
+    }
+
+    .toc-tag {
+      font-family: "Computer Modern Typewriter", "CMU Typewriter Text", monospace;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    /* Headings */
+    h1.unit-heading {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 38px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--rule);
+      page-break-after: avoid;
+    }
+
+    h2.sec-heading {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 26px 0 10px;
+      page-break-after: avoid;
+    }
+
+    h3.subsec-heading {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin: 18px 0 6px;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 11px;
+      text-align: left;
+    }
+
+    ul, ol {
+      margin: 6px 0 12px;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    /* Sharp-cornered 1px solid black boxed callouts (Mathcha.io style) */
+    .callout {
+      border: 1px solid var(--rule);
+      border-radius: 0;
+      padding: 12px 16px;
+      margin: 14px 0 18px;
+      background: #ffffff;
+      page-break-inside: avoid;
+    }
+
+    .callout-label {
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 12.5px;
+      letter-spacing: 0.05em;
+      display: inline-block;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 7px;
+      padding-bottom: 1px;
+    }
+
+    .callout.callout-double {
+      border-left: 3.5px solid var(--rule);
+    }
+
+    .callout.callout-example {
+      background: var(--soft-bg);
+    }
+
+    .callout p:last-child,
+    .callout ul:last-child,
+    .callout ol:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Academic MCQ Bank (Selectable Exam Mode, Monochrome) */
+    .mcq-unit-heading {
+      font-size: 16.5px;
+      font-weight: 700;
+      margin: 22px 0 10px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--rule);
+      page-break-after: avoid;
+    }
+
+    .mcq-item {
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px dotted #bbbbbb;
+      page-break-inside: avoid;
+    }
+
+    .mcq-item:last-of-type {
+      border-bottom: 0;
+    }
+
+    .mcq-stem {
+      font-weight: 700;
+      margin-bottom: 7px;
+      font-size: 14.5px;
+    }
+
+    .mcq-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 12px;
+      padding-left: 8px;
+    }
+
+    .mcq-opt {
+      appearance: none;
+      text-align: left;
+      background: #ffffff;
+      color: #000000;
+      border: 1px solid #aaaaaa;
+      border-radius: 0;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: border-color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .mcq-opt:hover {
+      border-color: #000000;
+      background: #f8f8f8;
+    }
+
+    .mcq-opt.is-selected {
+      border: 2px solid #000000;
+      background: #ebebeb;
+      font-weight: 700;
+    }
+
+    .mcq-opt.is-correct {
+      border: 2px solid #000000;
+      background: #e6e6e6;
+      font-weight: 700;
+    }
+
+    .mcq-opt.is-wrong {
+      border: 1.5px dashed #000000;
+      background: #ffffff;
+      text-decoration: line-through;
+      color: #555555;
+    }
+
+    .mcq-status {
+      display: none;
+      margin-top: 7px;
+      padding: 6px 10px;
+      border-left: 2.5px solid #000000;
+      background: #fafafa;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .result-missed {
+      margin-top: 9px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .mcq-status.visible {
+      display: block;
+    }
+
+    .mcq-submit-box {
+      border: 1.5px solid var(--rule);
+      padding: 16px 18px;
+      margin: 24px 0 26px;
+      background: #ffffff;
+      page-break-inside: avoid;
+    }
+
+    .mcq-submit-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .exam-btn {
+      appearance: none;
+      background: #000000;
+      color: #ffffff;
+      border: 1px solid #000000;
+      border-radius: 0;
+      padding: 8px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .exam-btn:hover {
+      background: #222222;
+    }
+
+    .exam-btn.secondary {
+      background: #ffffff;
+      color: #000000;
+      font-weight: 400;
+    }
+
+    .exam-btn.secondary:hover {
+      background: #f0f0f0;
+    }
+
+    .mcq-progress-note {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-left: auto;
+      font-family: "Computer Modern Typewriter", "CMU Typewriter Text", monospace;
+    }
+
+    .mcq-result-summary {
+      display: none;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .mcq-result-summary.visible {
+      display: block;
+    }
+
+    .result-headline {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      font-size: 13.5px;
+      font-family: "Computer Modern Typewriter", "CMU Typewriter Text", monospace;
+    }
+
+    .result-cell {
+      border: 1px solid var(--rule);
+      padding: 6px 8px;
+      text-align: center;
+      background: #fafafa;
+    }
+
+    @media (max-width: 640px) {
+      .mcq-options {
+        grid-template-columns: 1fr;
+      }
+      .result-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .mcq-progress-note {
+        margin-left: 0;
+        width: 100%;
+      }
+    }
+
+    /* Equation display spacing */
+    .eq-block {
+      margin: 10px 0 14px;
+      overflow-x: auto;
+      padding: 2px 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 18px;
+      page-break-inside: avoid;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--rule);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--table-head);
+      font-weight: 700;
+    }
+
+    /* Inline boxed flowcharts */
+    .flowchart-box {
+      border: 1px solid var(--rule);
+      padding: 16px 14px;
+      margin: 16px 0 20px;
+      background: #ffffff;
+      page-break-inside: avoid;
+    }
+
+    .flowchart-caption {
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      margin-top: 10px;
+      color: var(--ink);
+    }
+
+    .flow-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .flow-node {
+      border: 1px solid #000000;
+      padding: 7px 11px;
+      text-align: center;
+      background: #ffffff;
+      font-size: 13.5px;
+      line-height: 1.35;
+      min-width: 112px;
+    }
+
+    .flow-node strong {
+      display: block;
+      font-size: 13.5px;
+    }
+
+    .flow-node small {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .flow-arrow {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* SVG figures */
+    .figure-box {
+      border: 1px solid var(--rule);
+      padding: 14px;
+      margin: 16px 0 20px;
+      text-align: center;
+      background: #ffffff;
+      page-break-inside: avoid;
+    }
+
+    .figure-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .figure-caption {
+      font-size: 13px;
+      margin-top: 8px;
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    .doc-footer {
+      margin-top: 40px;
+      padding-top: 12px;
+      border-top: 1.5px solid var(--rule);
+      font-size: 13px;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    /* Print / PDF Styles */
+    @media print {
+      body {
+        padding: 0;
+        font-size: 11pt;
+        line-height: 1.5;
+      }
+      .page {
+        max-width: 100%;
+      }
+      .mcq-submit-box {
+        display: none !important;
+      }
+      a {
+        color: #000000 !important;
+        text-decoration: none !important;
+      }
+      h1.unit-heading {
+        page-break-before: auto;
+      }
+      .callout, .figure-box, .flowchart-box, .table-wrap, .self-check {
+        page-break-inside: avoid;
+      }
+      @page {
+        size: A4;
+        margin: 16mm 15mm;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 16px 12px 48px;
+        font-size: 15px;
+      }
+      .doc-title {
+        font-size: 24px;
+      }
+      .flow-row {
+        flex-direction: column;
+      }
+      .flow-arrow {
+        transform: rotate(90deg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <!-- Centered Academic Header (No Logo Placeholder) -->
+    <header class="doc-header">
+      <h1 class="doc-title">Tensor Analysis</h1>
+      <hr class="header-rule" />
+      <div class="doc-subtitle">
+        B.Sc. Mathematics (UG Third Year)<span class="sep">&bull;</span>Units I–IV
+      </div>
+      <hr class="header-rule" />
+    </header>
+
+    <div class="callout">
+      <div class="callout-label">Course Prerequisites &amp; Overview</div>
+      <p><strong>Prerequisite:</strong> UG Second Year Mathematics (multivariable calculus, partial derivatives, linear algebra, and determinants). <strong>Unit I</strong> develops indicial notation, coordinate transformations, and tensor algebra; <strong>Unit II</strong> introduces the Riemannian metric $g_{ij}$ and Christoffel symbols $\Gamma^k_{ij}$; <strong>Unit III</strong> formulates covariant differentiation and invariant differential operators; and <strong>Unit IV</strong> establishes the Riemann curvature tensor, flat spaces, Ricci curvature, and the Einstein tensor.</p>
+    </div>
+
+    <!-- Inline Dotted-Leader Table of Contents -->
+    <nav class="toc-box" aria-label="Table of Contents">
+      <div class="toc-title">Table of Contents</div>
+      <ul class="toc-list">
+        <li class="toc-item toc-unit"><a href="#unit-1">Unit I — Tensor Fundamentals &amp; Algebra</a><span class="toc-dots"></span><span class="toc-tag">§1</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-1-1">1.1 Indicial Notation, Summation Convention &amp; Coordinate Transformations</a><span class="toc-dots"></span><span class="toc-tag">§1.1</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-1-2">1.2 Scalar Invariants, Contravariant, Covariant &amp; Mixed Tensors</a><span class="toc-dots"></span><span class="toc-tag">§1.2</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-1-3">1.3 Symmetric and Skew-Symmetric Tensors</a><span class="toc-dots"></span><span class="toc-tag">§1.3</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-1-4">1.4 Algebra of Tensors, Contraction &amp; Inner Product</a><span class="toc-dots"></span><span class="toc-tag">§1.4</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-1-5">1.5 Quotient Law &amp; Reciprocal Tensors</a><span class="toc-dots"></span><span class="toc-tag">§1.5</span></li>
+
+        <li class="toc-item toc-unit"><a href="#unit-2">Unit II — Riemannian Metric, Vector Geometry &amp; Christoffel Symbols</a><span class="toc-dots"></span><span class="toc-tag">§2</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-2-1">2.1 Riemannian Metric, Line Element &amp; Conjugate Metric Tensor</a><span class="toc-dots"></span><span class="toc-tag">§2.1</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-2-2">2.2 Associated Tensors (Raising &amp; Lowering Indices)</a><span class="toc-dots"></span><span class="toc-tag">§2.2</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-2-3">2.3 Length, Unit Vector, Null Vector, Angle &amp; Orthogonality</a><span class="toc-dots"></span><span class="toc-tag">§2.3</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-2-4">2.4 Christoffel Symbols of First &amp; Second Kind and Transformation Laws</a><span class="toc-dots"></span><span class="toc-tag">§2.4</span></li>
+
+        <li class="toc-item toc-unit"><a href="#unit-3">Unit III — Covariant Differentiation &amp; Differential Operators</a><span class="toc-dots"></span><span class="toc-tag">§3</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-3-1">3.1 Covariant Derivative of Vectors &amp; General Tensors</a><span class="toc-dots"></span><span class="toc-tag">§3.1</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-3-2">3.2 Ricci's Theorem &amp; Rules of Covariant Differentiation</a><span class="toc-dots"></span><span class="toc-tag">§3.2</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-3-3">3.3 Gradient of a Scalar &amp; Divergence of Vectors (Contravariant, Covariant, Conservative)</a><span class="toc-dots"></span><span class="toc-tag">§3.3</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-3-4">3.4 Divergence of Rank-2 Contravariant &amp; Mixed (1,1) Tensors</a><span class="toc-dots"></span><span class="toc-tag">§3.4</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-3-5">3.5 Laplacian of an Invariant &amp; Curl of a Covariant Vector</a><span class="toc-dots"></span><span class="toc-tag">§3.5</span></li>
+
+        <li class="toc-item toc-unit"><a href="#unit-4">Unit IV — Curvature, Flat Space &amp; Einstein Tensor</a><span class="toc-dots"></span><span class="toc-tag">§4</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-4-1">4.1 Riemann–Christoffel Curvature Tensor &amp; Algebraic/Differential Properties</a><span class="toc-dots"></span><span class="toc-tag">§4.1</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-4-2">4.2 Flat Space &amp; Characterization Theorem</a><span class="toc-dots"></span><span class="toc-tag">§4.2</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-4-3">4.3 Ricci Tensor &amp; Scalar Curvature</a><span class="toc-dots"></span><span class="toc-tag">§4.3</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-4-4">4.4 Einstein Space &amp; Einstein Tensor</a><span class="toc-dots"></span><span class="toc-tag">§4.4</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-4-5">4.5 Worked Derivations: Curvature of $S^2$ and Flatness of $\mathbb{R}^2$</a><span class="toc-dots"></span><span class="toc-tag">§4.5</span></li>
+
+        <li class="toc-item toc-unit"><a href="#sec-summary">Summary of Properties &amp; Formulas</a><span class="toc-dots"></span><span class="toc-tag">§5</span></li>
+        <li class="toc-item toc-unit"><a href="#sec-mcq-bank">Multiple-Choice Questions (Units I–IV)</a><span class="toc-dots"></span><span class="toc-tag">§6</span></li>
+        <li class="toc-item toc-sub"><a href="#mcq-u1">Unit I — Questions 1–15</a><span class="toc-dots"></span><span class="toc-tag">Q1–15</span></li>
+        <li class="toc-item toc-sub"><a href="#mcq-u2">Unit II — Questions 16–30</a><span class="toc-dots"></span><span class="toc-tag">Q16–30</span></li>
+        <li class="toc-item toc-sub"><a href="#mcq-u3">Unit III — Questions 31–45</a><span class="toc-dots"></span><span class="toc-tag">Q31–45</span></li>
+        <li class="toc-item toc-sub"><a href="#mcq-u4">Unit IV — Questions 46–60</a><span class="toc-dots"></span><span class="toc-tag">Q46–60</span></li>
+        <li class="toc-item toc-sub"><a href="#sec-mcq-submit">Submit &amp; Check Answers</a><span class="toc-dots"></span><span class="toc-tag">Check</span></li>
+      </ul>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- UNIT I                                                              -->
+    <!-- =================================================================== -->
+    <h1 class="unit-heading" id="unit-1">Unit I: Tensor Fundamentals &amp; Algebra</h1>
+
+    <div class="callout">
+      <div class="callout-label">Motivation — Coordinate Invariance</div>
+      <p>Geometric and physical laws must be independent of the choice of coordinate system—whether Cartesian $(x,y,z)$, cylindrical $(\rho,\phi,z)$, or spherical $(r,\theta,\phi)$. A <strong>tensor</strong> is an object whose components transform linearly and homogeneously under admissible coordinate changes, ensuring that a tensor equation valid in one coordinate system holds in all admissible coordinate systems.</p>
+    </div>
+
+    <h2 class="sec-heading" id="sec-1-1">1.1 Indicial Notation, Summation Convention &amp; Coordinate Transformations</h2>
+    <p>In an $N$-dimensional space $V_N$, a point is specified by $N$ coordinates $(x^1, x^2, \dots, x^N)$, where superscripts denote <strong>coordinate labels</strong> (never exponents, unless enclosed in parentheses like $(x^1)^2$). Under the <strong>Einstein Summation Convention</strong>, any index repeated once as a superscript and once as a subscript in a single term is automatically summed from $1$ to $N$:</p>
+    <div class="eq-block">
+      $$a_i x^i \equiv \sum_{i=1}^{N} a_i x^i = a_1 x^1 + a_2 x^2 + \dots + a_N x^N.$$
+    </div>
+    <ul>
+      <li><strong>Dummy (bound) index:</strong> Appears exactly twice (once upper, once lower) and is summed over; it can be freely renamed ($a_i x^i = a_k x^k$). An index may not appear more than twice in a single term.</li>
+      <li><strong>Free index:</strong> Appears once in every term of an equation; it ranges independently over $1, 2, \dots, N$ and must match in name and position (upper/lower) on both sides.</li>
+      <li><strong>Kronecker Delta $\delta^i_j$:</strong> Defined as $\delta^i_j = 1$ if $i = j$ and $0$ if $i \neq j$. It acts as an <em>index-replacement operator</em>: $\delta^i_j A^j = A^i$, $\delta^i_j A_i = A_j$, and its trace is $\delta^i_i = N$ (sum of $N$ ones).</li>
+    </ul>
+
+    <h3 class="subsec-heading">Admissible Coordinate Transformation</h3>
+    <p>A coordinate transformation $x^i \to \bar{x}^i = \bar{x}^i(x^1, \dots, x^N)$ is <strong>admissible</strong> if the functions are smooth ($C^2$ or higher) and the <strong>Jacobian determinant</strong> is non-zero:</p>
+    <div class="eq-block">
+      $$J = \det\!\left(\frac{\partial \bar{x}^i}{\partial x^j}\right) \neq 0 \quad \Longleftrightarrow \quad \text{a unique smooth inverse } x^i = x^i(\bar{x}^1, \dots, \bar{x}^N) \text{ exists.}$$
+    </div>
+    <p>By the multivariable chain rule, the forward and inverse Jacobian matrices are exact inverses:</p>
+    <div class="eq-block">
+      $$\frac{\partial \bar{x}^i}{\partial x^r}\frac{\partial x^r}{\partial \bar{x}^j} = \delta^i_j, \qquad \frac{\partial x^i}{\partial \bar{x}^r}\frac{\partial \bar{x}^r}{\partial x^j} = \delta^i_j.$$
+    </div>
+
+    <h2 class="sec-heading" id="sec-1-2">1.2 Scalar Invariants, Contravariant, Covariant &amp; Mixed Tensors</h2>
+    <p>The <strong>rank (order)</strong> of a tensor is the total number of free indices $r + s$, where $r$ is the number of contravariant (upper) indices and $s$ is the number of covariant (lower) indices. A tensor of type $(r,s)$ in $N$ dimensions has $N^{r+s}$ components.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tensor Type</th>
+            <th>Order / Type $(r, s)$</th>
+            <th>Transformation Law ($x^i \to \bar{x}^i$)</th>
+            <th>Canonical Prototype</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Scalar Invariant</strong></td>
+            <td>Rank $0$, $(0,0)$</td>
+            <td>$\bar{\phi}(\bar{x}) = \phi(x)$</td>
+            <td>Temperature, $ds^2$, $A^i B_i$</td>
+          </tr>
+          <tr>
+            <td><strong>Contravariant Vector</strong></td>
+            <td>Rank $1$, $(1,0)$</td>
+            <td>$\bar{A}^i = A^j \dfrac{\partial \bar{x}^i}{\partial x^j}$</td>
+            <td>Differential $dx^i$, velocity $\frac{dx^i}{dt}$</td>
+          </tr>
+          <tr>
+            <td><strong>Covariant Vector</strong></td>
+            <td>Rank $1$, $(0,1)$</td>
+            <td>$\bar{A}_i = A_j \dfrac{\partial x^j}{\partial \bar{x}^i}$</td>
+            <td>Gradient $\dfrac{\partial \phi}{\partial x^i}$</td>
+          </tr>
+          <tr>
+            <td><strong>Contravariant Rank-2</strong></td>
+            <td>Rank $2$, $(2,0)$</td>
+            <td>$\bar{A}^{ij} = A^{pq}\dfrac{\partial \bar{x}^i}{\partial x^p}\dfrac{\partial \bar{x}^j}{\partial x^q}$</td>
+            <td>Conjugate metric $g^{ij}$</td>
+          </tr>
+          <tr>
+            <td><strong>Covariant Rank-2</strong></td>
+            <td>Rank $2$, $(0,2)$</td>
+            <td>$\bar{A}_{ij} = A_{pq}\dfrac{\partial x^p}{\partial \bar{x}^i}\dfrac{\partial x^q}{\partial \bar{x}^j}$</td>
+            <td>Metric tensor $g_{ij}$, Ricci $R_{ij}$</td>
+          </tr>
+          <tr>
+            <td><strong>Mixed Tensor</strong></td>
+            <td>Rank $r+s$, $(r,s)$</td>
+            <td>$\bar{T}^{i_1 \dots i_r}_{\; j_1 \dots j_s} = T^{p_1 \dots p_r}_{\; q_1 \dots q_s}\dfrac{\partial \bar{x}^{i_1}}{\partial x^{p_1}}\!\cdots\!\dfrac{\partial \bar{x}^{i_r}}{\partial x^{p_r}}\dfrac{\partial x^{q_1}}{\partial \bar{x}^{j_1}}\!\cdots\!\dfrac{\partial x^{q_s}}{\partial \bar{x}^{j_s}}$</td>
+            <td>Kronecker $\delta^i_j$, Riemann $R^h_{\;ijk}$</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-double">
+      <div class="callout-label">Remark — Index Placement Convention</div>
+      <ul>
+        <li><strong>Transformation rule by index position:</strong> For each contravariant (upper) index $i$, multiply by $\dfrac{\partial \bar{x}^i}{\partial x^j}$; for each covariant (lower) index $i$, multiply by $\dfrac{\partial x^j}{\partial \bar{x}^i}$.</li>
+        <li><strong>Standard prototypes:</strong> The coordinate differential $d\bar{x}^i = \frac{\partial \bar{x}^i}{\partial x^j} dx^j$ is contravariant, whereas the gradient $\frac{\partial \phi}{\partial \bar{x}^i} = \frac{\partial x^j}{\partial \bar{x}^i}\frac{\partial \phi}{\partial x^j}$ is covariant.</li>
+        <li><strong>Note:</strong> The coordinates $x^i$ themselves do <em>not</em> generally form a contravariant vector under nonlinear transformations (e.g., $x = r\cos\theta$); only the differentials $dx^i$ transform as a contravariant vector.</li>
+      </ul>
+    </div>
+
+    <div class="figure-box">
+      <svg viewBox="0 0 760 210" width="720" height="200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Contravariant vs Covariant projection on oblique axes">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000" />
+          </marker>
+        </defs>
+        <!-- Left Panel: Contravariant (parallel projection) -->
+        <g transform="translate(20, 10)">
+          <text x="165" y="16" text-anchor="middle" font-size="13.5" font-weight="700" fill="#000">Contravariant Components (Parallel)</text>
+          <line x1="40" y1="165" x2="310" y2="165" stroke="#000" stroke-width="1.3" marker-end="url(#arr)" />
+          <line x1="40" y1="165" x2="115" y2="35" stroke="#000" stroke-width="1.3" marker-end="url(#arr)" />
+          <text x="318" y="169" font-size="12.5" font-style="italic">x¹</text>
+          <text x="118" y="34" font-size="12.5" font-style="italic">x²</text>
+          <line x1="40" y1="165" x2="235" y2="75" stroke="#000" stroke-width="2.2" marker-end="url(#arr)" />
+          <text x="242" y="72" font-size="13" font-weight="700">A</text>
+          <line x1="235" y1="75" x2="183" y2="165" stroke="#000" stroke-width="1.1" stroke-dasharray="4,3" />
+          <line x1="235" y1="75" x2="92" y2="75" stroke="#000" stroke-width="1.1" stroke-dasharray="4,3" />
+          <text x="112" y="182" font-size="12.5">A¹</text>
+          <text x="48" y="116" font-size="12.5">A²</text>
+          <circle cx="183" cy="165" r="2.5" fill="#000" />
+          <circle cx="92" cy="75" r="2.5" fill="#000" />
+        </g>
+
+        <line x1="380" y1="12" x2="380" y2="195" stroke="#999" stroke-width="1" stroke-dasharray="3,3" />
+
+        <!-- Right Panel: Covariant (perpendicular projection) -->
+        <g transform="translate(405, 10)">
+          <text x="165" y="16" text-anchor="middle" font-size="13.5" font-weight="700" fill="#000">Covariant Components (Orthogonal)</text>
+          <line x1="40" y1="165" x2="310" y2="165" stroke="#000" stroke-width="1.3" marker-end="url(#arr)" />
+          <line x1="40" y1="165" x2="115" y2="35" stroke="#000" stroke-width="1.3" marker-end="url(#arr)" />
+          <text x="318" y="169" font-size="12.5" font-style="italic">x¹</text>
+          <text x="118" y="34" font-size="12.5" font-style="italic">x²</text>
+          <line x1="40" y1="165" x2="235" y2="75" stroke="#000" stroke-width="2.2" marker-end="url(#arr)" />
+          <text x="242" y="72" font-size="13" font-weight="700">A</text>
+          <line x1="235" y1="75" x2="235" y2="165" stroke="#000" stroke-width="1.1" stroke-dasharray="4,3" />
+          <rect x="227" y="157" width="8" height="8" fill="none" stroke="#000" stroke-width="1" />
+          <line x1="235" y1="75" x2="128" y2="13" stroke="#000" stroke-width="1.1" stroke-dasharray="4,3" />
+          <text x="135" y="182" font-size="12.5">A₁ = A · e₁</text>
+          <text x="155" y="42" font-size="12.5">A₂ = A · e₂</text>
+          <circle cx="235" cy="165" r="2.5" fill="#000" />
+        </g>
+      </svg>
+      <div class="figure-caption">Figure 1.1: In non-orthogonal (oblique/curvilinear) coordinates, contravariant components ($A^i$) arise from parallel projections while covariant components ($A_i$) arise from orthogonal projections. In Cartesian coordinates, both coincide.</div>
+    </div>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 1.1 — Transforming a Contravariant Vector to Polar Coordinates</div>
+      <p><strong>Problem:</strong> A contravariant vector has Cartesian components $A^1 = x$, $A^2 = y$ in $(x^1, x^2) = (x, y)$. Find its components $\bar{A}^1, \bar{A}^2$ in polar coordinates $(\bar{x}^1, \bar{x}^2) = (r, \theta)$ where $r = \sqrt{x^2+y^2}$ and $\theta = \tan^{-1}(y/x)$.</p>
+      <p><strong>Solution:</strong> Compute the partial derivatives $\dfrac{\partial r}{\partial x} = \dfrac{x}{r} = \cos\theta$, $\dfrac{\partial r}{\partial y} = \dfrac{y}{r} = \sin\theta$, $\dfrac{\partial \theta}{\partial x} = -\dfrac{y}{r^2} = -\dfrac{\sin\theta}{r}$, $\dfrac{\partial \theta}{\partial y} = \dfrac{x}{r^2} = \dfrac{\cos\theta}{r}$. Apply $\bar{A}^i = A^j \dfrac{\partial \bar{x}^i}{\partial x^j}$:</p>
+      <div class="eq-block">
+        $$\bar{A}^1 = x\left(\frac{x}{r}\right) + y\left(\frac{y}{r}\right) = \frac{x^2+y^2}{r} = r, \qquad \bar{A}^2 = x\left(-\frac{y}{r^2}\right) + y\left(\frac{x}{r^2}\right) = 0.$$
+      </div>
+      <p><em>Verification:</em> The radial vector field $(x,y)$ is directed purely along the $r$-coordinate curve with component $r$ and zero angular component.</p>
+    </div>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 1.2 — Covariant Vector Transformation &amp; Inner Product Invariance</div>
+      <p><strong>Problem:</strong> Consider the scalar invariant $\phi = x^2 + y^2$. Compute its gradient $B_i = \dfrac{\partial \phi}{\partial x^i}$ in Cartesian coordinates $(x,y)$ and transform it to polar coordinates $(r, \theta)$ using the covariant law. Verify that the inner product $A^i B_i$ with $A^i = (x, y)$ from Worked Example 1.1 is invariant.</p>
+      <p><strong>Solution:</strong> In Cartesian coordinates, $B_1 = \dfrac{\partial \phi}{\partial x} = 2x$ and $B_2 = \dfrac{\partial \phi}{\partial y} = 2y$. Using $x = r\cos\theta$, $y = r\sin\theta$, we have $\dfrac{\partial x}{\partial r} = \cos\theta$, $\dfrac{\partial y}{\partial r} = \sin\theta$, $\dfrac{\partial x}{\partial \theta} = -r\sin\theta$, $\dfrac{\partial y}{\partial \theta} = r\cos\theta$. Applying $\bar{B}_i = B_j \dfrac{\partial x^j}{\partial \bar{x}^i}$:</p>
+      <div class="eq-block">
+        $$\bar{B}_1 = (2x)\cos\theta + (2y)\sin\theta = 2r(\cos^2\theta + \sin^2\theta) = 2r, \qquad \bar{B}_2 = (2x)(-r\sin\theta) + (2y)(r\cos\theta) = 0.$$
+      </div>
+      <p><em>Invariance check:</em> In Cartesian coordinates, $A^i B_i = x(2x) + y(2y) = 2(x^2 + y^2) = 2r^2$. In polar coordinates, $\bar{A}^i \bar{B}_i = (r)(2r) + (0)(0) = 2r^2$. The inner product is strictly invariant.</p>
+    </div>
+
+    <h2 class="sec-heading" id="sec-1-3">1.3 Symmetric and Skew-Symmetric Tensors</h2>
+    <p>A tensor is <strong>symmetric</strong> in two contravariant (or two covariant) indices if interchanging them leaves the component unchanged, and <strong>skew-symmetric (antisymmetric)</strong> if interchanging them reverses the sign:</p>
+    <div class="eq-block">
+      $$\text{Symmetric: } A_{ij} = A_{ji} \qquad\qquad \text{Skew-symmetric: } A_{ij} = -A_{ji} \;\; (\Rightarrow A_{ii} = 0 \text{, no sum}).$$
+    </div>
+    <ul>
+      <li><strong>Invariance:</strong> Symmetry and skew-symmetry in two upper (or two lower) indices are preserved under <em>all</em> coordinate transformations. (Caution: Symmetry between one upper and one lower index is <em>not</em> coordinate-invariant.)</li>
+      <li><strong>Unique Decomposition:</strong> Every rank-2 tensor $A_{ij}$ splits uniquely into a symmetric part plus a skew-symmetric part:
+        $$A_{ij} = \underbrace{\frac{1}{2}(A_{ij} + A_{ji})}_{A_{(ij)}\text{ (symmetric)}} + \underbrace{\frac{1}{2}(A_{ij} - A_{ji})}_{A_{[ij]}\text{ (skew-symmetric)}}.$$
+      </li>
+      <li><strong>Component Counts in $N$ Dimensions:</strong> Total $= N^2$; Symmetric $= \dfrac{N(N+1)}{2}$; Skew-symmetric $= \dfrac{N(N-1)}{2}$. Note that $\frac{N(N+1)}{2} + \frac{N(N-1)}{2} = N^2$.</li>
+      <li><strong>Annihilation Identity:</strong> The complete contraction of any symmetric tensor $S_{ij}$ with any skew-symmetric tensor $A^{ij}$ is identically zero:
+        $$S_{ij} A^{ij} = S_{ji}(-A^{ji}) = -S_{ij} A^{ij} \implies 2 S_{ij} A^{ij} = 0 \implies S_{ij} A^{ij} = 0.$$
+      </li>
+    </ul>
+
+    <h2 class="sec-heading" id="sec-1-4">1.4 Algebra of Tensors, Contraction &amp; Inner Product</h2>
+    <ol>
+      <li><strong>Addition &amp; Subtraction:</strong> Defined only for tensors of the <em>exact same type</em> $(r,s)$: $C^i_{\;jk} = A^i_{\;jk} \pm B^i_{\;jk}$ is a tensor of type $(r,s)$.</li>
+      <li><strong>Outer (Direct / Tensor) Product:</strong> Multiplying components of a type $(r_1, s_1)$ tensor and a type $(r_2, s_2)$ tensor produces a tensor of type $(r_1+r_2,\; s_1+s_2)$:
+        $$C^{ik}_{\;\; j} = A^i_{\; j} B^k \quad \text{(type } (1,1) \otimes (1,0) \to (2,1)\text{, rank } 3\text{)}.$$
+      </li>
+      <li><strong>Contraction:</strong> Setting one contravariant index equal to one covariant index and summing reduces the rank by $2$: type $(r,s) \to (r-1, s-1)$. Example: contracting $T^i_{\;jk}$ on $i=k$ gives the covariant vector $T^i_{\;ji}$.</li>
+      <li><strong>Inner Product:</strong> Outer product followed by one or more contractions. Example: $A^i B_i$ contracts $A^i B_j$ to produce a <strong>scalar invariant</strong>:
+        $$\bar{A}^i \bar{B}_i = A^p B_q \frac{\partial \bar{x}^i}{\partial x^p}\frac{\partial x^q}{\partial \bar{x}^i} = A^p B_q \delta^q_p = A^p B_p.$$
+      </li>
+    </ol>
+
+    <div class="flowchart-box">
+      <div class="flow-row">
+        <div class="flow-node"><strong>Outer Product</strong><small>$(r_1,s_1) \otimes (r_2,s_2)$</small><small>$\to (r_1+r_2,\; s_1+s_2)$</small></div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-node"><strong>Contraction</strong><small>Equate 1 upper &amp; 1 lower</small><small>Rank drops by $2$</small></div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-node"><strong>Inner Product</strong><small>e.g. $A^i B_i$ (scalar)</small><small>or $A^{ij} B_{jk} = C^i_{\;k}$</small></div>
+      </div>
+      <div class="flowchart-caption">Flowchart 1.1: Constructing new tensors via tensor algebra and rank reduction.</div>
+    </div>
+
+    <h2 class="sec-heading" id="sec-1-5">1.5 Quotient Law &amp; Reciprocal Tensors</h2>
+    <div class="callout callout-double">
+      <div class="callout-label">Theorem — Quotient Law</div>
+      <p>Suppose $X(i, j, k)$ is a set of $N^3$ quantities whose inner product with an <strong>arbitrary</strong> tensor (e.g., an arbitrary contravariant vector $A^k$) yields a known tensor $B^i_{\;j}$ in every coordinate system: $X(i,j,k)\, A^k = B^i_{\;j}$. Then $X(i,j,k)$ is necessarily a tensor of type $(1,2)$, i.e., $X^i_{\;jk}$.</p>
+      <p><strong>Proof:</strong> In barred coordinates, $\bar{X}(i,j,k)\bar{A}^k = \bar{B}^i_{\;j} = B^p_{\;q}\frac{\partial \bar{x}^i}{\partial x^p}\frac{\partial x^q}{\partial \bar{x}^j} = X(p,q,r) A^r \frac{\partial \bar{x}^i}{\partial x^p}\frac{\partial x^q}{\partial \bar{x}^j}$. Substitute $A^r = \bar{A}^k \frac{\partial x^r}{\partial \bar{x}^k}$ and factor out $\bar{A}^k$:
+      $$\left[\bar{X}(i,j,k) - X(p,q,r)\frac{\partial \bar{x}^i}{\partial x^p}\frac{\partial x^q}{\partial \bar{x}^j}\frac{\partial x^r}{\partial \bar{x}^k}\right]\bar{A}^k = 0.$$
+      Since $\bar{A}^k$ is <em>arbitrary</em>, the bracketed expression must vanish identically, proving $X$ transforms as a $(1,2)$ tensor.</p>
+    </div>
+    <p><strong>Remark (Symmetry Condition):</strong> If $X(i,j)\, A^i A^j$ is an invariant for every arbitrary contravariant vector $A^i$, the Quotient Law establishes only that the symmetric part $\frac{1}{2}[X(i,j)+X(j,i)]$ is a $(0,2)$ tensor. The additional condition $X(i,j) = X(j,i)$ is required to conclude that $X_{ij}$ itself is a tensor.</p>
+
+    <h3 class="subsec-heading">Reciprocal Symmetric Tensor</h3>
+    <p>Let $a_{ij}$ be a symmetric covariant tensor of rank 2 with non-zero determinant $a = \det(a_{ij}) \neq 0$. Its <strong>reciprocal tensor</strong> $a^{ij}$ is the matrix inverse of $a_{ij}$:</p>
+    <div class="eq-block">
+      $$a^{ij} = \frac{\text{cofactor of } a_{ij} \text{ in } \det(a_{pq})}{a}, \qquad \text{satisfying} \qquad a^{ik} a_{kj} = \delta^i_j.$$
+    </div>
+    <p><strong>Why $a^{ij}$ is a tensor:</strong> For any arbitrary contravariant vector $A^j$, define $A_k = a_{kj} A^j$ (arbitrary covariant vector since $a \neq 0$). Then $a^{ik} A_k = a^{ik} a_{kj} A^j = \delta^i_j A^j = A^i$. By the Quotient Law, $a^{ik}$ is a symmetric contravariant tensor of rank 2.</p>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 1.3 — Decomposition &amp; Reciprocal Tensor</div>
+      <p><strong>(a)</strong> Decompose $A_{ij} = \begin{pmatrix} 3 & 5 \\ 1 & 4 \end{pmatrix}$ into symmetric and skew-symmetric parts:</p>
+      <div class="eq-block">
+        $$A_{(ij)} = \frac{1}{2}(A + A^T) = \begin{pmatrix} 3 & 3 \\ 3 & 4 \end{pmatrix}, \qquad A_{[ij]} = \frac{1}{2}(A - A^T) = \begin{pmatrix} 0 & 2 \\ -2 & 0 \end{pmatrix}, \qquad A_{(ij)} + A_{[ij]} = A_{ij}.$$
+      </div>
+      <p><strong>(b)</strong> Find the reciprocal tensor $a^{ij}$ of the symmetric tensor $a_{ij} = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}$:</p>
+      <div class="eq-block">
+        $$a = \det(a_{ij}) = (2)(3) - (1)(1) = 5 \neq 0 \implies a^{ij} = \frac{1}{5}\begin{pmatrix} 3 & -1 \\ -1 & 2 \end{pmatrix}.$$
+      </div>
+    </div>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 1.4 — Identifying Tensor Type via the Quotient Law</div>
+      <p><strong>Problem:</strong> Suppose $X(i,j,k)\, A^i B^j C^k$ is a scalar invariant for all arbitrary contravariant vectors $A^i, B^j, C^k$. Determine the tensor character of $X(i,j,k)$.</p>
+      <p><strong>Solution:</strong> Since $A^i, B^j, C^k$ are arbitrary contravariant vectors, their outer product $T^{ijk} = A^i B^j C^k$ transforms as a contravariant tensor of rank $3$. In barred coordinates:</p>
+      <div class="eq-block">
+        $$\bar{X}(i,j,k)\bar{A}^i \bar{B}^j \bar{C}^k = X(p,q,r) A^p B^q C^r = X(p,q,r)\frac{\partial x^p}{\partial \bar{x}^i}\frac{\partial x^q}{\partial \bar{x}^j}\frac{\partial x^r}{\partial \bar{x}^k}\bar{A}^i \bar{B}^j \bar{C}^k.$$
+      </div>
+      <p>Because $\bar{A}^i, \bar{B}^j, \bar{C}^k$ are independent and arbitrary, we equate coefficients to obtain $\bar{X}(i,j,k) = X(p,q,r)\frac{\partial x^p}{\partial \bar{x}^i}\frac{\partial x^q}{\partial \bar{x}^j}\frac{\partial x^r}{\partial \bar{x}^k}$. Thus $X_{ijk}$ is a <strong>covariant tensor of rank $3$</strong>, type $(0,3)$.</p>
+    </div>
+
+
+    <!-- =================================================================== -->
+    <!-- UNIT II                                                             -->
+    <!-- =================================================================== -->
+    <h1 class="unit-heading" id="unit-2">Unit II: Riemannian Metric, Vector Geometry &amp; Christoffel Symbols</h1>
+
+    <div class="callout">
+      <div class="callout-label">Motivation — Metric Geometry and Connection</div>
+      <p>A coordinate manifold alone carries no intrinsic notion of length or angle. Specifying a <strong>metric tensor $g_{ij}$</strong> defines arc length and inner products via $ds^2 = g_{ij}dx^i dx^j$. When $g_{ij}$ varies with position, the local coordinate basis vectors vary from point to point; the <strong>Christoffel symbols $\Gamma^k_{ij}$</strong> quantify their rate of change.</p>
+    </div>
+
+    <h2 class="sec-heading" id="sec-2-1">2.1 Riemannian Metric, Line Element &amp; Conjugate Metric Tensor</h2>
+    <p>A space $V_N$ equipped with a quadratic differential form for the squared distance (arc length) $ds^2$ between neighboring points $x^i$ and $x^i + dx^i$ is called a <strong>Riemannian space</strong>:</p>
+    <div class="eq-block">
+      $$ds^2 = g_{ij}\, dx^i dx^j, \qquad g_{ij} = g_{ji}, \qquad g = \det(g_{ij}) \neq 0.$$
+    </div>
+    <p>Since $ds^2$ is a scalar invariant for arbitrary $dx^i$ and $g_{ij}$ is symmetric, the Quotient Law guarantees that $g_{ij}$ is a symmetric $(0,2)$ tensor, called the <strong>fundamental (metric) tensor</strong>. Its reciprocal tensor $g^{ij}$ (the <strong>conjugate metric tensor</strong>) satisfies $g^{ik} g_{kj} = \delta^i_j$.</p>
+
+    <div class="figure-box">
+      <svg viewBox="0 0 720 185" width="680" height="175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Curvilinear grid showing metric line element ds squared">
+        <defs>
+          <marker id="arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#000" />
+          </marker>
+        </defs>
+        <!-- Left: Curved coordinate mesh -->
+        <g transform="translate(20, 10)">
+          <text x="155" y="14" text-anchor="middle" font-size="13.5" font-weight="700">Curvilinear Patch on V₂</text>
+          <!-- Grid curves -->
+          <path d="M 45 145 Q 155 125 275 140" fill="none" stroke="#999" stroke-width="1" />
+          <path d="M 55 95 Q 165 75 285 90" fill="none" stroke="#999" stroke-width="1" />
+          <path d="M 65 45 Q 175 25 295 40" fill="none" stroke="#999" stroke-width="1" />
+          <path d="M 75 155 Q 95 95 110 35" fill="none" stroke="#999" stroke-width="1" />
+          <path d="M 165 155 Q 185 95 200 35" fill="none" stroke="#999" stroke-width="1" />
+          <path d="M 245 155 Q 265 95 280 35" fill="none" stroke="#999" stroke-width="1" />
+          <!-- Highlighted infinitesimal displacement -->
+          <circle cx="91" cy="108" r="3" fill="#000" />
+          <circle cx="191" cy="54" r="3" fill="#000" />
+          <line x1="91" y1="108" x2="177" y2="96" stroke="#000" stroke-width="1.8" marker-end="url(#arr-m)" />
+          <line x1="91" y1="108" x2="104" y2="63" stroke="#000" stroke-width="1.8" marker-end="url(#arr-m)" />
+          <line x1="91" y1="108" x2="189" y2="55" stroke="#000" stroke-width="2.2" marker-end="url(#arr-m)" />
+          <text x="138" y="114" font-size="12">e₁ dx¹</text>
+          <text x="58" y="82" font-size="12">e₂ dx²</text>
+          <text x="148" y="68" font-size="13" font-weight="700">ds</text>
+        </g>
+
+        <line x1="355" y1="14" x2="355" y2="170" stroke="#999" stroke-width="1" stroke-dasharray="3,3" />
+
+        <!-- Right: Metric component meanings -->
+        <g transform="translate(380, 26)">
+          <text x="155" y="10" text-anchor="middle" font-size="13.5" font-weight="700">Geometric Meaning of gᵢⱼ</text>
+          <rect x="10" y="26" width="300" height="36" fill="none" stroke="#000" stroke-width="1" />
+          <text x="20" y="49" font-size="12.5">g₁₁ = e₁ · e₁  (scale factor² along x¹)</text>
+          <rect x="10" y="72" width="300" height="36" fill="none" stroke="#000" stroke-width="1" />
+          <text x="20" y="95" font-size="12.5">g₂₂ = e₂ · e₂  (scale factor² along x²)</text>
+          <rect x="10" y="118" width="300" height="36" fill="none" stroke="#000" stroke-width="1" />
+          <text x="20" y="141" font-size="12.5">g₁₂ = e₁ · e₂ = 0 iff grid is orthogonal</text>
+        </g>
+      </svg>
+      <div class="figure-caption">Figure 2.1: The metric components $g_{ij} = \mathbf{e}_i \cdot \mathbf{e}_j$ encode local lengths (diagonal entries) and axis angles (off-diagonal entries) via $ds^2 = g_{ij}dx^i dx^j$.</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Coordinate System</th>
+            <th>Line Element $ds^2$</th>
+            <th>Diagonal $g_{ij}$</th>
+            <th>Diagonal $g^{ij}$</th>
+            <th>$\sqrt{g}$</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>3D Cartesian</strong> $(x,y,z)$</td>
+            <td>$dx^2 + dy^2 + dz^2$</td>
+            <td>$1,\; 1,\; 1$</td>
+            <td>$1,\; 1,\; 1$</td>
+            <td>$1$</td>
+          </tr>
+          <tr>
+            <td><strong>2D Polar</strong> $(r, \theta)$</td>
+            <td>$dr^2 + r^2 d\theta^2$</td>
+            <td>$1,\; r^2$</td>
+            <td>$1,\; r^{-2}$</td>
+            <td>$r$</td>
+          </tr>
+          <tr>
+            <td><strong>Cylindrical</strong> $(\rho, \phi, z)$</td>
+            <td>$d\rho^2 + \rho^2 d\phi^2 + dz^2$</td>
+            <td>$1,\; \rho^2,\; 1$</td>
+            <td>$1,\; \rho^{-2},\; 1$</td>
+            <td>$\rho$</td>
+          </tr>
+          <tr>
+            <td><strong>Spherical Polar</strong> $(r, \theta, \phi)$</td>
+            <td>$dr^2 + r^2 d\theta^2 + r^2\sin^2\theta\, d\phi^2$</td>
+            <td>$1,\; r^2,\; r^2\sin^2\theta$</td>
+            <td>$1,\; r^{-2},\; r^{-2}\csc^2\theta$</td>
+            <td>$r^2\sin\theta$</td>
+          </tr>
+          <tr>
+            <td><strong>2-Sphere $S^2$</strong> (radius $a$, $\theta, \phi$)</td>
+            <td>$a^2 d\theta^2 + a^2\sin^2\theta\, d\phi^2$</td>
+            <td>$a^2,\; a^2\sin^2\theta$</td>
+            <td>$a^{-2},\; a^{-2}\csc^2\theta$</td>
+            <td>$a^2\sin\theta$</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="sec-heading" id="sec-2-2">2.2 Associated Tensors (Raising &amp; Lowering Indices)</h2>
+    <p>Inner multiplication by $g_{ij}$ (<strong>lowering</strong>) or $g^{ij}$ (<strong>raising</strong>) produces <strong>associated tensors</strong>—different component views of the same geometric object:</p>
+    <div class="eq-block">
+      $$A_i = g_{ij} A^j, \qquad A^i = g^{ij} A_j, \qquad T^i_{\;jk} = g^{im} T_{mjk}, \qquad T^{ij} = g^{ip} g^{jq} T_{pq}.$$
+    </div>
+    <p><em>Index-slot caution:</em> For a non-symmetric rank-2 tensor $T_{jk}$, $T^i_{\;j} = g^{ik} T_{kj}$ and $T_j^{\;i} = g^{ik} T_{jk}$ are generally distinct; always keep horizontal index spacing clear.</p>
+
+    <h2 class="sec-heading" id="sec-2-3">2.3 Length, Unit Vector, Null Vector, Angle &amp; Orthogonality</h2>
+    <p>Using $g_{ij}$, the coordinate-invariant dot product of two vectors $A^i$ and $B^i$ is $g_{ij} A^i B^j = A_j B^j = A^i B_i = g^{ij} A_i B_j$.</p>
+    <ul>
+      <li><strong>Length (Magnitude):</strong> $|A| = \sqrt{g_{ij} A^i A^j} = \sqrt{g^{ij} A_i A_j} = \sqrt{A^i A_i}$.</li>
+      <li><strong>Unit Vector:</strong> A vector $u^i$ with $g_{ij} u^i u^j = 1$. The unit tangent to a curve $x^i(s)$ parameterized by arc length $s$ is $\lambda^i = \dfrac{dx^i}{ds}$, since $g_{ij}\frac{dx^i}{ds}\frac{dx^j}{ds} = \frac{ds^2}{ds^2} = 1$.</li>
+      <li><strong>Null Vector:</strong> A <em>non-zero</em> vector ($A^i \neq 0$) whose squared length is zero: $g_{ij} A^i A^j = 0$. (Cannot exist if $g_{ij}$ is positive-definite; arises in indefinite/pseudo-Riemannian spaces like Minkowski spacetime $ds^2 = c^2 dt^2 - dx^2 - dy^2 - dz^2$, describing light rays.)</li>
+      <li><strong>Angle $\theta$ between two non-null vectors:</strong>
+        $$\cos\theta = \frac{g_{ij} A^i B^j}{\sqrt{g_{pq} A^p A^q}\sqrt{g_{rs} B^r B^s}} = \frac{A_i B^i}{|A|\,|B|}.$$
+      </li>
+      <li><strong>Orthogonal Vectors:</strong> Two non-zero vectors are orthogonal ($\theta = \frac{\pi}{2}$) iff $g_{ij} A^i B^j = 0$ (or $A_i B^i = 0$).</li>
+    </ul>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 2.1 — Length, Associated Vector &amp; Orthogonality in Cylindrical Coordinates</div>
+      <p><strong>Problem:</strong> In cylindrical coordinates $(\rho, \phi, z)$ with $ds^2 = d\rho^2 + \rho^2 d\phi^2 + dz^2$, consider $A^i = (1, 1/\rho, 0)$ and $B^i = (-1, 1/\rho, 2)$ at $\rho = 2$. Find $A_i$, $|A|$, and check if $A^i \perp B^i$.</p>
+      <p><strong>Solution:</strong> Here $g_{11}=1, g_{22}=\rho^2, g_{33}=1$ (all off-diagonals $0$).</p>
+      <ol>
+        <li><strong>Associated covariant vector $A_i = g_{ij}A^j$:</strong> $A_1 = 1(1) = 1$, $A_2 = \rho^2(1/\rho) = \rho$, $A_3 = 1(0) = 0 \implies A_i = (1, \rho, 0)$.</li>
+        <li><strong>Length $|A|$:</strong> $|A|^2 = A^i A_i = (1)(1) + (1/\rho)(\rho) + 0 = 2 \implies |A| = \sqrt{2}$ (unit vector: $u^i = A^i/\sqrt{2}$).</li>
+        <li><strong>Orthogonality test:</strong> $g_{ij} A^i B^j = A_i B^i = (1)(-1) + (\rho)(1/\rho) + (0)(2) = -1 + 1 + 0 = 0$. Hence $A^i$ and $B^i$ are <strong>orthogonal</strong>.</li>
+      </ol>
+    </div>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 2.2 — Angle Between Vectors &amp; Null Vector Verification</div>
+      <p><strong>(a) Angle in 2D Polar Coordinates:</strong> For $ds^2 = dr^2 + r^2 d\theta^2$, find the angle $\theta_0$ between $u^i = (1, 0)$ and $v^i = (1, 1/r)$.</p>
+      <div class="eq-block">
+        $$|u| = \sqrt{1(1)^2 + r^2(0)^2} = 1, \qquad |v| = \sqrt{1(1)^2 + r^2(1/r)^2} = \sqrt{2}, \qquad g_{ij}u^i v^j = 1(1)(1) + r^2(0)(1/r) = 1.$$
+        $$\cos\theta_0 = \frac{g_{ij}u^i v^j}{|u|\,|v|} = \frac{1}{\sqrt{2}} \implies \theta_0 = \frac{\pi}{4}.$$
+      </div>
+      <p><strong>(b) Null Vector in Minkowski Space:</strong> For $ds^2 = (dx^0)^2 - (dx^1)^2 - (dx^2)^2 - (dx^3)^2$, consider $A^\mu = (1, 1, 0, 0) \neq 0$. Its squared length is $g_{\mu\nu} A^\mu A^\nu = (1)^2 - (1)^2 - 0 - 0 = 0$. Hence $A^\mu$ is a <strong>null vector</strong>.</p>
+    </div>
+
+    <h2 class="sec-heading" id="sec-2-4">2.4 Christoffel Symbols of First &amp; Second Kind and Transformation Laws</h2>
+    <p>Built from $g_{ij}$ and its first partial derivatives, the <strong>Christoffel symbols</strong> encode how coordinate basis vectors vary from point to point:</p>
+    <div class="eq-block">
+      $$\text{First Kind:}\quad [ij, k] \equiv \Gamma_{k,ij} = \frac{1}{2}\left(\frac{\partial g_{ik}}{\partial x^j} + \frac{\partial g_{jk}}{\partial x^i} - \frac{\partial g_{ij}}{\partial x^k}\right)$$
+      $$\text{Second Kind:}\quad \Gamma^k_{ij} \equiv \left\{\begin{matrix} k \\ i\ j \end{matrix}\right\} = g^{km}\,[ij, m] = \frac{1}{2}g^{km}\left(\frac{\partial g_{im}}{\partial x^j} + \frac{\partial g_{jm}}{\partial x^i} - \frac{\partial g_{ij}}{\partial x^m}\right).$$
+    </div>
+
+    <div class="callout callout-double">
+      <div class="callout-label">Fundamental Identities for Christoffel Symbols</div>
+      <ol>
+        <li><strong>Symmetry in lower indices:</strong> $[ij, k] = [ji, k]$ and $\Gamma^k_{ij} = \Gamma^k_{ji}$.</li>
+        <li><strong>Metric derivative identity:</strong> $\dfrac{\partial g_{ij}}{\partial x^k} = [ik, j] + [jk, i] = g_{mj}\Gamma^m_{ik} + g_{im}\Gamma^m_{jk}$.</li>
+        <li><strong>Inverse metric derivative:</strong> $\dfrac{\partial g^{ij}}{\partial x^k} = -g^{im}\Gamma^j_{mk} - g^{jm}\Gamma^i_{mk}$.</li>
+        <li><strong>Contracted Christoffel (Voss–Weyl) formula:</strong>
+          $$\Gamma^i_{ij} = \frac{1}{2g}\frac{\partial g}{\partial x^j} = \frac{\partial}{\partial x^j}\!\left(\ln\sqrt{|g|}\right) = \frac{1}{\sqrt{|g|}}\frac{\partial \sqrt{|g|}}{\partial x^j}.$$
+        </li>
+        <li><strong>Orthogonal Coordinates:</strong> When $g_{ij}$ is diagonal ($g_{ij}=0$ for $i \neq j$), for distinct indices $i \neq j \neq k$:
+          $$\Gamma^i_{ii} = \frac{1}{2 g_{ii}}\frac{\partial g_{ii}}{\partial x^i}, \qquad \Gamma^i_{ij} = \frac{1}{2 g_{ii}}\frac{\partial g_{ii}}{\partial x^j}, \qquad \Gamma^i_{jj} = -\frac{1}{2 g_{ii}}\frac{\partial g_{jj}}{\partial x^i}, \qquad \Gamma^i_{jk} = 0 \;\; (\text{no sum}).$$
+        </li>
+      </ol>
+    </div>
+
+    <h3 class="subsec-heading">Transformation Laws — Why Christoffel Symbols Are NOT Tensors</h3>
+    <div class="eq-block">
+      $$\overline{[ij, k]} = [pq, r]\frac{\partial x^p}{\partial \bar{x}^i}\frac{\partial x^q}{\partial \bar{x}^j}\frac{\partial x^r}{\partial \bar{x}^k} + g_{pq}\frac{\partial x^p}{\partial \bar{x}^k}\frac{\partial^2 x^q}{\partial \bar{x}^i \partial \bar{x}^j},$$
+      $$\bar{\Gamma}^k_{ij} = \Gamma^r_{pq}\frac{\partial \bar{x}^k}{\partial x^r}\frac{\partial x^p}{\partial \bar{x}^i}\frac{\partial x^q}{\partial \bar{x}^j} + \frac{\partial \bar{x}^k}{\partial x^r}\frac{\partial^2 x^r}{\partial \bar{x}^i \partial \bar{x}^j}.$$
+    </div>
+    <p>The inhomogeneous second-derivative term $\frac{\partial \bar{x}^k}{\partial x^r}\frac{\partial^2 x^r}{\partial \bar{x}^i \partial \bar{x}^j}$ demonstrates that Christoffel symbols are <strong>not tensors</strong> (for instance, they vanish in Cartesian coordinates but are non-zero in polar coordinates, whereas a zero tensor must vanish in every coordinate system). They transform like tensors <em>only</em> under linear (affine) transformations. However, the <strong>difference</strong> of two connections $\Gamma^k_{ij} - \tilde{\Gamma}^k_{ij}$ cancels the second-derivative term and <em>is</em> a $(1,2)$ tensor.</p>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 2.3 — Christoffel Symbols in Polar Coordinates &amp; on the 2-Sphere $S^2$</div>
+      <p><strong>(a) 2D Polar Coordinates $(x^1, x^2) = (r, \theta)$:</strong> $g_{11}=1, g_{22}=r^2$; only $\partial_r g_{22} = 2r \neq 0$. Using the orthogonal-coordinate formulas:</p>
+      <div class="eq-block">
+        $$\Gamma^1_{22} = -\frac{1}{2g_{11}}\frac{\partial g_{22}}{\partial r} = -r, \qquad \Gamma^2_{12} = \Gamma^2_{21} = \frac{1}{2g_{22}}\frac{\partial g_{22}}{\partial r} = \frac{1}{r}, \qquad \text{all others } = 0.$$
+      </div>
+      <p><em>Voss–Weyl check:</em> $\sqrt{g} = r \implies \Gamma^i_{i1} = \partial_r(\ln r) = \frac{1}{r} = \Gamma^1_{11} + \Gamma^2_{21} = 0 + \frac{1}{r}$. This agrees with the direct computation.</p>
+      <p><strong>(b) 2-Sphere $S^2$ of radius $a$ with $(x^1, x^2) = (\theta, \phi)$:</strong> $g_{11} = a^2$, $g_{22} = a^2\sin^2\theta$; only $\partial_\theta g_{22} = 2a^2\sin\theta\cos\theta \neq 0$:</p>
+      <div class="eq-block">
+        $$\Gamma^\theta_{\phi\phi} = -\frac{1}{2a^2}(2a^2\sin\theta\cos\theta) = -\sin\theta\cos\theta, \qquad \Gamma^\phi_{\theta\phi} = \Gamma^\phi_{\phi\theta} = \frac{1}{2a^2\sin^2\theta}(2a^2\sin\theta\cos\theta) = \cot\theta, \qquad \text{all others } = 0.$$
+      </div>
+    </div>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 2.4 — First- and Second-Kind Christoffel Symbols in Cylindrical Coordinates</div>
+      <p><strong>Problem:</strong> For cylindrical coordinates $(x^1, x^2, x^3) = (\rho, \phi, z)$ with $ds^2 = d\rho^2 + \rho^2 d\phi^2 + dz^2$, compute all non-zero $[ij,k]$ and $\Gamma^k_{ij}$, and verify $\dfrac{\partial g_{22}}{\partial x^1} = [21, 2] + [21, 2]$.</p>
+      <p><strong>Solution:</strong> The metric is diagonal with $g_{11} = 1$, $g_{22} = \rho^2$, $g_{33} = 1$, and the only non-zero partial derivative is $\dfrac{\partial g_{22}}{\partial \rho} = 2\rho$. By definition $[ij, k] = \frac{1}{2}(\partial_j g_{ik} + \partial_i g_{jk} - \partial_k g_{ij})$:</p>
+      <div class="eq-block">
+        $$[22, 1] = -\frac{1}{2}\frac{\partial g_{22}}{\partial \rho} = -\rho, \qquad [12, 2] = [21, 2] = \frac{1}{2}\frac{\partial g_{22}}{\partial \rho} = \rho, \qquad \text{all other } [ij, k] = 0.$$
+      </div>
+      <p>Raising the third index with $g^{11} = 1$, $g^{22} = \rho^{-2}$, $g^{33} = 1$:</p>
+      <div class="eq-block">
+        $$\Gamma^1_{22} = g^{11}[22, 1] = -\rho, \qquad \Gamma^2_{12} = \Gamma^2_{21} = g^{22}[12, 2] = \frac{1}{\rho}, \qquad \text{all other } \Gamma^k_{ij} = 0.$$
+      </div>
+      <p><em>Identity check:</em> $[21, 2] + [21, 2] = \rho + \rho = 2\rho = \dfrac{\partial g_{22}}{\partial \rho}$.</p>
+    </div>
+
+
+    <!-- =================================================================== -->
+    <!-- UNIT III                                                            -->
+    <!-- =================================================================== -->
+    <h1 class="unit-heading" id="unit-3">Unit III: Covariant Differentiation &amp; Differential Operators</h1>
+
+    <div class="callout">
+      <div class="callout-label">Motivation — Covariant Differentiation</div>
+      <p>The ordinary partial derivative $\frac{\partial A^i}{\partial x^j}$ accounts only for variations in the components of $A^i$ and neglects the variation of the coordinate basis vectors, causing it to fail the tensor transformation law. Adding the connection term $+\Gamma^i_{jk} A^k$ cancels the inhomogeneous second-derivative term and yields a true tensor.</p>
+    </div>
+
+    <h2 class="sec-heading" id="sec-3-1">3.1 Covariant Derivative of Vectors &amp; General Tensors</h2>
+    <p>Differentiating $\bar{A}_i = A_p \frac{\partial x^p}{\partial \bar{x}^i}$ with respect to $\bar{x}^j$ and eliminating $\frac{\partial^2 x^p}{\partial \bar{x}^i \partial \bar{x}^j}$ via the Christoffel transformation law produces the <strong>covariant derivative</strong> (denoted by a comma $A_{i,j}$ or $\nabla_j A_i$; note some authors use a semicolon $A_{i;j}$):</p>
+    <div class="eq-block">
+      $$\text{Contravariant vector:}\quad A^i_{\;,j} = \frac{\partial A^i}{\partial x^j} + \Gamma^i_{jk} A^k \quad \text{— type } (1,1) \text{ tensor}$$
+      $$\text{Covariant vector:}\quad A_{i,j} = \frac{\partial A_i}{\partial x^j} - \Gamma^k_{ij} A_k \quad \text{— type } (0,2) \text{ tensor}.$$
+    </div>
+
+    <div class="callout callout-double">
+      <div class="callout-label">Remark — Sign Convention in Covariant Differentiation</div>
+      <p>Covariant differentiation with respect to $x^k$ increases the covariant rank by $1$: type $(r,s) \to (r, s+1)$. Write the ordinary partial derivative $\partial_k T$, then:</p>
+      <ul>
+        <li>For each contravariant (upper) index, add a positive ($+$) Christoffel term carrying that upper index and the differentiation index $k$ below.</li>
+        <li>For each covariant (lower) index, subtract a ($-$) Christoffel term carrying that lower index and the differentiation index $k$ below.</li>
+      </ul>
+    </div>
+
+    <div class="figure-box">
+      <svg viewBox="0 0 740 165" width="700" height="156" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Covariant derivative geometric intuition">
+        <defs>
+          <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#000" />
+          </marker>
+        </defs>
+        <path d="M 55 125 Q 370 55 685 125" fill="none" stroke="#000" stroke-width="1.4" />
+        <circle cx="215" cy="96" r="3.5" fill="#000" />
+        <text x="200" y="116" font-size="13" font-weight="700">P(x)</text>
+        <circle cx="485" cy="96" r="3.5" fill="#000" />
+        <text x="470" y="116" font-size="13" font-weight="700">Q(x + dx)</text>
+        <line x1="215" y1="96" x2="275" y2="42" stroke="#000" stroke-width="2" marker-end="url(#arr2)" />
+        <text x="278" y="38" font-size="13">A(x)</text>
+        <line x1="485" y1="96" x2="545" y2="48" stroke="#000" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr2)" />
+        <text x="550" y="52" font-size="12.5">A‖(x+dx) = A − Γ A dx</text>
+        <line x1="485" y1="96" x2="520" y2="25" stroke="#000" stroke-width="2" marker-end="url(#arr2)" />
+        <text x="524" y="24" font-size="13" font-weight="700">A(x+dx)</text>
+        <line x1="545" y1="48" x2="522" y2="27" stroke="#000" stroke-width="1.6" marker-end="url(#arr2)" />
+        <text x="425" y="34" font-size="12.5" font-weight="700">DA = Aⁱ,ⱼ dxʲ</text>
+        <path d="M 245 86 Q 350 68 455 86" fill="none" stroke="#555" stroke-width="1.1" stroke-dasharray="3,2" marker-end="url(#arr2)" />
+        <text x="350" y="68" text-anchor="middle" font-size="12" fill="#333">Parallel Transport</text>
+      </svg>
+      <div class="figure-caption">Figure 3.1: The covariant derivative compares $A(x+dx)$ against the parallel-transported vector $A_{\parallel}(x+dx)$ at the same point $Q$, correcting for basis rotation via $\Gamma^i_{jk}$.</div>
+    </div>
+
+    <h3 class="subsec-heading">General Tensor of Type $(r, s)$</h3>
+    <div class="eq-block">
+      $$T^{i_1 \dots i_r}_{\; j_1 \dots j_s, k} = \frac{\partial T^{i_1 \dots i_r}_{\; j_1 \dots j_s}}{\partial x^k} + \sum_{\alpha=1}^{r} \Gamma^{i_\alpha}_{mk}\, T^{i_1 \dots m \dots i_r}_{\; j_1 \dots j_s} - \sum_{\beta=1}^{s} \Gamma^m_{j_\beta k}\, T^{i_1 \dots i_r}_{\; j_1 \dots m \dots j_s}.$$
+    </div>
+    <p>Rank-2 templates:</p>
+    <div class="eq-block">
+      $$A^{ij}_{\;\;\;,k} = \frac{\partial A^{ij}}{\partial x^k} + \Gamma^i_{mk} A^{mj} + \Gamma^j_{mk} A^{im}, \qquad A_{ij,k} = \frac{\partial A_{ij}}{\partial x^k} - \Gamma^m_{ik} A_{mj} - \Gamma^m_{jk} A_{im}, \qquad A^i_{\;j,k} = \frac{\partial A^i_{\;j}}{\partial x^k} + \Gamma^i_{mk} A^m_{\;j} - \Gamma^m_{jk} A^i_{\;m}.$$
+    </div>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 3.1 — Computing All Components of $A^i_{\;,j}$ in 2D Polar Coordinates</div>
+      <p><strong>Problem:</strong> For the radial contravariant vector $A^i = (r, 0)$ in 2D polar coordinates $(r, \theta)$ (where $\Gamma^1_{22} = -r$ and $\Gamma^2_{12} = \Gamma^2_{21} = \frac{1}{r}$), compute all four components of the covariant derivative $A^i_{\;,j} = \dfrac{\partial A^i}{\partial x^j} + \Gamma^i_{jk} A^k$.</p>
+      <div class="eq-block">
+        $$A^1_{\;,1} = \frac{\partial r}{\partial r} + \Gamma^1_{1k}A^k = 1 + 0 = 1, \qquad A^1_{\;,2} = \frac{\partial r}{\partial \theta} + \Gamma^1_{22}A^2 = 0 + (-r)(0) = 0,$$
+        $$A^2_{\;,1} = \frac{\partial (0)}{\partial r} + \Gamma^2_{12}A^2 = 0, \qquad A^2_{\;,2} = \frac{\partial (0)}{\partial \theta} + \Gamma^2_{21}A^1 = 0 + \left(\frac{1}{r}\right)(r) = 1.$$
+      </div>
+      <p><em>Result:</em> $A^i_{\;,j} = \delta^i_j$. Because $A^i$ corresponds to the Cartesian position vector $(x, y)$ whose derivative is $\frac{\partial x^i}{\partial x^j} = \delta^i_j$, the isotropic tensor $\delta^i_j$ is recovered identically in polar coordinates.</p>
+    </div>
+
+    <h2 class="sec-heading" id="sec-3-2">3.2 Ricci's Theorem &amp; Rules of Covariant Differentiation</h2>
+    <div class="callout callout-double">
+      <div class="callout-label">Theorem — Ricci's Theorem (Metric Compatibility)</div>
+      <p>The covariant derivatives of $g_{ij}$, $g^{ij}$, and $\delta^i_j$ vanish identically everywhere:</p>
+      <div class="eq-block">
+        $$g_{ij,k} = 0, \qquad g^{ij}_{\;\;\;,k} = 0, \qquad \delta^i_{j,k} = 0.$$
+      </div>
+      <p><strong>Proof:</strong> $g_{ij,k} = \dfrac{\partial g_{ij}}{\partial x^k} - \Gamma^m_{ik} g_{mj} - \Gamma^m_{jk} g_{im} = \dfrac{\partial g_{ij}}{\partial x^k} - [ik, j] - [jk, i] = 0$ (by the metric derivative identity). Similarly, $\delta^i_{j,k} = 0 + \Gamma^i_{mk}\delta^m_j - \Gamma^m_{jk}\delta^i_m = \Gamma^i_{jk} - \Gamma^i_{jk} = 0$. Differentiating $g^{im} g_{mj} = \delta^i_j$ gives $g^{im}_{\;\;\;,k} g_{mj} + g^{im} g_{mj,k} = 0 \implies g^{im}_{\;\;\;,k} g_{mj} = 0$; contracting with $g^{jp}$ yields $g^{ip}_{\;\;\;,k} = 0$.</p>
+    </div>
+    <ul>
+      <li><strong>Consequence:</strong> The tensors $g_{ij}$, $g^{ij}$, and $\delta^i_j$ behave as constants under covariant differentiation; consequently, raising and lowering indices commute with $\nabla_k$.</li>
+      <li><strong>Algebraic Rules:</strong> Linearity $(A \pm B)_{,k} = A_{,k} \pm B_{,k}$, Leibniz product rule $(A^i B_j)_{,k} = A^i_{\;,k} B_j + A^i B_{j,k}$, and commutativity with contraction.</li>
+      <li><strong>Non-Commutativity:</strong> Unlike ordinary partial derivatives, successive covariant derivatives do <em>not</em> commute in curved space ($A_{i,jk} \neq A_{i,kj}$); their commutator defines the Riemann curvature tensor (Unit IV).</li>
+    </ul>
+
+    <h2 class="sec-heading" id="sec-3-3">3.3 Gradient of a Scalar &amp; Divergence of Vectors</h2>
+    <h3 class="subsec-heading">Gradient of a Scalar Invariant $\phi$</h3>
+    <p>A scalar has no indices, so no Christoffel terms appear:</p>
+    <div class="eq-block">
+      $$\operatorname{grad}\phi \equiv \phi_{,i} = \frac{\partial \phi}{\partial x^i} \quad (\text{covariant vector}), \qquad (\operatorname{grad}\phi)^i = g^{ij}\frac{\partial \phi}{\partial x^j} \quad (\text{contravariant vector}).$$
+    </div>
+
+    <h3 class="subsec-heading">Divergence of a Contravariant Vector $A^i$</h3>
+    <p>Contracting $A^i_{\;,j}$ on $i=j$ and applying Voss–Weyl ($\Gamma^i_{ik} = \frac{1}{\sqrt{g}}\frac{\partial\sqrt{g}}{\partial x^k}$) yields a scalar invariant:</p>
+    <div class="eq-block">
+      $$\operatorname{div} A^i = A^i_{\;,i} = \frac{\partial A^i}{\partial x^i} + \Gamma^i_{ik} A^k = \frac{\partial A^i}{\partial x^i} + \frac{1}{\sqrt{g}}\frac{\partial \sqrt{g}}{\partial x^i} A^i = \frac{1}{\sqrt{g}}\frac{\partial}{\partial x^i}\!\left(\sqrt{g}\, A^i\right).$$
+    </div>
+
+    <h3 class="subsec-heading">Divergence of a Covariant Vector $A_i$ &amp; Conservative Vectors</h3>
+    <p>Using Ricci's theorem ($g^{ij}_{\;\;\;,j} = 0$), raise the index first and take the divergence:</p>
+    <div class="eq-block">
+      $$\operatorname{div} A_i = g^{ij} A_{i,j} = (g^{ij} A_i)_{,j} = \frac{1}{\sqrt{g}}\frac{\partial}{\partial x^j}\!\left(\sqrt{g}\, g^{ij} A_i\right).$$
+    </div>
+    <p><strong>Conservative Vector:</strong> A covariant vector $A_i$ is <strong>conservative</strong> if $A_i = \phi_{,i} = \frac{\partial \phi}{\partial x^i}$ for some scalar potential $\phi$. Equivalently, its curl vanishes ($A_{i,j} - A_{j,i} = 0$), and its divergence equals the Laplacian of $\phi$: $\operatorname{div} A_i = \nabla^2 \phi$. A vector with $\operatorname{div} A^i = 0$ is called <strong>solenoidal</strong>.</p>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 3.2 — Divergence of a Contravariant Vector in Polar Coordinates</div>
+      <p><strong>Problem:</strong> Compute $\operatorname{div} A^i$ for the radial vector $A^i = (r, 0)$ in 2D polar coordinates $(r, \theta)$ (which corresponds to $\mathbf{A} = x\hat{\mathbf{i}} + y\hat{\mathbf{j}}$, whose Cartesian divergence is $\frac{\partial x}{\partial x} + \frac{\partial y}{\partial y} = 2$).</p>
+      <p><strong>Solution:</strong> The ordinary partial sum $\frac{\partial A^1}{\partial r} + \frac{\partial A^2}{\partial \theta} = 1 + 0 = 1$ is not invariant. Applying the covariant divergence formula with $\sqrt{g} = r$:</p>
+      <div class="eq-block">
+        $$\operatorname{div} A^i = \frac{1}{r}\frac{\partial}{\partial r}(r \cdot r) + \frac{1}{r}\frac{\partial}{\partial \theta}(r \cdot 0) = \frac{1}{r}\frac{\partial (r^2)}{\partial r} = \frac{2r}{r} = 2.$$
+      </div>
+      <p><em>Check via Christoffel symbols:</em> $A^i_{\;,i} = \partial_r(r) + \Gamma^2_{21} A^1 = 1 + \frac{1}{r}(r) = 2$. Both evaluations agree with the Cartesian result.</p>
+    </div>
+
+    <h2 class="sec-heading" id="sec-3-4">3.4 Divergence of Rank-2 Contravariant &amp; Mixed (1,1) Tensors</h2>
+    <h3 class="subsec-heading">Divergence of a Contravariant Tensor of Order Two ($A^{ij}$)</h3>
+    <p>Contracting $A^{ij}_{\;\;\;,k}$ on $j = k$ yields a contravariant vector:</p>
+    <div class="eq-block">
+      $$\operatorname{div} A^{ij} = A^{ij}_{\;\;\;,j} = \frac{\partial A^{ij}}{\partial x^j} + \Gamma^i_{jk} A^{kj} + \Gamma^j_{jk} A^{ik} = \frac{1}{\sqrt{g}}\frac{\partial}{\partial x^j}\!\left(\sqrt{g}\, A^{ij}\right) + \Gamma^i_{jk} A^{kj}.$$
+    </div>
+    <p><strong>Skew-Symmetric Special Case:</strong> If $A^{ij} = -A^{ji}$, then $\Gamma^i_{jk} A^{kj} = 0$ (symmetric $\times$ skew-symmetric), leaving $A^{ij}_{\;\;\;,j} = \dfrac{1}{\sqrt{g}}\dfrac{\partial}{\partial x^j}\!\left(\sqrt{g}\, A^{ij}\right)$.</p>
+
+    <h3 class="subsec-heading">Divergence of a Mixed Tensor of Type $(1,1)$ ($A^j_{\;i}$)</h3>
+    <p>Contracting $A^j_{\;i,k}$ on $j = k$ yields a covariant vector:</p>
+    <div class="eq-block">
+      $$\operatorname{div} A^j_{\;i} = A^j_{\;i,j} = \frac{\partial A^j_{\;i}}{\partial x^j} + \Gamma^j_{jk} A^k_{\;i} - \Gamma^k_{ij} A^j_{\;k} = \frac{1}{\sqrt{g}}\frac{\partial}{\partial x^j}\!\left(\sqrt{g}\, A^j_{\;i}\right) - \Gamma^k_{ij} A^j_{\;k}.$$
+    </div>
+    <p><strong>Symmetric Special Case:</strong> When $A_{jk} = A_{kj}$ (so $A^{jk}$ is symmetric), $\Gamma^k_{ij} A^j_{\;k} = A^{jm}[ij,m] = \dfrac{1}{2} A^{jm}\dfrac{\partial g_{jm}}{\partial x^i}$, simplifying to:</p>
+    <div class="eq-block">
+      $$A^j_{\;i,j} = \frac{1}{\sqrt{g}}\frac{\partial}{\partial x^j}\!\left(\sqrt{g}\, A^j_{\;i}\right) - \frac{1}{2} A^{jk}\frac{\partial g_{jk}}{\partial x^i}.$$
+    </div>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 3.3 — Divergence of a Rank-2 Contravariant Tensor in Polar Coordinates</div>
+      <p><strong>Problem:</strong> In 2D polar coordinates $(r, \theta)$ ($\sqrt{g} = r$, $\Gamma^1_{22} = -r$, $\Gamma^2_{12} = \frac{1}{r}$), compute the divergence $A^{ij}_{\;\;\;,j}$ for the diagonal tensor $A^{11} = r$, $A^{22} = \dfrac{1}{r}$, $A^{12} = A^{21} = 0$.</p>
+      <p><strong>Solution:</strong> Using $A^{ij}_{\;\;\;,j} = \dfrac{1}{\sqrt{g}}\dfrac{\partial}{\partial x^j}(\sqrt{g}\, A^{ij}) + \Gamma^i_{jk} A^{kj}$:</p>
+      <div class="eq-block">
+        $$A^{1j}_{\;\;\;,j} = \frac{1}{r}\frac{\partial}{\partial r}(r \cdot r) + \Gamma^1_{22} A^{22} = \frac{2r}{r} + (-r)\left(\frac{1}{r}\right) = 2 - 1 = 1,$$
+        $$A^{2j}_{\;\;\;,j} = \frac{1}{r}\frac{\partial}{\partial \theta}\!\left(r \cdot \frac{1}{r}\right) + \Gamma^2_{12} A^{21} + \Gamma^2_{21} A^{12} = 0 + 0 + 0 = 0.$$
+      </div>
+      <p>Hence $\operatorname{div} A^{ij} = (1, 0)$.</p>
+    </div>
+
+    <h2 class="sec-heading" id="sec-3-5">3.5 Laplacian of an Invariant &amp; Curl of a Covariant Vector</h2>
+    <h3 class="subsec-heading">Laplacian of a Scalar Invariant $\phi$</h3>
+    <p>The Laplacian $\nabla^2 \phi$ (Beltrami's second differential parameter) is the divergence of the gradient of $\phi$:</p>
+    <div class="eq-block">
+      $$\nabla^2 \phi = \operatorname{div}(\operatorname{grad}\phi) = g^{ij} \phi_{,ij} = \frac{1}{\sqrt{g}}\frac{\partial}{\partial x^i}\!\left(\sqrt{g}\, g^{ij}\frac{\partial \phi}{\partial x^j}\right).$$
+    </div>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 3.4 — Laplacian in Spherical and Cylindrical Coordinates</div>
+      <p>For <strong>Spherical Polar</strong> $(r, \theta, \phi)$, read directly from the metric table: $\sqrt{g} = r^2\sin\theta$, $g^{11}=1$, $g^{22}=r^{-2}$, $g^{33}=r^{-2}\sin^{-2}\theta$. Plug into $\frac{1}{\sqrt{g}}\partial_i(\sqrt{g}\,g^{ij}\partial_j\psi)$:</p>
+      <div class="eq-block">
+        $$\nabla^2 \psi = \frac{1}{r^2\sin\theta}\left[\frac{\partial}{\partial r}\!\left(r^2\sin\theta\frac{\partial \psi}{\partial r}\right) + \frac{\partial}{\partial \theta}\!\left(\sin\theta\frac{\partial \psi}{\partial \theta}\right) + \frac{\partial}{\partial \phi}\!\left(\frac{1}{\sin\theta}\frac{\partial \psi}{\partial \phi}\right)\right]$$
+        $$= \frac{1}{r^2}\frac{\partial}{\partial r}\!\left(r^2\frac{\partial \psi}{\partial r}\right) + \frac{1}{r^2\sin\theta}\frac{\partial}{\partial \theta}\!\left(\sin\theta\frac{\partial \psi}{\partial \theta}\right) + \frac{1}{r^2\sin^2\theta}\frac{\partial^2 \psi}{\partial \phi^2}.$$
+      </div>
+      <p>Similarly, for <strong>Cylindrical</strong> $(\rho, \phi, z)$ ($\sqrt{g}=\rho$, $g^{11}=1, g^{22}=\rho^{-2}, g^{33}=1$):</p>
+      <div class="eq-block">
+        $$\nabla^2 \psi = \frac{1}{\rho}\frac{\partial}{\partial \rho}\!\left(\rho\frac{\partial \psi}{\partial \rho}\right) + \frac{1}{\rho^2}\frac{\partial^2 \psi}{\partial \phi^2} + \frac{\partial^2 \psi}{\partial z^2}.$$
+      </div>
+    </div>
+
+    <h3 class="subsec-heading">Curl of a Covariant Vector $A_i$</h3>
+    <p>The tensor curl of a covariant vector $A_i$ is the skew-symmetric $(0,2)$ tensor $A_{i,j} - A_{j,i}$. Because $\Gamma^k_{ij} = \Gamma^k_{ji}$, the Christoffel symbols cancel identically:</p>
+    <div class="eq-block">
+      $$\operatorname{curl} A_i \equiv A_{i,j} - A_{j,i} = \left(\frac{\partial A_i}{\partial x^j} - \Gamma^k_{ij} A_k\right) - \left(\frac{\partial A_j}{\partial x^i} - \Gamma^k_{ji} A_k\right) = \frac{\partial A_i}{\partial x^j} - \frac{\partial A_j}{\partial x^i}.$$
+    </div>
+    <p><strong>Key Consequence:</strong> Even though $\frac{\partial A_i}{\partial x^j}$ is <em>not</em> a tensor, the antisymmetric difference $\frac{\partial A_i}{\partial x^j} - \frac{\partial A_j}{\partial x^i}$ is always a skew-symmetric covariant tensor of rank 2. Furthermore, for any gradient $A_i = \frac{\partial \phi}{\partial x^i}$, $\operatorname{curl}(\operatorname{grad}\phi) = \frac{\partial^2 \phi}{\partial x^j \partial x^i} - \frac{\partial^2 \phi}{\partial x^i \partial x^j} = 0$.</p>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 3.5 — Testing a Conservative Vector Field via Tensor Curl</div>
+      <p><strong>Problem:</strong> In Cartesian coordinates $(x, y)$, verify whether $A_i = (2xy,\; x^2)$ is a conservative covariant vector, find its scalar potential $\phi$, and compute $\operatorname{div} A_i$.</p>
+      <p><strong>Solution:</strong> Compute the independent component of the curl $A_{1,2} - A_{2,1} = \dfrac{\partial A_1}{\partial y} - \dfrac{\partial A_2}{\partial x} = 2x - 2x = 0$. Since the curl vanishes identically, $A_i$ is <strong>conservative</strong> with scalar potential $\phi(x, y) = x^2 y$ (as $\phi_{,1} = 2xy$ and $\phi_{,2} = x^2$). Its divergence is $\operatorname{div} A_i = \nabla^2 \phi = \dfrac{\partial^2 (x^2 y)}{\partial x^2} + \dfrac{\partial^2 (x^2 y)}{\partial y^2} = 2y + 0 = 2y$.</p>
+    </div>
+
+
+    <!-- =================================================================== -->
+    <!-- UNIT IV                                                             -->
+    <!-- =================================================================== -->
+    <h1 class="unit-heading" id="unit-4">Unit IV: Curvature, Flat Space &amp; Einstein Tensor</h1>
+
+    <div class="callout">
+      <div class="callout-label">Motivation — Intrinsic Curvature</div>
+      <p>Intrinsic curvature distinguishes a flat space expressed in curvilinear coordinates (such as the Euclidean plane in polar coordinates) from an intrinsically curved manifold (such as a sphere $S^2$). Under parallel transport around an infinitesimal closed loop, a vector returns unchanged in a flat space but undergoes a net rotation in a curved space. The <strong>Riemann curvature tensor $R^h_{\;ijk}$</strong> quantifies this path-dependence and vanishes identically if and only if the space is flat.</p>
+    </div>
+
+    <div class="flowchart-box">
+      <div class="flow-row">
+        <div class="flow-node"><strong>Metric</strong><small>$g_{ij}$</small></div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-node"><strong>Christoffel</strong><small>$\Gamma^k_{ij}$ (1st deriv.)</small></div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-node"><strong>Riemann</strong><small>$R^h_{\;ijk}$ (2nd deriv.)</small></div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-node"><strong>Ricci</strong><small>$R_{ik} = R^h_{\;ihk}$</small></div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-node"><strong>Scalar &amp; Einstein</strong><small>$R = g^{ik}R_{ik}$</small><small>$G_{ij} = R_{ij} - \frac{1}{2}R g_{ij}$</small></div>
+      </div>
+      <div class="flowchart-caption">Figure 4.0: Hierarchy of curvature tensors in Riemannian geometry, from the metric $g_{ij}$ to the Einstein tensor $G_{ij}$.</div>
+    </div>
+
+    <h2 class="sec-heading" id="sec-4-1">4.1 Riemann–Christoffel Curvature Tensor &amp; Properties</h2>
+    <p>Computing the commutator of two covariant derivatives on a covariant vector $A_i$ yields <strong>Ricci's Identity</strong>:</p>
+    <div class="eq-block">
+      $$A_{i,jk} - A_{i,kj} = R^h_{\;ijk} A_h, \qquad\qquad A^h_{\;,jk} - A^h_{\;,kj} = -R^h_{\;ijk} A^i,$$
+    </div>
+    <p>where the <strong>Riemann–Christoffel curvature tensor of the second kind</strong> (mixed type $(1,3)$) is:</p>
+    <div class="eq-block">
+      $$R^h_{\;ijk} = \frac{\partial \Gamma^h_{ik}}{\partial x^j} - \frac{\partial \Gamma^h_{ij}}{\partial x^k} + \Gamma^m_{ik}\Gamma^h_{mj} - \Gamma^m_{ij}\Gamma^h_{mk}.$$
+    </div>
+    <p>Lowering the index $h$ produces the <strong>covariant Riemann curvature tensor</strong> (type $(0,4)$):</p>
+    <div class="eq-block">
+      $$R_{hijk} = g_{hm} R^m_{\;ijk} = \frac{1}{2}\left(\frac{\partial^2 g_{hk}}{\partial x^i \partial x^j} + \frac{\partial^2 g_{ij}}{\partial x^h \partial x^k} - \frac{\partial^2 g_{hj}}{\partial x^i \partial x^k} - \frac{\partial^2 g_{ik}}{\partial x^h \partial x^j}\right) + g^{mn}\big([ik,m][hj,n] - [ij,m][hk,n]\big).$$
+    </div>
+
+    <div class="figure-box">
+      <svg viewBox="0 0 700 170" width="660" height="160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Parallel transport around an infinitesimal closed loop">
+        <defs>
+          <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#000" />
+          </marker>
+        </defs>
+        <g transform="translate(30, 15)">
+          <text x="125" y="14" text-anchor="middle" font-size="13.5" font-weight="700">Flat Space (R = 0)</text>
+          <polygon points="50,125 185,125 215,50 80,50" fill="none" stroke="#000" stroke-width="1.3" />
+          <line x1="50" y1="125" x2="105" y2="85" stroke="#000" stroke-width="2" marker-end="url(#arr3)" />
+          <text x="112" y="88" font-size="12.5">A₀ = A_final</text>
+          <text x="125" y="145" text-anchor="middle" font-size="12" fill="#333">No net rotation: ΔA = 0</text>
+        </g>
+
+        <line x1="345" y1="14" x2="345" y2="155" stroke="#999" stroke-width="1" stroke-dasharray="3,3" />
+
+        <g transform="translate(385, 15)">
+          <text x="135" y="14" text-anchor="middle" font-size="13.5" font-weight="700">Curved Space (R ≠ 0)</text>
+          <path d="M 55 125 Q 125 112 195 122 Q 218 82 225 48 Q 155 36 85 48 Q 68 88 55 125 Z" fill="none" stroke="#000" stroke-width="1.3" />
+          <line x1="55" y1="125" x2="112" y2="95" stroke="#000" stroke-width="2" marker-end="url(#arr3)" />
+          <text x="117" y="102" font-size="12.5">A₀</text>
+          <line x1="55" y1="125" x2="96" y2="68" stroke="#000" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arr3)" />
+          <text x="98" y="65" font-size="12.5">A_final</text>
+          <path d="M 88 108 A 36 36 0 0 0 77 94" fill="none" stroke="#000" stroke-width="1.2" />
+          <text x="135" y="145" text-anchor="middle" font-size="12" fill="#333">ΔAᵢ ≈ Rʰᵢⱼₖ Aₕ Δxʲ Δyᵏ</text>
+        </g>
+      </svg>
+      <div class="figure-caption">Figure 4.1: Geometric meaning of the Riemann tensor — parallel transport around a closed loop rotates a vector proportionally to $R^h_{\;ijk}$ and the enclosed area.</div>
+    </div>
+
+    <h3 class="subsec-heading">Symmetries, Bianchi Identities &amp; Independent Component Count</h3>
+    <ol>
+      <li><strong>Skew-symmetry in first pair:</strong> $R_{hijk} = -R_{ihjk}$ (hence $R_{hhjk} = 0$).</li>
+      <li><strong>Skew-symmetry in second pair:</strong> $R_{hijk} = -R_{hikj}$ (hence $R_{hijj} = 0$).</li>
+      <li><strong>Pair-exchange (block) symmetry:</strong> $R_{hijk} = R_{jkhi}$.</li>
+      <li><strong>First (Algebraic / Cyclic) Bianchi Identity:</strong>
+        $$R_{hijk} + R_{hjki} + R_{hkij} = 0 \qquad \text{and} \qquad R^h_{\;ijk} + R^h_{\;jki} + R^h_{\;kij} = 0.$$
+      </li>
+      <li><strong>Second (Differential) Bianchi Identity:</strong> (proved cleanly in geodesic/normal coordinates where $\Gamma^k_{ij} = 0$ at a point $P$, then extended to all frames by tensoriality):
+        $$R_{hijk,l} + R_{hikl,j} + R_{hilj,k} = 0 \qquad \text{and} \qquad R^h_{\;ijk,l} + R^h_{\;ikl,j} + R^h_{\;ilj,k} = 0.$$
+      </li>
+      <li><strong>Independent Components in $N$ Dimensions:</strong> The symmetries reduce the $N^4$ components to:
+        $$C(N) = \frac{N^2(N^2 - 1)}{12}.$$
+      </li>
+    </ol>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dimension $N$</th>
+            <th>Total $N^4$</th>
+            <th>Independent $R_{hijk} = \frac{N^2(N^2-1)}{12}$</th>
+            <th>Independent Ricci $R_{ij} = \frac{N(N+1)}{2}$</th>
+            <th>Geometric Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>$N = 1$</td><td>$1$</td><td>$0$</td><td>$0$</td><td>Every 1D curve is intrinsically flat.</td></tr>
+          <tr><td>$N = 2$</td><td>$16$</td><td>$1$ ($R_{1212}$)</td><td>$3$ (determined by $R$)</td><td>Gaussian curvature $K = \frac{R_{1212}}{g} = \frac{R}{2}$.</td></tr>
+          <tr><td>$N = 3$</td><td>$81$</td><td>$6$</td><td>$6$</td><td>Riemann is completely determined by Ricci.</td></tr>
+          <tr><td>$N = 4$</td><td>$256$</td><td>$20$</td><td>$10$</td><td>General Relativity ($10$ Ricci + $10$ Weyl).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="sec-heading" id="sec-4-2">4.2 Flat Space &amp; Characterization Theorem</h2>
+    <p>A Riemannian space $V_N$ is called a <strong>flat space</strong> if there exists a coordinate system covering the space in which all metric components $g_{ij}$ are constants (e.g., Euclidean space $ds^2 = \delta_{ij} dx^i dx^j$ or Minkowski space).</p>
+    <div class="callout callout-double">
+      <div class="callout-label">Theorem — Necessary &amp; Sufficient Condition for Flatness</div>
+      <p>A Riemannian space $V_N$ is <strong>flat</strong> if and only if its Riemann–Christoffel curvature tensor vanishes identically everywhere: $R^h_{\;ijk} = 0$ (equivalently $R_{hijk} = 0$).</p>
+      <ul>
+        <li><strong>Necessity ($\Rightarrow$):</strong> In flat coordinates, $g_{ij} = \text{const} \implies \Gamma^k_{ij} = 0 \implies R^h_{\;ijk} = 0$. Since $R^h_{\;ijk}$ is a tensor, it vanishes in <em>every</em> coordinate system.</li>
+        <li><strong>Sufficiency ($\Leftarrow$):</strong> When $R^h_{\;ijk} = 0$, the integrability condition $A_{i,jk} - A_{i,kj} = 0$ holds, allowing $N$ globally parallel linearly independent vector fields whose integral coordinates render $g_{ij} = \text{const}$.</li>
+      </ul>
+    </div>
+
+    <h2 class="sec-heading" id="sec-4-3">4.3 Ricci Tensor &amp; Scalar Curvature</h2>
+    <p>Contracting the mixed Riemann tensor $R^h_{\;ijk}$ on the first and third indices ($h = j$) gives the <strong>Ricci tensor</strong> $R_{ik}$:</p>
+    <div class="eq-block">
+      $$R_{ik} = R^h_{\;ihk} = g^{hj} R_{hijk} = \frac{\partial \Gamma^h_{ik}}{\partial x^h} - \frac{\partial \Gamma^h_{ih}}{\partial x^k} + \Gamma^m_{ik}\Gamma^h_{mh} - \Gamma^m_{ih}\Gamma^h_{mk}.$$
+    </div>
+    <ul>
+      <li><strong>Symmetry of the Ricci Tensor ($R_{ik} = R_{ki}$):</strong> Using Voss–Weyl $\Gamma^h_{ih} = \frac{\partial}{\partial x^i}\ln\sqrt{|g|}$, the second term $-\frac{\partial^2}{\partial x^k \partial x^i}\ln\sqrt{|g|}$ is symmetric in $i,k$, and every other term is manifestly symmetric in $i,k$.</li>
+      <li><strong>Scalar Curvature (Ricci Scalar) $R$:</strong> Full contraction of the Ricci tensor with $g^{ik}$: $R = g^{ik} R_{ik} = R^k_{\;k}$.</li>
+    </ul>
+
+    <div class="callout">
+      <div class="callout-label">Remark — Sign Conventions for Ricci Contraction</div>
+      <p>With $R^h_{\;ijk} = \partial_j \Gamma^h_{ik} - \partial_k \Gamma^h_{ij} + \Gamma^m_{ik}\Gamma^h_{mj} - \Gamma^m_{ij}\Gamma^h_{mk}$, contracting $h=j$ ($R_{ik} = R^h_{\;ihk}$) gives $R = +\frac{2}{a^2} > 0$ on the 2-sphere $S^2$ of radius $a$. Some textbooks (e.g., R. S. Mishra &amp; P. K. Nayak) contract $h=k$ ($R_{ij} = R^h_{\;ijh} = -R^h_{\;ihj}$), which merely flips the overall sign of $R_{ij}$ and $R$ while leaving $G_{ij} = R_{ij} - \frac{1}{2} R g_{ij}$ divergence-free.</p>
+    </div>
+
+    <h2 class="sec-heading" id="sec-4-4">4.4 Einstein Space &amp; Einstein Tensor</h2>
+    <h3 class="subsec-heading">Einstein Space</h3>
+    <p>A Riemannian space $V_N$ ($N \ge 2$) is called an <strong>Einstein space</strong> if its Ricci tensor is proportional to the metric tensor at every point: $R_{ij} = \lambda\, g_{ij}$. Contracting with $g^{ij}$ gives $g^{ij} R_{ij} = \lambda\, g^{ij} g_{ij} \implies R = \lambda N \implies \lambda = \dfrac{R}{N}$, so:</p>
+    <div class="eq-block">
+      $$R_{ij} = \frac{R}{N}\, g_{ij}.$$
+    </div>
+
+    <h3 class="subsec-heading">Einstein Tensor &amp; Proof of Zero Divergence</h3>
+    <p>The <strong>Einstein tensor</strong> $G_{ij}$ (covariant), $G^i_{\;j}$ (mixed), and $G^{ij}$ (contravariant) are defined by:</p>
+    <div class="eq-block">
+      $$G_{ij} = R_{ij} - \frac{1}{2} R\, g_{ij}, \qquad G^i_{\;j} = R^i_{\;j} - \frac{1}{2} R\, \delta^i_j, \qquad G^{ij} = R^{ij} - \frac{1}{2} R\, g^{ij}.$$
+    </div>
+    <ul>
+      <li><strong>Symmetry:</strong> $G_{ij} = G_{ji}$.</li>
+      <li><strong>Trace:</strong> $G = g^{ij} G_{ij} = R - \dfrac{N}{2} R = \left(1 - \dfrac{N}{2}\right) R$. In $N=4$, $G = -R$; in $N=2$, $G_{ij} \equiv 0$ identically.</li>
+    </ul>
+
+    <div class="callout callout-double">
+      <div class="callout-label">Theorem — Divergence of the Einstein Tensor Vanishes ($G^j_{\;i,j} = 0$)</div>
+      <p><strong>Proof (from Second Bianchi Identity):</strong> Multiply $R_{hijk,l} + R_{hikl,j} + R_{hilj,k} = 0$ by $g^{hj} g^{ik}$ (which commutes with covariant differentiation by Ricci's theorem):</p>
+      <div class="eq-block">
+        $$g^{hj} g^{ik} R_{hijk,l} + g^{hj} g^{ik} R_{hikl,j} + g^{hj} g^{ik} R_{hilj,k} = 0.$$
+      </div>
+      <p>Using $R_{hijk} = -R_{ihjk}$ and $R_{ik} = g^{hj} R_{hijk}$ (so $g^{ik} R_{hikl} = -R_{hl}$ and $g^{hj} R_{hilj} = -R_{il}$):</p>
+      <div class="eq-block">
+        $$R_{,l} - R^j_{\;l,j} - R^k_{\;l,k} = 0 \implies R_{,l} - 2 R^j_{\;l,j} = 0 \implies \left(R^j_{\;l} - \frac{1}{2} R\, \delta^j_l\right)_{,j} = 0 \implies G^j_{\;l,j} = 0 \;\; (\text{and } G^{ij}_{\;\;\;,j} = 0).$$
+      </div>
+      <p><strong>Corollary (Herglotz / Schur Theorem for Einstein Spaces):</strong> Substituting $R^j_{\;i} = \frac{R}{N}\delta^j_i$ into $G^j_{\;i,j} = 0$ yields $\left(\frac{1}{N} - \frac{1}{2}\right) R_{,i} = 0$. Therefore, for <strong>$N > 2$</strong>, the scalar curvature $R$ of any connected Einstein space is necessarily <strong>constant</strong>. (For $N = 2$, $\frac{1}{2} - \frac{1}{2} = 0$, so every 2D surface is an Einstein space and $R$ need not be constant.)</p>
+    </div>
+
+    <h2 class="sec-heading" id="sec-4-5">4.5 Worked Derivations: Curvature of $S^2$ and Flatness of $\mathbb{R}^2$</h2>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 4.1 — Full Curvature Calculation on the 2-Sphere $S^2$ (Radius $a$)</div>
+      <p>From Worked Example 2.3(b), for $ds^2 = a^2 d\theta^2 + a^2\sin^2\theta\, d\phi^2$ with $(x^1, x^2) = (\theta, \phi)$, the only non-zero Christoffel symbols are $\Gamma^1_{22} = -\sin\theta\cos\theta$ and $\Gamma^2_{12} = \Gamma^2_{21} = \cot\theta$.</p>
+      <ol>
+        <li><strong>Riemann Component $R^2_{\;121}$:</strong>
+          $$R^2_{\;121} = \frac{\partial \Gamma^2_{11}}{\partial x^2} - \frac{\partial \Gamma^2_{12}}{\partial x^1} + \Gamma^m_{11}\Gamma^2_{m2} - \Gamma^m_{12}\Gamma^2_{m1} = 0 - (-\csc^2\theta) + 0 - (\cot\theta)(\cot\theta) = \csc^2\theta - \cot^2\theta = 1.$$
+          Similarly, $R^1_{\;212} = \frac{\partial \Gamma^1_{22}}{\partial x^1} - \frac{\partial \Gamma^1_{21}}{\partial x^2} + \Gamma^m_{22}\Gamma^1_{m1} - \Gamma^m_{21}\Gamma^1_{m2} = -(\cos^2\theta - \sin^2\theta) - 0 + 0 - (\cot\theta)(-\sin\theta\cos\theta) = \sin^2\theta$.
+        </li>
+        <li><strong>Covariant Component $R_{1212}$ &amp; Gaussian Curvature $K$:</strong>
+          $$R_{1212} = g_{11} R^1_{\;212} = a^2 \sin^2\theta, \qquad K = \frac{R_{1212}}{g} = \frac{a^2\sin^2\theta}{a^4\sin^2\theta} = \frac{1}{a^2} \neq 0 \;\; (\text{non-zero intrinsic curvature}).$$
+        </li>
+        <li><strong>Ricci Tensor $R_{ik} = R^h_{\;ihk}$ &amp; Scalar Curvature $R$:</strong>
+          $$R_{11} = R^2_{\;121} = 1, \qquad R_{22} = R^1_{\;212} = \sin^2\theta, \qquad R_{12} = R_{21} = 0.$$
+          $$R = g^{11} R_{11} + g^{22} R_{22} = \frac{1}{a^2}(1) + \frac{1}{a^2\sin^2\theta}(\sin^2\theta) = \frac{2}{a^2}.$$
+        </li>
+        <li><strong>Einstein Space &amp; Einstein Tensor Check:</strong> Notice $R_{ij} = \frac{1}{a^2} g_{ij} = \frac{R}{2} g_{ij}$ (so $S^2$ is an Einstein space), and $G_{ij} = R_{ij} - \frac{1}{2} R g_{ij} = \frac{1}{a^2} g_{ij} - \frac{1}{a^2} g_{ij} = 0$ identically.</li>
+      </ol>
+    </div>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 4.2 — Confirming 2D Polar Coordinates Are Flat ($R^h_{\;ijk} = 0$)</div>
+      <p>In 2D polar coordinates $(r, \theta)$, $\Gamma^1_{22} = -r$ and $\Gamma^2_{12} = \Gamma^2_{21} = \frac{1}{r}$ are non-zero. Since $N=2$ has only $1$ independent Riemann component, compute $R^2_{\;121}$:</p>
+      <div class="eq-block">
+        $$R^2_{\;121} = \frac{\partial \Gamma^2_{11}}{\partial \theta} - \frac{\partial \Gamma^2_{12}}{\partial r} + \Gamma^m_{11}\Gamma^2_{m2} - \Gamma^m_{12}\Gamma^2_{m1} = 0 - \left(-\frac{1}{r^2}\right) + 0 - \left(\frac{1}{r}\right)\left(\frac{1}{r}\right) = \frac{1}{r^2} - \frac{1}{r^2} = 0.$$
+      </div>
+      <p>Hence $R^h_{\;ijk} \equiv 0$, confirming that the Euclidean plane is flat even when parameterized in polar coordinates.</p>
+    </div>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 4.3 — Enumerating $R_{hijk}$ via Symmetries on $S^2$</div>
+      <p><strong>Problem:</strong> On the $2$-sphere $S^2$ of radius $a$, we found $R_{1212} = a^2\sin^2\theta$. Use the algebraic symmetries of $R_{hijk}$ to list all non-zero components of the covariant Riemann tensor and verify the First Bianchi identity.</p>
+      <p><strong>Solution:</strong> Any component with $h=i$ or $j=k$ vanishes by skew-symmetry ($R_{11jk}=R_{22jk}=R_{hi11}=R_{hi22}=0$). Out of $2^4 = 16$ components, only $4$ are non-zero:</p>
+      <div class="eq-block">
+        $$R_{1212} = R_{2121} = a^2\sin^2\theta, \qquad R_{1221} = R_{2112} = -a^2\sin^2\theta.$$
+      </div>
+      <p><em>First Bianchi check:</em> For $(h,i,j,k) = (1,2,1,2)$, $R_{1212} + R_{1122} + R_{1221} = a^2\sin^2\theta + 0 + (-a^2\sin^2\theta) = 0$.</p>
+    </div>
+
+    <div class="callout callout-example">
+      <div class="callout-label">Worked Example 4.4 — Scalar Curvature &amp; Einstein Tensor in a $4$-Dimensional Einstein Space</div>
+      <p><strong>Problem:</strong> Consider a $4$-dimensional Einstein space satisfying $R_{ij} = \Lambda\, g_{ij}$, where $\Lambda$ is a constant. Compute the scalar curvature $R$, the Einstein tensor $G_{ij}$, its trace $G$, and verify $G^j_{\;i,j} = 0$.</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li><strong>Scalar curvature:</strong> $R = g^{ij} R_{ij} = \Lambda\, g^{ij} g_{ij} = \Lambda\, \delta^i_i = 4\Lambda$.</li>
+        <li><strong>Einstein tensor:</strong> $G_{ij} = R_{ij} - \dfrac{1}{2} R\, g_{ij} = \Lambda\, g_{ij} - \dfrac{1}{2}(4\Lambda) g_{ij} = -\Lambda\, g_{ij}$, and $G^j_{\;i} = -\Lambda\, \delta^j_i$.</li>
+        <li><strong>Trace:</strong> $G = g^{ij} G_{ij} = -\Lambda(4) = -4\Lambda = -R$, matching $G = \left(1 - \frac{N}{2}\right)R$ for $N = 4$.</li>
+        <li><strong>Divergence check:</strong> Since $\Lambda$ is constant and $\delta^j_{i,j} = 0$ by Ricci's theorem, $G^j_{\;i,j} = -\Lambda\, \delta^j_{i,j} = 0$.</li>
+      </ol>
+    </div>
+
+
+    <!-- =================================================================== -->
+    <!-- EXAM PROOF BLUEPRINTS, MASTER FORMULA SHEET & REFERENCES            -->
+    <!-- =================================================================== -->
+    <h1 class="unit-heading" id="sec-summary">Summary of Properties &amp; Formulas</h1>
+
+    <h2 class="sec-heading">Summary of Tensoriality, Rank &amp; Component Counts</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Object</th>
+            <th>Tensor?</th>
+            <th>Type / Rank</th>
+            <th>Independent Components ($N$-dim)</th>
+            <th>Key Property</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Coordinates $x^i$</td>
+            <td><strong>No</strong></td>
+            <td>—</td>
+            <td>$N$</td>
+            <td>Only differentials $dx^i$ form a $(1,0)$ vector.</td>
+          </tr>
+          <tr>
+            <td>Kronecker Delta $\delta^i_j$</td>
+            <td><strong>Yes</strong></td>
+            <td>$(1,1)$, rank $2$</td>
+            <td>Isotropic (fixed)</td>
+            <td>$\delta^i_i = N$; $\delta^i_{j,k} = 0$.</td>
+          </tr>
+          <tr>
+            <td>Symmetric / Skew Rank-2</td>
+            <td><strong>Yes</strong></td>
+            <td>$(0,2)$ or $(2,0)$</td>
+            <td>$\frac{N(N+1)}{2}$ / $\frac{N(N-1)}{2}$</td>
+            <td>$S_{ij} A^{ij} = 0$ identically.</td>
+          </tr>
+          <tr>
+            <td>Determinant $g = \det(g_{ij})$</td>
+            <td><strong>No</strong> (density)</td>
+            <td>Weight $2$ scalar</td>
+            <td>$1$</td>
+            <td>$\bar{g} = g \left|\frac{\partial x}{\partial \bar{x}}\right|^2$; not an invariant.</td>
+          </tr>
+          <tr>
+            <td>Christoffel $[ij,k],\; \Gamma^k_{ij}$</td>
+            <td><strong>No</strong></td>
+            <td>—</td>
+            <td>$\frac{N^2(N+1)}{2}$</td>
+            <td>Tensor only under linear maps; $\Gamma^k_{ij}-\tilde{\Gamma}^k_{ij}$ is $(1,2)$.</td>
+          </tr>
+          <tr>
+            <td>Partial derivative $\partial_j A_i$</td>
+            <td><strong>No</strong></td>
+            <td>—</td>
+            <td>$N^2$</td>
+            <td>Antisymmetric part $\partial_j A_i - \partial_i A_j$ <strong>is</strong> a $(0,2)$ tensor.</td>
+          </tr>
+          <tr>
+            <td>Covariant derivative $T^{...}_{...,k}$</td>
+            <td><strong>Yes</strong></td>
+            <td>$(r, s+1)$</td>
+            <td>$N^{r+s+1}$</td>
+            <td>Raises covariant rank by $1$; $g_{ij,k} = 0$.</td>
+          </tr>
+          <tr>
+            <td>Riemann $R^h_{\;ijk},\; R_{hijk}$</td>
+            <td><strong>Yes</strong></td>
+            <td>$(1,3)$ / $(0,4)$</td>
+            <td>$\frac{N^2(N^2-1)}{12}$ ($0,1,6,20$)</td>
+            <td>$R^h_{\;ijk} = 0 \iff$ flat space.</td>
+          </tr>
+          <tr>
+            <td>Ricci $R_{ij}$ &amp; Scalar $R$</td>
+            <td><strong>Yes</strong></td>
+            <td>$(0,2)$ / $(0,0)$</td>
+            <td>$\frac{N(N+1)}{2}$ / $1$</td>
+            <td>Symmetric ($R_{ij}=R_{ji}$); on $S^2$, $R = 2/a^2$.</td>
+          </tr>
+          <tr>
+            <td>Einstein Tensor $G_{ij}$</td>
+            <td><strong>Yes</strong></td>
+            <td>$(0,2)$, symmetric</td>
+            <td>$\frac{N(N+1)}{2}$ ($0$ in $2$D)</td>
+            <td>$G = (1-\frac{N}{2})R$; $G^j_{\;i,j} = 0$; $G_{ij}\equiv 0$ in $2$D.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="sec-heading">Formula Summary (Units I–IV)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Unit</th>
+            <th>Concept</th>
+            <th>Key Formula / Criterion</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>I</strong></td>
+            <td>Contravariant / Covariant Vector</td>
+            <td>$\bar{A}^i = A^j\dfrac{\partial \bar{x}^i}{\partial x^j}$, $\quad \bar{A}_i = A_j\dfrac{\partial x^j}{\partial \bar{x}^i}$</td>
+          </tr>
+          <tr>
+            <td><strong>I</strong></td>
+            <td>Symmetry &amp; Reciprocal Tensor</td>
+            <td>$A_{ij} = A_{(ij)} + A_{[ij]}$; $\quad S_{ij}A^{ij}=0$; $\quad a^{ik}a_{kj}=\delta^i_j$</td>
+          </tr>
+          <tr>
+            <td><strong>II</strong></td>
+            <td>Metric, Length &amp; Orthogonality</td>
+            <td>$ds^2 = g_{ij}dx^i dx^j$; $\quad |A|^2 = g_{ij}A^i A^j$; $\quad g_{ij}A^i B^j = 0$</td>
+          </tr>
+          <tr>
+            <td><strong>II</strong></td>
+            <td>Christoffel Symbols &amp; Contraction</td>
+            <td>$\Gamma^k_{ij} = g^{km}[ij,m]$ (not a tensor); $\quad \Gamma^i_{ij} = \dfrac{\partial}{\partial x^j}\ln\sqrt{|g|}$</td>
+          </tr>
+          <tr>
+            <td><strong>III</strong></td>
+            <td>Covariant Derivatives &amp; Ricci's Thm.</td>
+            <td>$A^i_{\;,j} = \partial_j A^i + \Gamma^i_{jk}A^k$; $\quad A_{i,j} = \partial_j A_i - \Gamma^k_{ij}A_k$; $\quad g_{ij,k}=g^{ij}_{\;\;\;,k}=0$</td>
+          </tr>
+          <tr>
+            <td><strong>III</strong></td>
+            <td>Divergence, Laplacian &amp; Curl</td>
+            <td>$A^i_{\;,i} = \dfrac{1}{\sqrt{g}}\partial_i(\sqrt{g}A^i)$; $\quad \nabla^2\phi = \dfrac{1}{\sqrt{g}}\partial_i(\sqrt{g}g^{ij}\partial_j\phi)$; $\quad \operatorname{curl} A_i = \partial_j A_i - \partial_i A_j$</td>
+          </tr>
+          <tr>
+            <td><strong>III</strong></td>
+            <td>Rank-2 Tensor Divergences</td>
+            <td>$A^{ij}_{\;\;\;,j} = \dfrac{1}{\sqrt{g}}\partial_j(\sqrt{g}A^{ij}) + \Gamma^i_{jk}A^{kj}$; $\quad A^j_{\;i,j} = \dfrac{1}{\sqrt{g}}\partial_j(\sqrt{g}A^j_{\;i}) - \Gamma^k_{ij}A^j_{\;k}$</td>
+          </tr>
+          <tr>
+            <td><strong>IV</strong></td>
+            <td>Riemann Tensor &amp; Flat Space</td>
+            <td>$A_{i,jk}-A_{i,kj}=R^h_{\;ijk}A_h$; $\quad C(N)=\dfrac{N^2(N^2-1)}{12}$; $\quad \text{Flat} \iff R^h_{\;ijk}=0$</td>
+          </tr>
+          <tr>
+            <td><strong>IV</strong></td>
+            <td>Ricci, Einstein Space &amp; Einstein Tensor</td>
+            <td>$R_{ik}=R^h_{\;ihk}$, $R=g^{ik}R_{ik}$; $\quad R_{ij}=\dfrac{R}{N}g_{ij}$ ($R=\text{const}$ for $N>2$); $\quad G_{ij}=R_{ij}-\dfrac{1}{2}Rg_{ij}$, $G^j_{\;i,j}=0$</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h1 class="unit-heading" id="sec-mcq-bank">Multiple-Choice Questions (Units I–IV)</h1>
+
+    <h2 class="mcq-unit-heading" id="mcq-u1">Unit I — Tensor Fundamentals &amp; Algebra (Q1–Q15)</h2>
+
+      <div class="mcq-item" data-q="1" data-unit="1" data-ans="C">
+        <div class="mcq-stem">1. A tensor of rank $0$ is called a:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) Contravariant vector</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) Covariant vector</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) Scalar invariant</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) Mixed tensor</button>
+        </div>
+        <div class="mcq-status" data-exp="A tensor of rank $0$ has $N^0 = 1$ component that remains unchanged under coordinate transformations (a scalar invariant)."></div>
+      </div>
+
+      <div class="mcq-item" data-q="2" data-unit="1" data-ans="B">
+        <div class="mcq-stem">2. In an $N$-dimensional space, the total number of components of a general tensor of rank $r$ is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $r^N$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $N^r$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $N \cdot r$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $N(r+1)$</button>
+        </div>
+        <div class="mcq-status" data-exp="Each of the $r$ indices ranges independently over $1, \dots, N$, giving $N^r$ components."></div>
+      </div>
+
+      <div class="mcq-item" data-q="3" data-unit="1" data-ans="C">
+        <div class="mcq-stem">3. Under an admissible coordinate transformation $x^i \to \bar{x}^i$, the Jacobian determinant $J = \left|\frac{\partial \bar{x}^i}{\partial x^j}\right|$ must satisfy:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $J = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $J = 1$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $J \neq 0$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $J > 0$ only</button>
+        </div>
+        <div class="mcq-status" data-exp="A non-vanishing Jacobian $J \neq 0$ guarantees local invertibility of the coordinate transformation."></div>
+      </div>
+
+      <div class="mcq-item" data-q="4" data-unit="1" data-ans="B">
+        <div class="mcq-stem">4. The transformation law for a contravariant vector $A^i$ is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\bar{A}^i = A^j \dfrac{\partial x^j}{\partial \bar{x}^i}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\bar{A}^i = A^j \dfrac{\partial \bar{x}^i}{\partial x^j}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\bar{A}^i = A_j \dfrac{\partial \bar{x}^i}{\partial x^j}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $\bar{A}^i = A^j \dfrac{\partial x^i}{\partial \bar{x}^j}$</button>
+        </div>
+        <div class="mcq-status" data-exp="Contravariant indices transform with $\frac{\partial \bar{x}^i}{\partial x^j}$ (barred coordinate in the numerator)."></div>
+      </div>
+
+      <div class="mcq-item" data-q="5" data-unit="1" data-ans="B">
+        <div class="mcq-stem">5. If $\phi(x^1, \dots, x^N)$ is a scalar invariant, then $\dfrac{\partial \phi}{\partial x^i}$ transforms as a:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) Contravariant vector</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) Covariant vector</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) Scalar invariant</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) Mixed tensor of type $(1,1)$</button>
+        </div>
+        <div class="mcq-status" data-exp="By the chain rule, $\frac{\partial \phi}{\partial \bar{x}^i} = \frac{\partial \phi}{\partial x^j}\frac{\partial x^j}{\partial \bar{x}^i}$, which is the covariant vector law."></div>
+      </div>
+
+      <div class="mcq-item" data-q="6" data-unit="1" data-ans="C">
+        <div class="mcq-stem">6. Which of the following quantities is <em>not</em> a tensor under general nonlinear coordinate transformations?</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) Coordinate differential $dx^i$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) Kronecker delta $\delta^i_j$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) Coordinates $x^i$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) Gradient $\dfrac{\partial \phi}{\partial x^i}$</button>
+        </div>
+        <div class="mcq-status" data-exp="Coordinates $x^i$ transform nonlinearly in general; only their differentials $dx^i$ transform as a contravariant vector."></div>
+      </div>
+
+      <div class="mcq-item" data-q="7" data-unit="1" data-ans="C">
+        <div class="mcq-stem">7. In $N$ dimensions, the contraction $\delta^i_i$ of the Kronecker delta equals:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $0$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $1$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $N$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $N^2$</button>
+        </div>
+        <div class="mcq-status" data-exp="By the summation convention, $\delta^i_i = \sum_{i=1}^N \delta^i_i = N$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="8" data-unit="1" data-ans="B">
+        <div class="mcq-stem">8. In an $N$-dimensional space, the number of independent components of a symmetric tensor of rank $2$ is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\dfrac{N(N-1)}{2}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\dfrac{N(N+1)}{2}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $N^2 - N$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $N^2$</button>
+        </div>
+        <div class="mcq-status" data-exp="A symmetric $N\times N$ array has $N$ diagonal and $\frac{N(N-1)}{2}$ off-diagonal independent entries, totalling $\frac{N(N+1)}{2}$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="9" data-unit="1" data-ans="B">
+        <div class="mcq-stem">9. In a $4$-dimensional space, a skew-symmetric tensor of rank $2$ has how many independent components?</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $4$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $6$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $10$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $16$</button>
+        </div>
+        <div class="mcq-status" data-exp="For $N=4$, $\frac{N(N-1)}{2} = \frac{4\times 3}{2} = 6$ independent components."></div>
+      </div>
+
+      <div class="mcq-item" data-q="10" data-unit="1" data-ans="B">
+        <div class="mcq-stem">10. If $A_{ij}$ is a skew-symmetric tensor, then for every fixed $i$ (no summation):</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $A_{ii} = 1$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $A_{ii} = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $A_{ii} = N$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $A_{ii} = -1$</button>
+        </div>
+        <div class="mcq-status" data-exp="Setting $j=i$ in $A_{ij} = -A_{ji}$ gives $A_{ii} = -A_{ii} \implies A_{ii} = 0$ (no sum)."></div>
+      </div>
+
+      <div class="mcq-item" data-q="11" data-unit="1" data-ans="A">
+        <div class="mcq-stem">11. The outer product of a tensor of type $(2,1)$ and a tensor of type $(1,2)$ has type and rank:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) Type $(3,3)$, rank $6$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) Type $(2,2)$, rank $4$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) Type $(3,2)$, rank $5$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) Type $(1,1)$, rank $2$</button>
+        </div>
+        <div class="mcq-status" data-exp="Outer multiplication adds contravariant and covariant orders separately: $(2+1,\, 1+2) = (3,3)$, rank $6$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="12" data-unit="1" data-ans="C">
+        <div class="mcq-stem">12. Contraction of a tensor of type $(r, s)$ with respect to one upper and one lower index yields a tensor of type:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $(r-1, s)$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $(r, s-1)$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $(r-1, s-1)$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $(r+1, s+1)$</button>
+        </div>
+        <div class="mcq-status" data-exp="Contraction eliminates one upper and one lower index, reducing the rank by $2$ to type $(r-1, s-1)$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="13" data-unit="1" data-ans="D">
+        <div class="mcq-stem">13. After performing the implied summation, $A^i_{\;jk} B^{kl}$ is a tensor of type:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $(3,2)$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $(1,2)$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $(2,0)$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $(2,1)$</button>
+        </div>
+        <div class="mcq-status" data-exp="Summing over $k$ contracts $(3,2)$ by $2$, leaving free indices $i, l$ (up) and $j$ (down): type $(2,1)$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="14" data-unit="1" data-ans="A">
+        <div class="mcq-stem">14. If $S_{ij}$ is symmetric and $A^{ij}$ is skew-symmetric, then $S_{ij} A^{ij}$ equals:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $0$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $1$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $2 S_{ij} A^{ij}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $S_{ii} A^{ii}$</button>
+        </div>
+        <div class="mcq-status" data-exp="Relabelling dummy indices gives $S_{ij}A^{ij} = S_{ji}(-A^{ji}) = -S_{ij}A^{ij} \implies S_{ij}A^{ij} = 0$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="15" data-unit="1" data-ans="B">
+        <div class="mcq-stem">15. If $a_{ij}$ is a symmetric covariant tensor with $a = \det(a_{ij}) \neq 0$, its reciprocal tensor $a^{ij}$ satisfies:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $a^{ik} a_{kj} = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $a^{ik} a_{kj} = \delta^i_j$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $a^{ij} a_{ij} = 1$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $a^{ik} a_{kj} = a\, \delta^i_j$</button>
+        </div>
+        <div class="mcq-status" data-exp="The reciprocal tensor $a^{ij}$ is the matrix inverse of $a_{ij}$, satisfying $a^{ik}a_{kj} = \delta^i_j$."></div>
+      </div>
+
+    <h2 class="mcq-unit-heading" id="mcq-u2">Unit II — Riemannian Metric, Vector Geometry &amp; Christoffel Symbols (Q16–Q30)</h2>
+
+      <div class="mcq-item" data-q="16" data-unit="2" data-ans="B">
+        <div class="mcq-stem">16. In a Riemannian space $V_N$, the fundamental metric tensor $g_{ij}$ is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) Skew-symmetric covariant of rank $2$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) Symmetric covariant of rank $2$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) Symmetric contravariant of rank $2$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) Mixed tensor of type $(1,1)$</button>
+        </div>
+        <div class="mcq-status" data-exp="From $ds^2 = g_{ij}dx^i dx^j$ with $g_{ij}=g_{ji}$, the Quotient Law establishes that $g_{ij}$ is a symmetric $(0,2)$ tensor."></div>
+      </div>
+
+      <div class="mcq-item" data-q="17" data-unit="2" data-ans="C">
+        <div class="mcq-stem">17. The conjugate (reciprocal) metric tensor $g^{ij}$ satisfies $g^{ij} g_{ij}$ equal to:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $1$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $0$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $N$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $g$</button>
+        </div>
+        <div class="mcq-status" data-exp="Since $g^{ik}g_{kj} = \delta^i_j$, contracting $i=j$ yields $g^{ij}g_{ij} = \delta^i_i = N$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="18" data-unit="2" data-ans="B">
+        <div class="mcq-stem">18. A coordinate system in $V_N$ is orthogonal if and only if:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $g_{ij} = 1$ for all $i,j$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $g_{ij} = 0$ for all $i \neq j$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $g = 1$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $g_{ii} = 0$ for all $i$</button>
+        </div>
+        <div class="mcq-status" data-exp="Coordinate curves are mutually orthogonal iff all off-diagonal metric components vanish ($g_{ij}=0$ for $i\neq j$)."></div>
+      </div>
+
+      <div class="mcq-item" data-q="19" data-unit="2" data-ans="B">
+        <div class="mcq-stem">19. For spherical polar coordinates $(r, \theta, \phi)$ with $ds^2 = dr^2 + r^2 d\theta^2 + r^2\sin^2\theta\, d\phi^2$, the value of $\sqrt{g}$ is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $r\sin\theta$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $r^2\sin\theta$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $r^4\sin^2\theta$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $r^2\sin^2\theta$</button>
+        </div>
+        <div class="mcq-status" data-exp="For diagonal $g_{ij} = \operatorname{diag}(1, r^2, r^2\sin^2\theta)$, $g = r^4\sin^2\theta \implies \sqrt{g} = r^2\sin\theta$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="20" data-unit="2" data-ans="C">
+        <div class="mcq-stem">20. For cylindrical coordinates $(\rho, \phi, z)$ with $ds^2 = d\rho^2 + \rho^2 d\phi^2 + dz^2$, the component $g^{22}$ is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\rho^2$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\rho$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\rho^{-2}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $1$</button>
+        </div>
+        <div class="mcq-status" data-exp="In orthogonal coordinates, $g^{22} = 1/g_{22} = 1/\rho^2 = \rho^{-2}$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="21" data-unit="2" data-ans="B">
+        <div class="mcq-stem">21. The associated covariant vector $A_i$ of a contravariant vector $A^j$ is obtained by:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $A_i = g^{ij} A^j$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $A_i = g_{ij} A^j$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $A_i = \delta^i_j A^j$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $A_i = g\, A^i$</button>
+        </div>
+        <div class="mcq-status" data-exp="Lowering an index is performed by inner multiplication with the covariant metric tensor: $A_i = g_{ij}A^j$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="22" data-unit="2" data-ans="B">
+        <div class="mcq-stem">22. The squared length (magnitude) of a contravariant vector $A^i$ in $V_N$ is given by:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $g^{ij} A^i A^j$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $g_{ij} A^i A^j$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $g_{ij} A_i A_j$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $\delta^i_j A^i A^j$</button>
+        </div>
+        <div class="mcq-status" data-exp="The invariant squared norm of $A^i$ is $|A|^2 = g_{ij}A^i A^j$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="23" data-unit="2" data-ans="C">
+        <div class="mcq-stem">23. A non-zero vector $A^i$ ($A^i \neq 0$) is called a <em>null vector</em> if:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $g_{ij} A^i A^j = 1$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $g_{ij} A^i B^j = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $g_{ij} A^i A^j = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $g_{ij} A^i A^j < 0$</button>
+        </div>
+        <div class="mcq-status" data-exp="A non-zero vector with zero squared magnitude ($g_{ij}A^i A^j = 0$) is a null vector."></div>
+      </div>
+
+      <div class="mcq-item" data-q="24" data-unit="2" data-ans="A">
+        <div class="mcq-stem">24. Two non-null vectors $A^i$ and $B^i$ are orthogonal if and only if:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $g_{ij} A^i B^j = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $g_{ij} A^i B^j = 1$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $A^i B^i = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $A_i B_i = 1$</button>
+        </div>
+        <div class="mcq-status" data-exp="From $\cos\theta = \frac{g_{ij}A^i B^j}{|A||B|}$, orthogonality ($\theta = \pi/2$) holds iff $g_{ij}A^i B^j = 0$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="25" data-unit="2" data-ans="B">
+        <div class="mcq-stem">25. The unit tangent vector to a curve $x^i = x^i(s)$ parameterized by arc length $s$ is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $g_{ij}\dfrac{dx^j}{ds}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\dfrac{dx^i}{ds}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\dfrac{d^2 x^i}{ds^2}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $\sqrt{g}\dfrac{dx^i}{ds}$</button>
+        </div>
+        <div class="mcq-status" data-exp="Dividing $ds^2 = g_{ij}dx^i dx^j$ by $ds^2$ gives $g_{ij}\frac{dx^i}{ds}\frac{dx^j}{ds} = 1$, so $\frac{dx^i}{ds}$ is a unit tangent vector."></div>
+      </div>
+
+      <div class="mcq-item" data-q="26" data-unit="2" data-ans="D">
+        <div class="mcq-stem">26. The maximum number of distinct Christoffel symbols $\Gamma^k_{ij}$ in an $N$-dimensional space is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $N^3$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\dfrac{N^2(N-1)}{2}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\dfrac{N(N+1)}{2}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $\dfrac{N^2(N+1)}{2}$</button>
+        </div>
+        <div class="mcq-status" data-exp="Symmetry $\Gamma^k_{ij} = \Gamma^k_{ji}$ gives $\frac{N(N+1)}{2}$ lower pairs for each of $N$ upper indices: $\frac{N^2(N+1)}{2}$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="27" data-unit="2" data-ans="B">
+        <div class="mcq-stem">27. The identity $\dfrac{\partial g_{ij}}{\partial x^k}$ expressed in terms of Christoffel symbols of the first kind is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $[ij, k] + [ik, j]$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $[ik, j] + [jk, i]$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $[ij, k] - [jk, i]$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $2[ij, k]$</button>
+        </div>
+        <div class="mcq-status" data-exp="Adding $[ik,j]$ and $[jk,i]$ cancels the opposite-sign terms, yielding $[ik,j] + [jk,i] = \frac{\partial g_{ij}}{\partial x^k}$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="28" data-unit="2" data-ans="A">
+        <div class="mcq-stem">28. The contracted Christoffel symbol $\Gamma^i_{ij}$ (Voss–Weyl formula) equals:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\dfrac{\partial}{\partial x^j}(\ln\sqrt{|g|})$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\dfrac{\partial}{\partial x^j}(\ln |g|)$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\dfrac{1}{g}\dfrac{\partial g}{\partial x^j}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $0$</button>
+        </div>
+        <div class="mcq-status" data-exp="By the Voss–Weyl identity, $\Gamma^i_{ij} = \frac{1}{2g}\frac{\partial g}{\partial x^j} = \frac{\partial}{\partial x^j}(\ln\sqrt{|g|})$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="29" data-unit="2" data-ans="C">
+        <div class="mcq-stem">29. Christoffel symbols $\Gamma^k_{ij}$ transform as a tensor of type $(1,2)$:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) Under all admissible coordinate transformations</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) Under orthogonal transformations only</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) Under linear (affine) coordinate transformations only</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) Never, under any transformation</button>
+        </div>
+        <div class="mcq-status" data-exp="The inhomogeneous term $\frac{\partial \bar{x}^k}{\partial x^r}\frac{\partial^2 x^r}{\partial \bar{x}^i \partial \bar{x}^j}$ vanishes iff the transformation is linear."></div>
+      </div>
+
+      <div class="mcq-item" data-q="30" data-unit="2" data-ans="B">
+        <div class="mcq-stem">30. In 2D polar coordinates $(r, \theta)$ with $ds^2 = dr^2 + r^2 d\theta^2$, the non-zero Christoffel symbols of the second kind are:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\Gamma^1_{22} = r,\; \Gamma^2_{12} = -\frac{1}{r}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\Gamma^1_{22} = -r,\; \Gamma^2_{12} = \Gamma^2_{21} = \frac{1}{r}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\Gamma^1_{11} = r,\; \Gamma^2_{22} = \frac{1}{r}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) All Christoffel symbols vanish</button>
+        </div>
+        <div class="mcq-status" data-exp="With $g_{11}=1, g_{22}=r^2$, only $\partial_r g_{22}=2r \neq 0$, giving $\Gamma^1_{22}=-r$ and $\Gamma^2_{12}=\Gamma^2_{21}=1/r$."></div>
+      </div>
+
+    <h2 class="mcq-unit-heading" id="mcq-u3">Unit III — Covariant Differentiation &amp; Differential Operators (Q31–Q45)</h2>
+
+      <div class="mcq-item" data-q="31" data-unit="3" data-ans="B">
+        <div class="mcq-stem">31. Covariant differentiation of a tensor of type $(r, s)$ yields a tensor of type:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $(r+1, s)$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $(r, s+1)$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $(r, s)$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $(r-1, s+1)$</button>
+        </div>
+        <div class="mcq-status" data-exp="Covariant differentiation introduces one lower differentiation index, mapping type $(r,s) \to (r, s+1)$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="32" data-unit="3" data-ans="B">
+        <div class="mcq-stem">32. The covariant derivative $A^i_{\;,j}$ of a contravariant vector $A^i$ is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\dfrac{\partial A^i}{\partial x^j} - \Gamma^i_{jk} A^k$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\dfrac{\partial A^i}{\partial x^j} + \Gamma^i_{jk} A^k$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\dfrac{\partial A^i}{\partial x^j} + \Gamma^k_{ij} A_k$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $\dfrac{\partial A^i}{\partial x^j}$</button>
+        </div>
+        <div class="mcq-status" data-exp="Contravariant indices take a positive Christoffel term: $A^i_{\;,j} = \frac{\partial A^i}{\partial x^j} + \Gamma^i_{jk}A^k$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="33" data-unit="3" data-ans="B">
+        <div class="mcq-stem">33. The covariant derivative $A_{i,j}$ of a covariant vector $A_i$ is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\dfrac{\partial A_i}{\partial x^j} + \Gamma^k_{ij} A_k$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\dfrac{\partial A_i}{\partial x^j} - \Gamma^k_{ij} A_k$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\dfrac{\partial A_i}{\partial x^j} - \Gamma^i_{jk} A^k$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $\dfrac{\partial A_i}{\partial x^j} + \Gamma^i_{jk} A_k$</button>
+        </div>
+        <div class="mcq-status" data-exp="Covariant indices take a negative Christoffel term: $A_{i,j} = \frac{\partial A_i}{\partial x^j} - \Gamma^k_{ij}A_k$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="34" data-unit="3" data-ans="B">
+        <div class="mcq-stem">34. For a scalar invariant $\phi$, its covariant derivative $\phi_{,i}$ is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $0$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\dfrac{\partial \phi}{\partial x^i}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\dfrac{\partial \phi}{\partial x^i} + \Gamma^k_{ik}\phi$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $g^{ij}\dfrac{\partial \phi}{\partial x^j}$</button>
+        </div>
+        <div class="mcq-status" data-exp="A scalar has no free indices, so its covariant derivative reduces to the ordinary partial derivative $\frac{\partial \phi}{\partial x^i}$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="35" data-unit="3" data-ans="C">
+        <div class="mcq-stem">35. Which of the following is the statement of <strong>Ricci's theorem</strong>?</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\dfrac{\partial g_{ij}}{\partial x^k} = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $A_{i,jk} - A_{i,kj} = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $g_{ij,k} = 0,\; g^{ij}_{\;\;\;,k} = 0,\; \delta^i_{j,k} = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $G^j_{\;i,j} = 0$</button>
+        </div>
+        <div class="mcq-status" data-exp="Ricci's theorem asserts that $g_{ij,k} = 0$, $g^{ij}_{\;\;\;,k} = 0$, and $\delta^i_{j,k} = 0$ identically."></div>
+      </div>
+
+      <div class="mcq-item" data-q="36" data-unit="3" data-ans="A">
+        <div class="mcq-stem">36. The covariant derivative of the mixed tensor $A^i_{\;j}$ with respect to $x^k$ is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\partial_k A^i_{\;j} + \Gamma^i_{mk} A^m_{\;j} - \Gamma^m_{jk} A^i_{\;m}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\partial_k A^i_{\;j} - \Gamma^i_{mk} A^m_{\;j} + \Gamma^m_{jk} A^i_{\;m}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\partial_k A^i_{\;j} + \Gamma^i_{mk} A^m_{\;j} + \Gamma^m_{jk} A^i_{\;m}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $\partial_k A^i_{\;j} - \Gamma^i_{mk} A^m_{\;j} - \Gamma^m_{jk} A^i_{\;m}$</button>
+        </div>
+        <div class="mcq-status" data-exp="The upper index $i$ adds $+\Gamma^i_{mk}A^m_{\;j}$ and the lower index $j$ subtracts $-\Gamma^m_{jk}A^i_{\;m}$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="37" data-unit="3" data-ans="B">
+        <div class="mcq-stem">37. The divergence of a contravariant vector $A^i$ is given by:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\dfrac{\partial A^i}{\partial x^i}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\dfrac{1}{\sqrt{g}}\dfrac{\partial}{\partial x^i}(\sqrt{g}\, A^i)$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\sqrt{g}\dfrac{\partial}{\partial x^i}\left(\dfrac{A^i}{\sqrt{g}}\right)$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $g^{ij}\dfrac{\partial A^i}{\partial x^j}$</button>
+        </div>
+        <div class="mcq-status" data-exp="Contracting $A^i_{\;,i} = \partial_i A^i + \Gamma^i_{ik}A^k$ with Voss–Weyl yields $\frac{1}{\sqrt{g}}\frac{\partial}{\partial x^i}(\sqrt{g}\,A^i)$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="38" data-unit="3" data-ans="A">
+        <div class="mcq-stem">38. The divergence of a covariant vector $A_i$ is defined as:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $g^{ij} A_{i,j}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $g_{ij} A_{i,j}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $A_{i,i}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $A_{i,j} - A_{j,i}$</button>
+        </div>
+        <div class="mcq-status" data-exp="Using Ricci's theorem, $\operatorname{div} A_i = (g^{ij}A_i)_{,j} = g^{ij}A_{i,j}$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="39" data-unit="3" data-ans="B">
+        <div class="mcq-stem">39. A covariant vector $A_i$ is called <em>conservative</em> if:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\operatorname{div} A_i = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $A_i = \dfrac{\partial \phi}{\partial x^i}$ for some scalar $\phi$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $g^{ij}A_i A_j = 1$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $A_{i,j} = 0$</button>
+        </div>
+        <div class="mcq-status" data-exp="A conservative (irrotational) covariant vector is the gradient of a scalar potential: $A_i = \frac{\partial \phi}{\partial x^i}$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="40" data-unit="3" data-ans="B">
+        <div class="mcq-stem">40. For a general contravariant tensor $A^{ij}$ of order $2$, its divergence $A^{ij}_{\;\;\;,j}$ is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\dfrac{1}{\sqrt{g}}\dfrac{\partial}{\partial x^j}(\sqrt{g}\, A^{ij})$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\dfrac{1}{\sqrt{g}}\dfrac{\partial}{\partial x^j}(\sqrt{g}\, A^{ij}) + \Gamma^i_{jk} A^{kj}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\dfrac{1}{\sqrt{g}}\dfrac{\partial}{\partial x^j}(\sqrt{g}\, A^{ij}) - \Gamma^i_{jk} A^{kj}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $\dfrac{\partial A^{ij}}{\partial x^j}$</button>
+        </div>
+        <div class="mcq-status" data-exp="Contracting $A^{ij}_{\;\;\;,j} = \partial_j A^{ij} + \Gamma^i_{jk}A^{kj} + \Gamma^j_{jk}A^{ik}$ yields $\frac{1}{\sqrt{g}}\partial_j(\sqrt{g}A^{ij}) + \Gamma^i_{jk}A^{kj}$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="41" data-unit="3" data-ans="C">
+        <div class="mcq-stem">41. If $A^{ij}$ is a <em>skew-symmetric</em> contravariant tensor of rank $2$, then $A^{ij}_{\;\;\;,j}$ simplifies to:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $0$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\dfrac{\partial A^{ij}}{\partial x^j}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\dfrac{1}{\sqrt{g}}\dfrac{\partial}{\partial x^j}(\sqrt{g}\, A^{ij})$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $\Gamma^i_{jk} A^{kj}$</button>
+        </div>
+        <div class="mcq-status" data-exp="For skew-symmetric $A^{ij}$, $\Gamma^i_{jk}A^{kj} = 0$ (symmetric $\times$ skew-symmetric), leaving $\frac{1}{\sqrt{g}}\partial_j(\sqrt{g}A^{ij})$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="42" data-unit="3" data-ans="A">
+        <div class="mcq-stem">42. The divergence of a mixed tensor $A^j_{\;i}$ of type $(1,1)$ is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\dfrac{1}{\sqrt{g}}\dfrac{\partial}{\partial x^j}(\sqrt{g}\, A^j_{\;i}) - \Gamma^k_{ij} A^j_{\;k}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\dfrac{1}{\sqrt{g}}\dfrac{\partial}{\partial x^j}(\sqrt{g}\, A^j_{\;i}) + \Gamma^k_{ij} A^j_{\;k}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\dfrac{1}{\sqrt{g}}\dfrac{\partial}{\partial x^j}(\sqrt{g}\, A^j_{\;i})$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $\dfrac{\partial A^j_{\;i}}{\partial x^j} - \Gamma^j_{jk} A^k_{\;i}$</button>
+        </div>
+        <div class="mcq-status" data-exp="Contracting $A^j_{\;i,j} = \partial_j A^j_{\;i} + \Gamma^j_{jk}A^k_{\;i} - \Gamma^k_{ij}A^j_{\;k}$ gives $\frac{1}{\sqrt{g}}\partial_j(\sqrt{g}A^j_{\;i}) - \Gamma^k_{ij}A^j_{\;k}$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="43" data-unit="3" data-ans="B">
+        <div class="mcq-stem">43. When $A_{jk}$ is symmetric, the term $\Gamma^k_{ij} A^j_{\;k}$ in the divergence of $A^j_{\;i}$ simplifies to:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $0$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\dfrac{1}{2} A^{jk}\dfrac{\partial g_{jk}}{\partial x^i}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $-\dfrac{1}{2} A^{jk}\dfrac{\partial g_{jk}}{\partial x^i}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $A^{jk}\dfrac{\partial g_{jk}}{\partial x^i}$</button>
+        </div>
+        <div class="mcq-status" data-exp="When $A^{jk}$ is symmetric, $\Gamma^k_{ij}A^j_{\;k} = A^{jm}[ij,m] = \frac{1}{2}A^{jk}\frac{\partial g_{jk}}{\partial x^i}$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="44" data-unit="3" data-ans="B">
+        <div class="mcq-stem">44. The Laplacian $\nabla^2 \phi$ of a scalar invariant $\phi$ in general coordinates is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $g_{ij} \phi_{,ij}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\dfrac{1}{\sqrt{g}}\dfrac{\partial}{\partial x^i}\left(\sqrt{g}\, g^{ij}\dfrac{\partial \phi}{\partial x^j}\right)$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\dfrac{1}{\sqrt{g}}\dfrac{\partial}{\partial x^i}\left(\sqrt{g}\dfrac{\partial \phi}{\partial x^i}\right)$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $g^{ij}\dfrac{\partial^2 \phi}{\partial x^i \partial x^j}$</button>
+        </div>
+        <div class="mcq-status" data-exp="The Laplacian is $\nabla^2\phi = \operatorname{div}(\operatorname{grad}\phi) = \frac{1}{\sqrt{g}}\frac{\partial}{\partial x^i}\left(\sqrt{g}\,g^{ij}\frac{\partial \phi}{\partial x^j}\right)$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="45" data-unit="3" data-ans="C">
+        <div class="mcq-stem">45. The curl of a covariant vector $A_i$, defined as $A_{i,j} - A_{j,i}$, simplifies to $\dfrac{\partial A_i}{\partial x^j} - \dfrac{\partial A_j}{\partial x^i}$ because:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $g_{ij}$ is symmetric</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $A_i$ is conservative</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\Gamma^k_{ij} = \Gamma^k_{ji}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $g_{ij,k} = 0$</button>
+        </div>
+        <div class="mcq-status" data-exp="Because $\Gamma^k_{ij} = \Gamma^k_{ji}$, the Christoffel terms $-\Gamma^k_{ij}A_k + \Gamma^k_{ji}A_k$ cancel identically."></div>
+      </div>
+
+    <h2 class="mcq-unit-heading" id="mcq-u4">Unit IV — Curvature, Flat Space &amp; Einstein Tensor (Q46–Q60)</h2>
+
+      <div class="mcq-item" data-q="46" data-unit="4" data-ans="B">
+        <div class="mcq-stem">46. Ricci's identity for the commutator of second covariant derivatives of a covariant vector $A_i$ is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $A_{i,jk} - A_{i,kj} = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $A_{i,jk} - A_{i,kj} = R^h_{\;ijk} A_h$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $A_{i,jk} + A_{i,kj} = R^h_{\;ijk} A_h$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $A_{i,jk} - A_{i,kj} = R_{ij} A_k$</button>
+        </div>
+        <div class="mcq-status" data-exp="Ricci's identity relates non-commutativity of covariant derivatives to curvature: $A_{i,jk} - A_{i,kj} = R^h_{\;ijk}A_h$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="47" data-unit="4" data-ans="B">
+        <div class="mcq-stem">47. The mixed Riemann–Christoffel curvature tensor $R^h_{\;ijk}$ is a tensor of type and rank:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) Type $(0,4)$, rank $4$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) Type $(1,3)$, rank $4$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) Type $(2,2)$, rank $4$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) Type $(1,2)$, rank $3$</button>
+        </div>
+        <div class="mcq-status" data-exp="$R^h_{\;ijk}$ has $1$ contravariant and $3$ covariant indices: type $(1,3)$, rank $4$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="48" data-unit="4" data-ans="D">
+        <div class="mcq-stem">48. Which of the following symmetry properties of the covariant Riemann tensor $R_{hijk}$ is <em>false</em>?</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $R_{hijk} = -R_{ihjk}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $R_{hijk} = -R_{hikj}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $R_{hijk} = R_{jkhi}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $R_{hijk} = R_{hjik}$</button>
+        </div>
+        <div class="mcq-status" data-exp="$R_{hijk}$ is skew-symmetric in $(h,i)$ and $(j,k)$ and symmetric under $(hi)\leftrightarrow(jk)$, not under swapping $i$ and $j$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="49" data-unit="4" data-ans="A">
+        <div class="mcq-stem">49. The First (Algebraic) Bianchi identity states that:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $R_{hijk} + R_{hjki} + R_{hkij} = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $R_{hijk} + R_{ihjk} + R_{hikj} = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $R_{hijk,l} + R_{hikl,j} + R_{hilj,k} = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $R_{ij} + R_{ji} = 0$</button>
+        </div>
+        <div class="mcq-status" data-exp="Cyclic permutation of the last three indices gives the First Bianchi identity: $R_{hijk} + R_{hjki} + R_{hkij} = 0$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="50" data-unit="4" data-ans="B">
+        <div class="mcq-stem">50. The Second (Differential) Bianchi identity is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $R_{hijk} + R_{hjki} + R_{hkij} = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $R_{hijk,l} + R_{hikl,j} + R_{hilj,k} = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $R_{ij,k} + R_{jk,i} + R_{ki,j} = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $R^h_{\;ijk,h} = 0$</button>
+        </div>
+        <div class="mcq-status" data-exp="Cyclic permutation of the last two indices and the covariant derivative index gives $R_{hijk,l} + R_{hikl,j} + R_{hilj,k} = 0$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="51" data-unit="4" data-ans="B">
+        <div class="mcq-stem">51. The number of algebraically independent components of $R_{hijk}$ in an $N$-dimensional Riemannian space is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\dfrac{N^2(N^2+1)}{12}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\dfrac{N^2(N^2-1)}{12}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\dfrac{N(N^2-1)}{6}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $\dfrac{N^2(N-1)}{2}$</button>
+        </div>
+        <div class="mcq-status" data-exp="The algebraic symmetries and First Bianchi identity reduce $N^4$ components to $C(N) = \frac{N^2(N^2-1)}{12}$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="52" data-unit="4" data-ans="B">
+        <div class="mcq-stem">52. In $N = 2, 3, 4$ dimensions, the numbers of independent components of $R_{hijk}$ are respectively:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $1,\; 3,\; 6$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $1,\; 6,\; 20$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $2,\; 6,\; 10$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $0,\; 6,\; 20$</button>
+        </div>
+        <div class="mcq-status" data-exp="Evaluating $C(N) = \frac{N^2(N^2-1)}{12}$ gives $C(2)=1$, $C(3)=6$, and $C(4)=20$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="53" data-unit="4" data-ans="B">
+        <div class="mcq-stem">53. A necessary and sufficient condition for a Riemannian space $V_N$ to be <em>flat</em> is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\Gamma^k_{ij} = 0$ in the given coordinates</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $R^h_{\;ijk} = 0$ identically</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $R = 0$ identically</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $G_{ij} = 0$ identically</button>
+        </div>
+        <div class="mcq-status" data-exp="A Riemannian space is flat if and only if $R^h_{\;ijk} = 0$ identically everywhere."></div>
+      </div>
+
+      <div class="mcq-item" data-q="54" data-unit="4" data-ans="B">
+        <div class="mcq-stem">54. The Ricci tensor $R_{ik}$ is obtained from $R^h_{\;ijk}$ by contraction and is always:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) Skew-symmetric ($R_{ik} = -R_{ki}$)</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) Symmetric ($R_{ik} = R_{ki}$)</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) Zero in $3$D</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) Diagonal in all coordinates</button>
+        </div>
+        <div class="mcq-status" data-exp="By Voss–Weyl, $\partial_k \Gamma^h_{ih} = \partial_k \partial_i \ln\sqrt{|g|}$ is symmetric in $i,k$, making $R_{ik} = R_{ki}$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="55" data-unit="4" data-ans="B">
+        <div class="mcq-stem">55. For a $2$-sphere $S^2$ of radius $a$ (using $R_{ik} = R^h_{\;ihk}$), the scalar curvature $R$ is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\dfrac{1}{a^2}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\dfrac{2}{a^2}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\dfrac{4}{a^2}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $0$</button>
+        </div>
+        <div class="mcq-status" data-exp="On $S^2$ of radius $a$, $R_{11}=1, R_{22}=\sin^2\theta$, so $R = g^{11}R_{11} + g^{22}R_{22} = \frac{1}{a^2} + \frac{1}{a^2} = \frac{2}{a^2}$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="56" data-unit="4" data-ans="B">
+        <div class="mcq-stem">56. A Riemannian space $V_N$ ($N \ge 2$) is called an <em>Einstein space</em> if:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $R^h_{\;ijk} = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $R_{ij} = \lambda\, g_{ij}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $G_{ij} = \lambda\, R_{ij}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $R = 0$</button>
+        </div>
+        <div class="mcq-status" data-exp="By definition, an Einstein space satisfies $R_{ij} = \lambda\, g_{ij}$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="57" data-unit="4" data-ans="C">
+        <div class="mcq-stem">57. In an $N$-dimensional Einstein space $R_{ij} = \lambda\, g_{ij}$, the proportionality factor $\lambda$ equals:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $R$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\dfrac{R}{2}$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\dfrac{R}{N}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $N\, R$</button>
+        </div>
+        <div class="mcq-status" data-exp="Contracting $R_{ij} = \lambda g_{ij}$ with $g^{ij}$ yields $R = \lambda N \implies \lambda = \frac{R}{N}$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="58" data-unit="4" data-ans="C">
+        <div class="mcq-stem">58. For a connected $N$-dimensional Einstein space, the scalar curvature $R$ is necessarily constant whenever:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $N = 2$ only</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $N \ge 2$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $N > 2$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $N = 4$ only</button>
+        </div>
+        <div class="mcq-status" data-exp="From $G^j_{\;i,j} = 0$, $\left(\frac{1}{N} - \frac{1}{2}\right)R_{,i} = 0$, which forces $R_{,i} = 0$ (constant $R$) for all $N > 2$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="59" data-unit="4" data-ans="A">
+        <div class="mcq-stem">59. The trace $G = g^{ij} G_{ij}$ of the Einstein tensor $G_{ij} = R_{ij} - \frac{1}{2} R\, g_{ij}$ in $N$ dimensions is:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $\left(1 - \dfrac{N}{2}\right) R$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $\left(\dfrac{N}{2} - 1\right) R$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $\dfrac{R}{2}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $0$ for all $N$</button>
+        </div>
+        <div class="mcq-status" data-exp="Contracting $G_{ij} = R_{ij} - \frac{1}{2}R g_{ij}$ with $g^{ij}$ gives $G = R - \frac{N}{2}R = \left(1 - \frac{N}{2}\right)R$."></div>
+      </div>
+
+      <div class="mcq-item" data-q="60" data-unit="4" data-ans="B">
+        <div class="mcq-stem">60. The covariant divergence of the Einstein tensor satisfies:</div>
+        <div class="mcq-options">
+          <button type="button" class="mcq-opt" data-opt="A">(A) $G^j_{\;i,j} = R_{,i}$</button>
+          <button type="button" class="mcq-opt" data-opt="B">(B) $G^j_{\;i,j} = 0$</button>
+          <button type="button" class="mcq-opt" data-opt="C">(C) $G^j_{\;i,j} = \dfrac{1}{2} R_{,i}$</button>
+          <button type="button" class="mcq-opt" data-opt="D">(D) $G^j_{\;i,j} = -R^j_{\;i,j}$</button>
+        </div>
+        <div class="mcq-status" data-exp="Double contraction of the Second Bianchi identity proves that the Einstein tensor is divergence-free: $G^j_{\;i,j} = 0$."></div>
+      </div>
+
+    <div class="mcq-submit-box" id="sec-mcq-submit">
+      <div class="mcq-submit-actions">
+        <button type="button" class="exam-btn" id="btn-submit-mcq">Submit &amp; Check Answers</button>
+        <button type="button" class="exam-btn secondary" id="btn-reset-mcq">Reset Selections</button>
+        <span class="mcq-progress-note" id="mcq-attempted">Selected: 0 / 60</span>
+      </div>
+      <div class="mcq-result-summary" id="mcq-result-summary">
+        <div class="result-headline" id="mcq-result-headline"></div>
+        <div class="result-grid" id="mcq-result-grid"></div>
+        <div class="result-missed" id="mcq-result-missed"></div>
+      </div>
+    </div>
+
+    <h2 class="sec-heading">Books Recommended (Syllabus)</h2>
+    <ol>
+      <li>David C. Kay, <em>Tensor Analysis</em>, Schaum's Outline Series, McGraw Hill, 1988.</li>
+      <li>R. S. Mishra, <em>A Course in Tensors with Applications to Riemannian Geometry</em>, Pothishala Pvt. Ltd., Allahabad.</li>
+      <li>P. K. Nayak, <em>Tensor Calculus and Differential Geometry</em>, PHI Learning Private Limited, Delhi.</li>
+      <li>D. C. Kay, <em>Tensor Calculus</em>, Schaum's Outlines.</li>
+    </ol>
+
+
+  </main>
+
+  <script>
+    (function () {
+      function renderMathIn(el) {
+        if (typeof window.renderMathInElement === "function" && el) {
+          window.renderMathInElement(el, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      window.addEventListener("load", function () {
+        renderMathIn(document.body);
+      });
+
+      var items = document.querySelectorAll(".mcq-item");
+      var attemptedEl = document.getElementById("mcq-attempted");
+      var submitBtn = document.getElementById("btn-submit-mcq");
+      var resetBtn = document.getElementById("btn-reset-mcq");
+      var summaryEl = document.getElementById("mcq-result-summary");
+      var headlineEl = document.getElementById("mcq-result-headline");
+      var gridEl = document.getElementById("mcq-result-grid");
+      var missedEl = document.getElementById("mcq-result-missed");
+
+      var selections = {};
+      var submitted = false;
+
+      function updateAttemptedCount() {
+        var count = Object.keys(selections).length;
+        if (attemptedEl) {
+          attemptedEl.textContent = "Selected: " + count + " / " + items.length;
+        }
+      }
+
+      for (var i = 0; i < items.length; i++) {
+        (function (item) {
+          var q = item.getAttribute("data-q");
+          var opts = item.querySelectorAll(".mcq-opt");
+          for (var j = 0; j < opts.length; j++) {
+            opts[j].addEventListener("click", function () {
+              if (submitted) {
+                return;
+              }
+              var chosen = this.getAttribute("data-opt");
+              selections[q] = chosen;
+              for (var k = 0; k < opts.length; k++) {
+                opts[k].classList.remove("is-selected");
+              }
+              this.classList.add("is-selected");
+              updateAttemptedCount();
+            });
+          }
+        })(items[i]);
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener("click", function () {
+          submitted = true;
+          var totalCorrect = 0;
+          var totalAttempted = 0;
+          var unitCorrect = { 1: 0, 2: 0, 3: 0, 4: 0 };
+          var missedList = [];
+
+          for (var i = 0; i < items.length; i++) {
+            var item = items[i];
+            var q = item.getAttribute("data-q");
+            var unit = item.getAttribute("data-unit");
+            var ans = item.getAttribute("data-ans");
+            var chosen = selections[q] || null;
+            var opts = item.querySelectorAll(".mcq-opt");
+            var statusEl = item.querySelector(".mcq-status");
+            var exp = statusEl ? (statusEl.getAttribute("data-exp") || "") : "";
+
+            for (var j = 0; j < opts.length; j++) {
+              var optBtn = opts[j];
+              var val = optBtn.getAttribute("data-opt");
+              optBtn.classList.remove("is-selected", "is-correct", "is-wrong");
+              if (val === ans) {
+                optBtn.classList.add("is-correct");
+              } else if (chosen && val === chosen) {
+                optBtn.classList.add("is-wrong");
+              }
+            }
+
+            if (chosen) {
+              totalAttempted++;
+              if (chosen === ans) {
+                totalCorrect++;
+                unitCorrect[unit]++;
+                if (statusEl) {
+                  statusEl.innerHTML = "<strong>Correct (" + ans + ").</strong> " + exp;
+                  statusEl.classList.add("visible");
+                  renderMathIn(statusEl);
+                }
+              } else {
+                missedList.push("Q" + q);
+                if (statusEl) {
+                  statusEl.innerHTML = "<strong>Incorrect</strong> (selected " + chosen + "; correct answer: <strong>" + ans + "</strong>). " + exp;
+                  statusEl.classList.add("visible");
+                  renderMathIn(statusEl);
+                }
+              }
+            } else {
+              missedList.push("Q" + q);
+              if (statusEl) {
+                statusEl.innerHTML = "<strong>Unanswered</strong> (correct answer: <strong>" + ans + "</strong>). " + exp;
+                statusEl.classList.add("visible");
+                renderMathIn(statusEl);
+              }
+            }
+          }
+
+          var pct = Math.round((totalCorrect / items.length) * 100);
+          if (headlineEl) {
+            headlineEl.textContent =
+              "Total Score: " + totalCorrect + " / " + items.length + " (" + pct + "%) — Attempted: " + totalAttempted + " / " + items.length;
+          }
+          if (gridEl) {
+            gridEl.innerHTML =
+              '<div class="result-cell">Unit I: ' + unitCorrect[1] + ' / 15</div>' +
+              '<div class="result-cell">Unit II: ' + unitCorrect[2] + ' / 15</div>' +
+              '<div class="result-cell">Unit III: ' + unitCorrect[3] + ' / 15</div>' +
+              '<div class="result-cell">Unit IV: ' + unitCorrect[4] + ' / 15</div>';
+          }
+          if (missedEl) {
+            missedEl.textContent = missedList.length === 0
+              ? "All 60 questions answered correctly."
+              : "Review incorrect / unanswered (" + missedList.length + "): " + missedList.join(", ");
+          }
+          if (summaryEl) {
+            summaryEl.classList.add("visible");
+          }
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          selections = {};
+          submitted = false;
+          for (var i = 0; i < items.length; i++) {
+            var opts = items[i].querySelectorAll(".mcq-opt");
+            for (var j = 0; j < opts.length; j++) {
+              opts[j].classList.remove("is-selected", "is-correct", "is-wrong");
+            }
+            var statusEl = items[i].querySelector(".mcq-status");
+            if (statusEl) {
+              statusEl.innerHTML = "";
+              statusEl.classList.remove("visible");
+            }
+          }
+          if (summaryEl) {
+            summaryEl.classList.remove("visible");
+          }
+          if (missedEl) {
+            missedEl.textContent = "";
+          }
+          updateAttemptedCount();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

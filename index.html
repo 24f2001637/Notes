@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Notes &amp; Study Archive</title>
+
+  <!-- Computer Modern Web Fonts -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/fonts.css" />
+
+  <!-- KaTeX for inline math in note abstracts -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --ink: #000000;
+      --ink-muted: #333333;
+      --paper: #ffffff;
+      --rule: #000000;
+      --rule-light: #cccccc;
+      --soft-bg: #fafafa;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px 18px 64px;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: "Computer Modern Sans", "CMU Sans Serif", "Latin Modern Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--paper);
+    }
+
+    .doc-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .doc-title {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      margin: 0 0 12px;
+      line-height: 1.2;
+    }
+
+    .header-rule {
+      border: 0;
+      border-top: 1.5px solid var(--rule);
+      margin: 0;
+    }
+
+    .doc-subtitle {
+      font-size: 14.5px;
+      color: var(--ink);
+      margin: 10px 0;
+      line-height: 1.45;
+    }
+
+    .doc-subtitle span.sep,
+    .note-meta span.sep {
+      margin: 0 8px;
+    }
+
+    .toc-box {
+      border: 1px solid var(--rule);
+      border-radius: 0;
+      padding: 16px 20px;
+      margin: 20px 0 24px;
+      background: #ffffff;
+    }
+
+    .toc-title {
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 0 0 12px;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 6px;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-item {
+      display: flex;
+      align-items: baseline;
+      margin: 6px 0;
+      font-size: 14.5px;
+    }
+
+    .toc-item a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .toc-item a:hover {
+      text-decoration: underline;
+    }
+
+    .toc-dots {
+      flex: 1;
+      border-bottom: 1px dotted #555555;
+      margin: 0 8px;
+      min-width: 16px;
+      transform: translateY(-3px);
+    }
+
+    .toc-tag {
+      font-family: "Computer Modern Typewriter", "CMU Typewriter Text", monospace;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 22px;
+    }
+
+    .search-input {
+      flex: 1;
+      border: 1px solid var(--rule);
+      border-radius: 0;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 14.5px;
+      background: #ffffff;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-width: 1.5px;
+      background: var(--soft-bg);
+    }
+
+    .search-count {
+      font-family: "Computer Modern Typewriter", "CMU Typewriter Text", monospace;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .note-card {
+      border: 1px solid var(--rule);
+      border-left: 3.5px solid var(--rule);
+      padding: 15px 18px;
+      background: #ffffff;
+    }
+
+    .note-card.hidden {
+      display: none;
+    }
+
+    .note-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 14px;
+      margin-bottom: 4px;
+    }
+
+    .note-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .note-num {
+      font-family: "Computer Modern Typewriter", "CMU Typewriter Text", monospace;
+      font-size: 15px;
+      margin-right: 4px;
+    }
+
+    .note-title a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .note-title a:hover {
+      text-decoration: underline;
+    }
+
+    .note-file {
+      font-family: "Computer Modern Typewriter", "CMU Typewriter Text", monospace;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .note-meta {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .note-badge {
+      display: inline-block;
+      border: 1px solid var(--rule);
+      padding: 1px 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      background: var(--soft-bg);
+    }
+
+    .note-desc {
+      margin: 0 0 11px;
+      font-size: 14.5px;
+    }
+
+    .note-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dotted var(--rule-light);
+      font-size: 13.5px;
+    }
+
+    .note-open {
+      display: inline-block;
+      border: 1px solid var(--rule);
+      padding: 4px 12px;
+      color: #ffffff;
+      background: #000000;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    .note-open:hover {
+      background: #222222;
+    }
+
+    .note-updated {
+      font-family: "Computer Modern Typewriter", "CMU Typewriter Text", monospace;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .callout {
+      border: 1px solid var(--rule);
+      padding: 12px 16px;
+      margin: 14px 0 18px;
+      background: #ffffff;
+    }
+
+    .callout-label {
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 12.5px;
+      letter-spacing: 0.05em;
+      display: inline-block;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 7px;
+      padding-bottom: 1px;
+    }
+
+    .doc-footer {
+      margin-top: 40px;
+      padding-top: 12px;
+      border-top: 1.5px solid var(--rule);
+      font-size: 13px;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    @media print {
+      .search-bar {
+        display: none;
+      }
+      body {
+        padding: 0;
+        font-size: 11pt;
+      }
+      a {
+        color: #000000 !important;
+        text-decoration: none !important;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 16px 12px 48px;
+        font-size: 15px;
+      }
+      .doc-title {
+        font-size: 24px;
+      }
+      .toc-dots,
+      .toc-tag {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="doc-header">
+      <h1 class="doc-title">Course Notes</h1>
+      <hr class="header-rule" />
+      <div class="doc-subtitle">
+        Study Notes &amp; Reference Archive<span class="sep">&bull;</span>1 Note
+      </div>
+      <hr class="header-rule" />
+    </header>
+
+    <nav class="toc-box" aria-label="Notes Directory">
+      <div class="toc-title">Contents</div>
+      <ul class="toc-list">
+        <li class="toc-item"><a href="tensor_analysis.html">01. Tensor Analysis</a><span class="toc-dots"></span><span class="toc-tag">B.Sc. Mathematics (UG Third Year) • Units I–IV</span></li>
+      </ul>
+    </nav>
+
+    <div class="search-bar">
+      <input
+        type="search"
+        id="note-search"
+        class="search-input"
+        placeholder="Filter notes by title, topic, or filename..."
+        aria-label="Filter notes"
+      />
+      <span class="search-count" id="note-count">1 Note</span>
+    </div>
+
+    <section class="notes-list" id="notes-list">
+      <article class="note-card" data-search="tensor analysis b.sc. mathematics (ug third year) • units i–iv general tensor_analysis.html prerequisite: ug second year mathematics (multivariable calculus, partial derivatives, linear algebra, and determinants). unit i develops indicial notation, coordinate transformations, and tensor algebra; unit ii introduces the riemannian metric $g_{ij}$ and christoffel symbols $\gamma^k_{ij}$; unit iii formulates covariant differentiation and invariant differential operators; and unit iv establishes the riemann curvature tensor, flat spaces, ricci curvature, and the einstein tensor.">
+        <div class="note-head">
+          <h2 class="note-title">
+            <span class="note-num">01.</span>
+            <a href="tensor_analysis.html">Tensor Analysis</a>
+          </h2>
+          <span class="note-file">tensor_analysis.html</span>
+        </div>
+        <div class="note-meta"><span>B.Sc. Mathematics (UG Third Year) • Units I–IV</span></div>
+        <p class="note-desc">Prerequisite: UG Second Year Mathematics (multivariable calculus, partial derivatives, linear algebra, and determinants). Unit I develops indicial notation, coordinate transformations, and tensor algebra; Unit II introduces the Riemannian metric $g_{ij}$ and Christoffel symbols $\Gamma^k_{ij}$; Unit III formulates covariant differentiation and invariant differential operators; and Unit IV establishes the Riemann curvature tensor, flat spaces, Ricci curvature, and the Einstein tensor.</p>
+        <div class="note-actions">
+          <a class="note-open" href="tensor_analysis.html">Open Notes &rarr;</a>
+          <span class="note-updated">Updated: 2026-12-09</span>
+        </div>
+      </article>
+    </section>
+
+    <footer class="doc-footer">
+      Automatically indexed from repository HTML/PDF notes on every push.
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      window.addEventListener("load", function () {
+        if (typeof window.renderMathInElement === "function") {
+          window.renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      });
+
+      var input = document.getElementById("note-search");
+      var cards = document.querySelectorAll(".note-card");
+      var countEl = document.getElementById("note-count");
+
+      if (input && cards.length > 0) {
+        input.addEventListener("input", function () {
+          var q = input.value.trim().toLowerCase();
+          var visible = 0;
+          for (var i = 0; i < cards.length; i++) {
+            var hay = cards[i].getAttribute("data-search") || "";
+            var match = !q || hay.indexOf(q) !== -1;
+            cards[i].classList.toggle("hidden", !match);
+            if (match) visible++;
+          }
+          if (countEl) {
+            countEl.textContent = visible + (visible === 1 ? " Note" : " Notes");
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
